@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var WHATSAPP = '919898554542';
-  var PHONE = '+91 98985 54542';
+  var PHONE = '+91 9898 5 5454 2';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -417,6 +417,129 @@
         }
       });
     });
+  }
+
+  // In-page video player modal (Google Drive embed + native HTML5 video)
+  var vm = $('#video-modal');
+  if (vm) {
+    var vTitle = $('#video-modal-title');
+    var vStage = $('#video-stage');
+    var vWrap = $('#video-player-wrap');
+    var vLoad = $('#video-loading');
+    var vFail = $('#video-fallback');
+    var vFailMsg = $('#video-fallback-msg');
+    var vClose = $('.video-close', vm);
+    var vFs = $('.video-fs', vm);
+    var vReturnFocus = null;
+    var vTimer = null;
+
+    var parseVideoSource = function (rawUrl) {
+      var u = String(rawUrl || '').trim();
+      if (!u) return { type: 'error', message: 'Video URL is not configured.' };
+      if (/drive\.google\.com\/drive\/folders\//i.test(u)) {
+        return { type: 'error', message: 'This link points to a Google Drive folder instead of a playable video file.' };
+      }
+      var m = /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i.exec(u) ||
+              /drive\.google\.com\/(?:open|uc)\b[^#]*[?&]id=([a-zA-Z0-9_-]+)/i.exec(u) ||
+              /drive\.google\.com\/.*[?&]id=([a-zA-Z0-9_-]+)/i.exec(u);
+      if (m && m[1]) {
+        return { type: 'iframe', src: 'https://drive.google.com/file/d/' + m[1] + '/preview' };
+      }
+      return { type: 'video', src: u };
+    };
+
+    var showVideoFallback = function (msg) {
+      if (vTimer) { clearTimeout(vTimer); vTimer = null; }
+      vLoad.hidden = true;
+      vFailMsg.textContent = msg || 'Unable to load this video right now. Please try again later.';
+      vFail.hidden = false;
+    };
+
+    var closeVideoModal = function () {
+      if (vTimer) { clearTimeout(vTimer); vTimer = null; }
+      if (document.fullscreenElement) {
+        try { document.exitFullscreen(); } catch (e) {}
+      }
+      var vid = $('video', vWrap);
+      if (vid) {
+        try { vid.pause(); } catch (e) {}
+        vid.removeAttribute('src');
+        vid.load();
+      }
+      vWrap.innerHTML = '';
+      vLoad.hidden = true;
+      vFail.hidden = true;
+      vm.hidden = true;
+      if (vReturnFocus && typeof vReturnFocus.focus === 'function') vReturnFocus.focus();
+      vReturnFocus = null;
+    };
+
+    var openVideoModal = function (url, title, trigger) {
+      vReturnFocus = trigger || document.activeElement;
+      vTitle.textContent = title || 'Video';
+      vWrap.innerHTML = '';
+      vFail.hidden = true;
+      vLoad.hidden = false;
+      vm.hidden = false;
+
+      var parsed = parseVideoSource(url);
+      if (parsed.type === 'error') {
+        showVideoFallback(parsed.message);
+      } else if (parsed.type === 'iframe') {
+        var ifr = document.createElement('iframe');
+        ifr.src = parsed.src;
+        ifr.title = title || 'Video player';
+        ifr.allow = 'autoplay; fullscreen; picture-in-picture';
+        ifr.setAttribute('allowfullscreen', '');
+        ifr.setAttribute('loading', 'eager');
+        ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        ifr.addEventListener('load', function () {
+          if (vTimer) { clearTimeout(vTimer); vTimer = null; }
+          vLoad.hidden = true;
+        });
+        vTimer = setTimeout(function () {
+          if (!vLoad.hidden) showVideoFallback('The video player took too long to respond. Please check your connection and try again.');
+        }, 15000);
+        vWrap.appendChild(ifr);
+      } else {
+        var vid = document.createElement('video');
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.preload = 'metadata';
+        vid.autoplay = true;
+        vid.src = parsed.src;
+        vid.addEventListener('canplay', function () { vLoad.hidden = true; });
+        vid.addEventListener('playing', function () { vLoad.hidden = true; });
+        vid.addEventListener('waiting', function () { vLoad.hidden = false; });
+        vid.addEventListener('error', function () {
+          showVideoFallback('Unable to play this video format or source. Please try again later.');
+        });
+        vWrap.appendChild(vid);
+      }
+      if (vClose) vClose.focus();
+    };
+
+    $$('[data-video]').forEach(function (el) {
+      el.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        openVideoModal(el.getAttribute('data-video'), el.getAttribute('data-video-title') || el.textContent.trim(), el);
+      });
+    });
+
+    if (vClose) vClose.addEventListener('click', closeVideoModal);
+    if (vFs && vStage) {
+      vFs.addEventListener('click', function () {
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else if (vStage.requestFullscreen) {
+          vStage.requestFullscreen();
+        } else if (vStage.webkitRequestFullscreen) {
+          vStage.webkitRequestFullscreen();
+        }
+      });
+    }
+    vm.addEventListener('click', function (ev) { if (ev.target === vm) closeVideoModal(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !vm.hidden) closeVideoModal(); });
   }
 
   var y = $('#year');

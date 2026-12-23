@@ -15,7 +15,7 @@
   --line: #d6dfd5;
   --gold: #e0b768;
   --r: 8px;
-  --hh: 76px;
+  --hh: 58px;
 }
 *,
 *::before,
@@ -252,19 +252,19 @@ p + p {
 .site-header .wrap {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 22px;
   height: var(--hh);
 }
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-right: auto;
   min-width: 0;
 }
 .brand-sep {
   width: 1px;
-  height: 28px;
+  height: 22px;
   background: var(--line);
   flex: none;
 }
@@ -276,7 +276,7 @@ p + p {
 .header-advaitya {
   display: block;
   width: auto;
-  height: 32px;
+  height: 25px;
   margin: 0;
   object-fit: contain;
 }
@@ -289,7 +289,7 @@ p + p {
 .stories-logo {
   display: block;
   width: auto;
-  height: 24px;
+  height: 20px;
   object-fit: contain;
 }
 .footer .stories-logo {
@@ -318,17 +318,20 @@ p + p {
   grid-column: 1 / -1;
 }
 @media (max-width: 640px) {
+  :root {
+    --hh: 52px;
+  }
   .brand-group {
     gap: 10px;
   }
   .stories-logo {
-    height: 18px;
+    height: 16px;
   }
   .header-advaitya {
-    height: 22px;
+    height: 20px;
   }
   .brand-sep {
-    height: 20px;
+    height: 18px;
   }
 }
 .logo b {
@@ -350,11 +353,16 @@ p + p {
   gap: 24px;
 }
 .site-header nav a {
-  padding: 10px 0;
+  padding: 6px 0;
   text-decoration: none;
   white-space: nowrap;
   border-bottom: 2px solid transparent;
   transition: 0.2s;
+}
+.site-header .btn.sm {
+  min-height: 36px;
+  padding: 6px 16px;
+  font-size: 0.94rem;
 }
 .site-header nav a:hover {
   color: var(--forest);
@@ -372,8 +380,8 @@ p + p {
 @media (max-width: 1080px) {
   .menu-toggle {
     display: block;
-    min-height: 44px;
-    padding: 0 16px;
+    min-height: 38px;
+    padding: 0 14px;
     border: 1px solid var(--forest);
     border-radius: var(--r);
     color: var(--forest);
@@ -1519,4 +1527,132 @@ picture {
 /* Leaves room for the tabs above when a link opens a plan */
 .plan {
   scroll-margin-top: 130px;
+}
+
+/* In-page video player modal */
+.video-modal {
+  padding: 20px;
+}
+.video-dialog {
+  width: min(960px, 100%);
+  max-height: 92svh;
+  background: #0d1b14;
+  color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+.video-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.video-dialog-head h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.video-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.video-fs,
+.video-close {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.video-close {
+  width: 40px;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.video-fs:hover,
+.video-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+.video-player-wrap,
+.video-player-wrap iframe,
+.video-player-wrap video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.video-player-wrap video {
+  background: #000;
+  object-fit: contain;
+}
+.video-loading,
+.video-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  z-index: 2;
+  pointer-events: none;
+}
+.video-loading[hidden],
+.video-fallback[hidden] {
+  display: none;
+}
+.video-fallback {
+  pointer-events: auto;
+  background: #0d1b14;
+}
+.video-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #d4af37;
+  border-radius: 50%;
+  animation: vspin 0.8s linear infinite;
+}
+@keyframes vspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 640px) {
+  .video-modal {
+    padding: 10px;
+  }
+  .video-dialog-head {
+    padding: 10px 12px;
+  }
+  .video-fs {
+    display: none;
+  }
 }

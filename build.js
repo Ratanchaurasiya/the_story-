@@ -13,6 +13,24 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
+/** Load key=value pairs from .env without overriding existing process.env values. */
+function loadEnv(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  for (const rawLine of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq <= 0) continue;
+    const key = line.slice(0, eq).trim();
+    let val = line.slice(eq + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    if (!(key in process.env)) process.env[key] = val;
+  }
+}
+loadEnv(path.join(__dirname, '.env'));
+
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'src');
 const OUT = path.join(ROOT, 'dist');
@@ -20,23 +38,27 @@ const A = path.join(SRC, 'assets', 'images');
 
 // ---------- site settings ----------
 const SITE = (process.env.SITE_URL || 'https://thestories.propkingrealty.co.in').replace(/\/+$/, '');
-const LEADS_API = 'https://api.propkingrealty.co.in';
-const PROJECT_KEY = 'the-stories-naranpura';
-const GTM_ID = '';
-const GSC_VERIFY = '';
+const LEADS_API = (process.env.LEADS_API || 'https://api.propkingrealty.co.in').replace(/\/+$/, '');
+const PROJECT_KEY = process.env.PROJECT_KEY || 'the-stories-naranpura';
+const GTM_ID = process.env.GTM_ID || '';
+const GSC_VERIFY = process.env.GSC_VERIFY || '';
 
-const PHONE = '+91 98985 54542';
-const TEL = 'tel:+919898554542';
-const WA = 'https://wa.me/919898554542?text=' + encodeURIComponent("Hi, I'm interested in The Stories, Naranpura (3 BHK & 4 BHK Duplex).");
-const ADDRESS = 'Beside Shree Natvar Pushti Sadan Haveli, Nr. Veer Savarkar (Naranpura) Sports Complex, Naranpura, Ahmedabad, Gujarat 380063';
-const RERA = 'RAA17503';
-const DEVELOPER = 'Urban Edge Buildcon';
-const MAPS = 'https://maps.app.goo.gl/Kha4R12j9wo4GKWB8';
-const MAPS_EMBED = 'https://www.google.com/maps?q=Shree%20Natvar%20Pushti%20Sadan%20Haveli%2C%20Naranpura%2C%20Ahmedabad%2C%20Gujarat%20380063&t=&z=16&ie=UTF8&iwloc=&output=embed';
+const PHONE = process.env.PHONE || '+91 9898 5 5454 2';
+const TEL = 'tel:' + PHONE.replace(/[^+\d]/g, '');
+const EMAIL = process.env.EMAIL || 'naranpuraofficial@gmail.com';
+const MAILTO = 'mailto:' + EMAIL;
+const WA_NUM = process.env.WHATSAPP_NUMBER || PHONE.replace(/\D/g, '');
+const WA_MSG = process.env.WHATSAPP_MESSAGE || "Hi, I'm interested in The Stories, Naranpura (3 BHK & 4 BHK Duplex).";
+const WA = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(WA_MSG);
+const ADDRESS = process.env.ADDRESS || 'Beside Shree Natvar Pushti Sadan Haveli, Nr. Veer Savarkar (Naranpura) Sports Complex, Naranpura, Ahmedabad, Gujarat 380063';
+const RERA = process.env.RERA || 'RAA17503';
+const DEVELOPER = process.env.DEVELOPER || 'Urban Edge Buildcon';
+const MAPS = process.env.MAPS_URL || 'https://maps.app.goo.gl/Kha4R12j9wo4GKWB8';
+const MAPS_EMBED = process.env.MAPS_EMBED_URL || 'https://www.google.com/maps?q=Shree%20Natvar%20Pushti%20Sadan%20Haveli%2C%20Naranpura%2C%20Ahmedabad%2C%20Gujarat%20380063&t=&z=16&ie=UTF8&iwloc=&output=embed';
 const googleMapEmbed = (cls = 'map') => `<figure class="${cls}"><iframe class="map-embed" src="${MAPS_EMBED}" title="Google Maps location of The Stories, Naranpura, Ahmedabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></figure>`;
-const BROCHURE = 'https://rebrand.ly/le9fszl';
-const PROJECT_VIDEO = 'https://rebrand.ly/j1xfwwt';
-const SAMPLE_VIDEO = 'https://rebrand.ly/f1n54pk';
+const BROCHURE = process.env.BROCHURE_URL || 'https://rebrand.ly/le9fszl';
+const PROJECT_VIDEO = process.env.PROJECT_VIDEO_URL || 'https://drive.google.com/file/d/1y-WeSeRMh9ji-Zfjee6DMVnC9l7hmI9T/view';
+const SAMPLE_VIDEO = process.env.SAMPLE_VIDEO_URL || 'https://drive.google.com/file/d/1pF7k42j4mvSRER371S5Hu1KOAbdQAlSe/view';
 
 // Social sharing (Open Graph & Twitter/X)
 const OG_IMG = SITE + '/assets/images/the-stories-og.jpg';
@@ -377,19 +399,19 @@ const footer = () => `<footer class="footer">
       <div>
         <h2>Project by</h2>
         ${ADVAITYA_LOGO('advaitya-logo advaitya-logo-light')}
-        <p>${e(DEVELOPER)}<br><a href="${TEL}">${PHONE}</a><br>${ADDRESS}<br>RERA No.: ${RERA}</p>
+        <p>${e(DEVELOPER)}<br><a href="${TEL}">${PHONE}</a><br><a href="${MAILTO}">${e(EMAIL)}</a><br>${ADDRESS}<br>RERA No.: ${RERA}</p>
         <p><a href="${MAPS}" target="_blank" rel="noopener">Open in Google Maps</a></p>
       </div>
       <div>
         <h2>Explore</h2>
-        <ul>${join(NAV.slice(1), ([h, t]) => `<li><a href="${h}">${t}</a></li>`)}<li><a href="sitemap.html">HTML Sitemap</a></li></ul>
+        <ul>${join(NAV.slice(1), ([h, t]) => `<li><a href="${h}">${t}</a></li>`)}<li><a href="sitemap.html">HTML Sitemap</a></li><li><a href="sitemap.xml">XML Sitemap</a></li></ul>
       </div>
       <div>
         <h2>Resources</h2>
         <ul>
           <li>${bro('View official brochure', 'link-btn')}</li>
-          <li><a href="${PROJECT_VIDEO}" target="_blank" rel="noopener">Project video</a></li>
-          <li><a href="${SAMPLE_VIDEO}" target="_blank" rel="noopener">Sample house video</a></li>
+          <li><a href="#video-modal" data-video="${e(PROJECT_VIDEO)}" data-video-title="The Stories Project Video">Project video</a></li>
+          <li><a href="#video-modal" data-video="${e(SAMPLE_VIDEO)}" data-video-title="Sample House Video Tour">Sample house video</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms &amp; Conditions</a></li>
         </ul>
@@ -430,6 +452,27 @@ const footer = () => `<footer class="footer">
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
 </div>
+<div class="modal video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+  <div class="video-dialog">
+    <div class="video-dialog-head">
+      <h2 id="video-modal-title">Video</h2>
+      <div class="video-dialog-actions">
+        <button type="button" class="video-fs" aria-label="Toggle fullscreen">Fullscreen</button>
+        <button type="button" class="video-close" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div class="video-stage" id="video-stage">
+      <div class="video-loading" id="video-loading" role="status" aria-live="polite">
+        <span class="video-spinner" aria-hidden="true"></span>
+        <span>Loading video…</span>
+      </div>
+      <div class="video-player-wrap" id="video-player-wrap"></div>
+      <div class="video-fallback" id="video-fallback" hidden>
+        <p id="video-fallback-msg">Unable to load this video right now. Please try again later.</p>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
   <button type="button" class="lb-close">Close</button>
   <button type="button" class="lb-prev" aria-label="Previous image">‹</button>
@@ -447,7 +490,8 @@ const ORG = {
   '@type': 'Organization',
   '@id': SITE + '/#org',
   name: DEVELOPER,
-  telephone: '+91-98985-54542',
+  telephone: PHONE.trim().replace(/\s+/g, '-'),
+  email: EMAIL,
   url: SITE + '/',
   logo: SITE + '/assets/icons/icon-512.png',
   address: {
@@ -500,6 +544,7 @@ const secHead = (title, sub = '') => `<div class="head reveal"><h2>${e(title)}</
 const more = (href, label) => `<a class="more" href="${href}">${label} ${ic('arrow')}</a>`;
 const table = (rows) => `<dl class="table">${join(rows, ([k, v]) => `<div><dt>${e(k)}</dt><dd>${v}</dd></div>`)}</dl>`;
 const phoneLink = `<a href="${TEL}">${PHONE}</a>`;
+const emailLink = `<a href="${MAILTO}">${e(EMAIL)}</a>`;
 
 /** Image or text that opens the full picture in the lightbox. Without JavaScript it is a normal link to the image. */
 const zoom = (img, caption, group, inner, cls = '', attrs = '') =>
@@ -514,7 +559,7 @@ const galleryCell = ([cat, img, caption], group) => zoom(img, caption, group,
   `<span class="photo">${pic(img, caption, '(min-width: 861px) 33vw, 50vw')}</span><span class="caption">${e(caption)}</span>`,
   `cell${cat === 'plans' ? ' is-plan' : ''}`, ` data-cat="${cat}"`);
 
-const videoCard = (url, title, label, img) => `<a class="video reveal" href="${url}" target="_blank" rel="noopener">
+const videoCard = (url, title, label, img) => `<a class="video reveal" href="#video-modal" data-video="${e(url)}" data-video-title="${e(title)}">
         <span class="photo">${pic(img, '', '(min-width: 561px) 50vw, 100vw')}<i>${ic('play')}</i></span>
         <h3>${e(title)}</h3><p>${e(label)}</p>
       </a>`;
@@ -736,7 +781,7 @@ function build() {
     <div class="reveal">
       <h2>Project facts</h2>
       <p class="lead">Verified specifications and project details from the official The Stories brochure.</p>
-      <div class="row">${bro('View brochure', 'btn')}<a href="${PROJECT_VIDEO}" target="_blank" rel="noopener" class="btn out">Project video</a></div>
+      <div class="row">${bro('View brochure', 'btn')}<a href="#video-modal" data-video="${e(PROJECT_VIDEO)}" data-video-title="The Stories Project Video" class="btn out">Project video</a></div>
     </div>
     ${table(glance.map(([k, v]) => [k, e(v)]))}
   </div>
@@ -763,7 +808,7 @@ function build() {
       ${ADVAITYA_LOGO()}
       <h2>Project by ${e(DEVELOPER)}</h2>
       <p>Visit The Stories site near Veer Savarkar (Naranpura) Sports Complex or connect with our team to experience the sample house and floor plans.</p>
-      ${table([['Phone', phoneLink], ['Site address', ADDRESS], ['RERA', RERA]])}
+      ${table([['Phone', phoneLink], ['Email', emailLink], ['Site address', ADDRESS], ['RERA', RERA]])}
     </div>
   </div>
 </section>
@@ -777,7 +822,7 @@ function build() {
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="Plans">${PLANS.map((p, i) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="plan-${p.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${e(p.tab)}</button>`).join('')}</div>
     ${PLANS.map(planPanel).join('\n    ')}
-    <div class="row">${bro('View full brochure', 'btn')}<a href="${SAMPLE_VIDEO}" target="_blank" rel="noopener" class="btn out">Sample house video</a></div>
+    <div class="row">${bro('View full brochure', 'btn')}<a href="#video-modal" data-video="${e(SAMPLE_VIDEO)}" data-video-title="Sample House Video Tour" class="btn out">Sample house video</a></div>
   </div>
 </section>
 ` + ctaBand('Want to walk through the sample house?', 'Watch the sample house video or book an in-person site visit with our team.');
@@ -870,6 +915,7 @@ function build() {
       <h2>Visit The Stories</h2>
       ${table([
         ['Call', phoneLink],
+        ['Email', emailLink],
         ['Site address', ADDRESS],
         ['Site visits', 'Monday – Sunday, 10:00 AM – 7:00 PM'],
         ['RERA', `${RERA} (gujrera.gujarat.gov.in)`],
@@ -887,7 +933,7 @@ function build() {
 </section>
 `;
   page('contact.html', 'Contact & Site Visit | The Stories, Naranpura Ahmedabad',
-    'Book a site visit to The Stories near Naranpura Sports Complex, Ahmedabad. Call +91 98985 54542, WhatsApp, or submit an enquiry for 3 BHK & 4 BHK Duplex.', ct);
+    `Book a site visit to The Stories near Naranpura Sports Complex, Ahmedabad. Call ${PHONE}, WhatsApp, or submit an enquiry for 3 BHK & 4 BHK Duplex.`, ct);
 
   // ----- HTML SITEMAP -----
   const sm = banner('HTML Sitemap', 'Browse all pages, floor plans, resources, and legal documents of The Stories.', 'the-stories-exterior-day', 'HTML Sitemap') + `
@@ -915,8 +961,8 @@ function build() {
       <h3>Media &amp; Brochure</h3>
       <ul>
         <li><a href="gallery.html">Architectural &amp; Interior Gallery</a></li>
-        <li><a href="${PROJECT_VIDEO}" target="_blank" rel="noopener">The Stories Project Video</a></li>
-        <li><a href="${SAMPLE_VIDEO}" target="_blank" rel="noopener">Sample House Video Tour</a></li>
+        <li><a href="#video-modal" data-video="${e(PROJECT_VIDEO)}" data-video-title="The Stories Project Video">The Stories Project Video</a></li>
+        <li><a href="#video-modal" data-video="${e(SAMPLE_VIDEO)}" data-video-title="Sample House Video Tour">Sample House Video Tour</a></li>
         <li><a href="${BROCHURE}" target="_blank" rel="noopener">Official Brochure</a></li>
         <li><a href="${MAPS}" target="_blank" rel="noopener">Google Maps Directions</a></li>
       </ul>
@@ -946,7 +992,7 @@ function build() {
 <h2>Information Security</h2><p>We take reasonable measures to protect your personal information and do not sell your personal data to third parties.</p>
 <h2>Cookies</h2><p>Our website may use cookies or analytics tools to improve user experience and measure website performance.</p>
 <h2>Third-Party Links</h2><p>We are not responsible for the privacy practices of external websites linked from our website (such as video or map links).</p>
-<h2>Contact Us</h2><p>For any privacy-related questions, please contact our team at <a href="${TEL}">${PHONE}</a>.</p>
+<h2>Contact Us</h2><p>For any privacy-related questions, please contact our team at <a href="${TEL}">${PHONE}</a> or <a href="${MAILTO}">${e(EMAIL)}</a>.</p>
 <p>The Stories by ${e(DEVELOPER)} – All Rights Reserved.</p>`);
 
   legal('terms.html', 'Terms & Conditions', 'Terms and Conditions for using The Stories website, including accuracy of information, RERA compliance, inquiries and governing law.', `
@@ -958,7 +1004,7 @@ function build() {
 <h2>External Links</h2><p>We are not responsible for the content or services provided by third-party websites.</p>
 <h2>Limitation of Liability</h2><p>The developer shall not be responsible for temporary website interruptions or reliance on illustrative website content, subject to applicable law.</p>
 <h2>Governing Law</h2><p>These terms are governed by the applicable laws of India and Gujarat RERA regulations.</p>
-<h2>Contact Us</h2><p>For any questions regarding these terms, please contact our team at <a href="${TEL}">${PHONE}</a>.</p>
+<h2>Contact Us</h2><p>For any questions regarding these terms, please contact our team at <a href="${TEL}">${PHONE}</a> or <a href="${MAILTO}">${e(EMAIL)}</a>.</p>
 <p>The Stories by ${e(DEVELOPER)} – All Rights Reserved.</p>`);
 
   // ----- 404, sitemap.xml, robots.txt -----
