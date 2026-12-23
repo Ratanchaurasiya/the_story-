@@ -29,7 +29,8 @@ function loadEnv(filePath) {
 }
 loadEnv(path.join(__dirname, '.env'));
 
-const DIST = path.join(__dirname, 'dist');
+const OUT_DIR = path.join(__dirname, 'out');
+const DIST = fs.existsSync(path.join(OUT_DIR, 'index.html')) ? OUT_DIR : path.join(__dirname, 'dist');
 const PORT = Number(process.env.PORT) || 8080;
 const LEADS_API_ORIGIN = (() => {
   const raw = (process.env.LEADS_API || 'https://api.propkingrealty.co.in').trim();
