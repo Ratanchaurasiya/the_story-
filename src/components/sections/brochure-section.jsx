@@ -12,25 +12,22 @@ export default function BrochureSection({ onOpenBrochure }) {
   const nakedVideo = PROJECT_INFO.media.videos[1];
 
   return (
-    <section id="brochure" className="py-20 sm:py-28 relative bg-transparent text-[#f4efe6] border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="brochure" className="py-20 sm:py-28 relative bg-transparent text-fg border-t border-line">
+      <div className="shell relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Details & CTAs */}
           <MotionItem className="lg:col-span-6 space-y-6">
-            <span className="editorial-eyebrow text-[12px] font-sans font-bold uppercase tracking-[0.24em] text-[#b08d4f]">
-              OFFICIAL 28-PAGE E-BROCHURE PDF
-            </span>
             <TypewriterTitle
               as="h2"
-              className="text-4xl sm:text-5xl font-serif font-semibold text-[#f4efe6] tracking-tight block"
+              className="text-4xl sm:text-5xl font-serif font-normal text-fg block"
             >
               Download{' '}
-              <em className="italic text-[#b08d4f] font-medium">ARTEFINO | THALTEJ</em>{' '}
+              <em className="text-accent font-medium">ARTEFINO | THALTEJ</em>{' '}
               E-Brochure
             </TypewriterTitle>
-            <p className="text-sm sm:text-base text-[#a8a194] leading-relaxed">
+            <p className="text-base text-muted leading-relaxed">
               Access the complete architectural brochure for{' '}
-              <strong className="text-[#f4efe6] font-semibold">ARTEFINO | THALTEJ</strong> by {PROJECT_INFO.developer} — featuring Basement, Ground, First-Floor Podium, Typical Floor, and 4 BHK Unit Plans (Type A, B &amp; C), RERA credentials, and premium specifications.
+              <strong className="text-fg font-normal">ARTEFINO | THALTEJ</strong> by {PROJECT_INFO.developer} — featuring Basement, Ground, First-Floor Podium, Typical Floor, and 4 BHK Unit Plans (Type A, B &amp; C), RERA credentials, and premium specifications.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -40,8 +37,8 @@ export default function BrochureSection({ onOpenBrochure }) {
                 '43,200 Sq. Ft. Podium · 40+ Amenities',
                 'Only 1 Km from Palladium Mall',
               ].map((item) => (
-                <div key={item} className="flex items-center gap-2.5 text-xs text-[#f4efe6] font-medium">
-                  <CheckCircle2 className="w-4 h-4 text-[#d9bf86] shrink-0" />
+                <div key={item} className="flex items-center gap-2.5 text-[15px] text-fg font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-accent-soft shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -51,7 +48,7 @@ export default function BrochureSection({ onOpenBrochure }) {
               <a
                 href={PROJECT_INFO.media.brochurePdfUrl}
                 download={PROJECT_INFO.media.brochureFileName}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#b08d4f] text-[#0c0b09] text-xs font-bold uppercase tracking-[0.16em] hover:bg-[#c9a466] transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-accent text-on-accent text-[15px] font-normal hover:bg-accent-hover transition-colors"
               >
                 <FileText className="w-4 h-4" />
                 <span>Download E-Brochure PDF</span>
@@ -60,7 +57,7 @@ export default function BrochureSection({ onOpenBrochure }) {
               <button
                 type="button"
                 onClick={() => onOpenBrochure && onOpenBrochure()}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#121110] text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-black transition-colors cursor-pointer"
+                className="theme-ink w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ink text-cream text-[15px] font-normal hover:bg-black transition-colors cursor-pointer"
               >
                 <span>Request Floor Plans &amp; Price</span>
               </button>
@@ -69,9 +66,9 @@ export default function BrochureSection({ onOpenBrochure }) {
                 href={PROJECT_INFO.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border border-white/10 bg-[#15130f] text-[#f4efe6] text-xs font-semibold uppercase tracking-[0.14em] hover:border-[#e3cf9f] transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border border-line bg-surface text-fg text-[15px] font-normal hover:border-accent-soft transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#d9bf86]" />
+                <MessageCircle className="w-4 h-4 text-accent-soft" />
                 <span>WhatsApp {PROJECT_INFO.contact.phoneShortDisplay}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -84,9 +81,9 @@ export default function BrochureSection({ onOpenBrochure }) {
               <button
                 type="button"
                 onClick={() => setActiveVideo(furnishedVideo)}
-                className="group relative w-full rounded-[18px] overflow-hidden border border-white/10 bg-[#15130f] hover:border-[#b08d4f] transition-all text-left flex flex-col justify-between hover:shadow-[0_20px_60px_-25px_rgba(20,19,15,0.22)] cursor-pointer"
+                className="group relative w-full overflow-hidden border border-line bg-surface hover:border-accent transition-all text-left flex flex-col justify-between cursor-pointer"
               >
-                <div className="relative h-64 sm:h-72 overflow-hidden bg-[#121110]">
+                <div className="theme-ink relative h-64 sm:h-72 overflow-hidden bg-ink">
                   <img
                     src={furnishedVideo.thumbnailUrl}
                     alt={furnishedVideo.title}
@@ -94,15 +91,15 @@ export default function BrochureSection({ onOpenBrochure }) {
                     decoding="async"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-[#121110]/20 group-hover:bg-[#121110]/10 transition-colors flex items-center justify-center">
-                    <span className="w-12 h-12 rounded-full bg-[#b08d4f] text-[#0c0b09] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                  <div className="absolute inset-0 bg-ink/20 group-hover:bg-ink/10 transition-colors flex items-center justify-center">
+                    <span className="w-12 h-12 rounded-full bg-accent text-on-accent flex items-center justify-center group-hover:scale-110 transition-transform">
                       <Play className="w-4 h-4 fill-current ml-0.5" />
                     </span>
                   </div>
                 </div>
-                <div className="p-4 border-t border-white/10 flex items-center justify-between text-xs w-full bg-[#15130f]">
-                  <span className="font-semibold text-[#f4efe6]">Furnished Sample House</span>
-                  <Maximize2 className="w-4 h-4 text-[#d9bf86]" />
+                <div className="p-4 border-t border-line flex items-center justify-between text-[15px] w-full bg-surface">
+                  <span className="font-normal text-fg">Furnished Sample House</span>
+                  <Maximize2 className="w-4 h-4 text-accent-soft" />
                 </div>
               </button>
             </MotionCard>
@@ -111,9 +108,9 @@ export default function BrochureSection({ onOpenBrochure }) {
               <button
                 type="button"
                 onClick={() => setActiveVideo(nakedVideo)}
-                className="group relative w-full rounded-[18px] overflow-hidden border border-white/10 bg-[#15130f] hover:border-[#b08d4f] transition-all text-left flex flex-col justify-between hover:shadow-[0_20px_60px_-25px_rgba(20,19,15,0.22)] cursor-pointer"
+                className="group relative w-full overflow-hidden border border-line bg-surface hover:border-accent transition-all text-left flex flex-col justify-between cursor-pointer"
               >
-                <div className="relative h-64 sm:h-72 overflow-hidden bg-[#121110]">
+                <div className="theme-ink relative h-64 sm:h-72 overflow-hidden bg-ink">
                   <img
                     src={nakedVideo.thumbnailUrl}
                     alt={nakedVideo.title}
@@ -121,15 +118,15 @@ export default function BrochureSection({ onOpenBrochure }) {
                     decoding="async"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-[#121110]/20 group-hover:bg-[#121110]/10 transition-colors flex items-center justify-center">
-                    <span className="w-12 h-12 rounded-full bg-[#b08d4f] text-[#0c0b09] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                  <div className="absolute inset-0 bg-ink/20 group-hover:bg-ink/10 transition-colors flex items-center justify-center">
+                    <span className="w-12 h-12 rounded-full bg-accent text-on-accent flex items-center justify-center group-hover:scale-110 transition-transform">
                       <Play className="w-4 h-4 fill-current ml-0.5" />
                     </span>
                   </div>
                 </div>
-                <div className="p-4 border-t border-white/10 flex items-center justify-between text-xs w-full bg-[#15130f]">
-                  <span className="font-semibold text-[#f4efe6]">Naked Sample House</span>
-                  <Maximize2 className="w-4 h-4 text-[#d9bf86]" />
+                <div className="p-4 border-t border-line flex items-center justify-between text-[15px] w-full bg-surface">
+                  <span className="font-normal text-fg">Naked Sample House</span>
+                  <Maximize2 className="w-4 h-4 text-accent-soft" />
                 </div>
               </button>
             </MotionCard>

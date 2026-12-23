@@ -44,7 +44,7 @@ A copy of the original source/config is in `Evok-backup/evok-original-source.zip
 - **Enquiries are not sent anywhere yet.** Forms save to the visitor's own browser and offer WhatsApp. To receive every lead by email/CRM without a backend, create a free Formspree/Web3Forms form and set `VITE_LEAD_ENDPOINT` (see `.env.example`), then rebuild.
 - Site URL is assumed to be `https://artefino.xyz` (from the email domain and old Nginx config). Change `VITE_SITE_URL` if different.
 
-## 3D redesign (approved and integrated, 15 Dec 2026)
+## 3D redesign (15 Dec 2026, replaced by the brand redesign below)
 
 - Dark obsidian + gold theme (tokens in `src/styles/global.css`: `.af-glass`, `.af-orb`, `.af-grid-floor`, `.af-grain`, gold gradient `h1 em` / `h2 em`).
 - Home hero: lazy-loaded three.js scene of the nine towers (`src/components/media/hero-scene-3d.jsx`). It pauses off-screen and in hidden tabs and draws a still frame for reduced-motion users.
@@ -53,3 +53,12 @@ A copy of the original source/config is in `Evok-backup/evok-original-source.zip
 - Floating glass navbar and translucent mobile drawer.
 - Preview-only switches stay off in production: `VITE_HASH_ROUTER=1` (HashRouter, relative base, MP4 without HLS) is only for standalone previews.
 - Tested: lint clean; 16 routes at desktop, tablet and mobile with no JS errors, no hydration errors and no horizontal overflow; navigation, plan zoom, gallery lightbox, mobile menu and form flows pass.
+
+## Brand redesign (23 Dec 2026)
+
+- Palette: cream `#FAF2E9`, ink `#0E1C21`, bronze `#755D41`, sage `#A7A89E`. Tokens live in `src/styles/global.css`; add `theme-ink` to any section to flip it to the dark set. Vermilion `#EB5D33` is reserved for the brush mark.
+- Type: Jost, self-hosted (`@fontsource-variable/jost`). Google Fonts is no longer requested.
+- Home (`src/components/home/`): scroll ascent up the tower, brush manifesto, paint-the-bare-room canvas, room list, moving numbers, amenities slider.
+- Smooth scroll: Lenis (`src/components/routing/smooth-scroll.jsx`). Dialogs pause it through `use-modal-behavior.js`.
+- Reduced motion: the ascent becomes a plain sequence of photos and the slider scrolls natively.
+- three.js is now used only by the 3D Globe tab on the map card.

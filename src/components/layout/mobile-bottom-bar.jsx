@@ -1,28 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Calendar } from 'lucide-react';
 import { PROJECT_INFO } from '../../data/artefino.data';
+import { usePastOpening } from '../../hooks/use-past-opening';
 
-const MobileBottomBar = () => {
+/** Phone actions within thumb reach, once the opening scene has had the screen to itself. */
+export default function MobileBottomBar() {
+  const shown = usePastOpening();
   return (
-    <div className="lg:hidden fixed left-0 right-0 bottom-0 z-[95] flex gap-2.5 px-3.5 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] bg-[#0c0b09]/80 backdrop-blur-md border-t border-white/10">
-      <a
-        href={PROJECT_INFO.contact.phoneHref}
-        className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-2.5 rounded-full bg-[#121110] border border-[#121110] text-white text-[13px] font-semibold tracking-[0.04em]"
-      >
-        <Phone className="w-4 h-4" />
-        <span>Call Now</span>
-      </a>
-
-      <Link
-        to="/book-site-visit"
-        className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-2.5 rounded-full bg-[#b08d4f] border border-[#b08d4f] text-[#0c0b09] text-[13px] font-bold tracking-[0.04em]"
-      >
-        <Calendar className="w-4 h-4" />
-        <span>Book Visit</span>
-      </Link>
-    </div>
+    <nav aria-label="Quick contact" className={`quick-bar theme-ink ${shown ? '' : 'is-away'}`}>
+      <a href={PROJECT_INFO.contact.phoneHref}>Call</a>
+      <a href={PROJECT_INFO.contact.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <Link to="/book-site-visit">Private visit</Link>
+    </nav>
   );
-};
-
-export default MobileBottomBar;
+}

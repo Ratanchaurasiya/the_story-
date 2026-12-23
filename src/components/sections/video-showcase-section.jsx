@@ -37,25 +37,22 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
   };
 
   return (
-    <section id="videos" className="py-20 sm:py-28 relative bg-transparent border-t border-white/10">
-      <div className="w-[min(1200px,calc(100%-32px))] sm:w-[min(1200px,calc(100%-48px))] mx-auto space-y-12 sm:space-y-16">
+    <section id="videos" className="py-20 sm:py-28 relative bg-transparent border-t border-line">
+      <div className="shell space-y-12 sm:space-y-16">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span className="editorial-eyebrow text-[12px] font-sans font-bold uppercase tracking-[0.24em] text-[#b08d4f]">
-              Discover ARTEFINO · Sample House Films
-            </span>
-            <h2 className="font-serif font-semibold text-[clamp(36px,4.6vw,58px)] leading-[1.05] text-[#f4efe6] mt-3.5 mb-0">
-              A closer look at <em className="italic text-[#b08d4f] font-medium">your future home</em>
+            <h2 className="font-serif font-normal text-[clamp(36px,4.6vw,58px)] leading-[1.05] text-fg mt-3.5 mb-0">
+              A closer look at <em className="text-accent font-medium">your future home</em>
             </h2>
           </div>
-          <p className="max-w-[440px] text-[#a8a194] text-sm sm:text-base m-0 leading-relaxed">
+          <p className="max-w-[440px] text-muted text-base m-0 leading-relaxed">
             Watch the Furnished Sample House walkthrough, explore the 4000 Sq. Ft. Naked Sample House tour, and preview Thaltej connectivity.
           </p>
         </div>
 
         {/* 21:9 Cinema Featured Film Frame */}
-        <div className="relative rounded-[18px] overflow-hidden aspect-[16/9] lg:aspect-[21/9] bg-black border border-white/10 shadow-[0_20px_60px_-25px_rgba(20,19,15,0.28)] group">
+        <div className="relative overflow-hidden aspect-[16/9] lg:aspect-[21/9] bg-black border border-line group">
           {activeEmbeds.featured || autoPlayFeaturedOnView ? (
             <HlsVideoPlayer
               hlsSrc={featuredFilm.hlsSrc}
@@ -83,12 +80,12 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
                 loading="lazy"
                 className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-1000"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#121110]/75 via-transparent to-transparent" />
-              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[96px] h-[96px] rounded-full bg-white/15 backdrop-blur-md border border-white/35 flex items-center justify-center text-white group-hover:bg-[#b08d4f] group-hover:border-[#b08d4f] transition-all">
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent" />
+              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[96px] h-[96px] rounded-full bg-white/15 backdrop-blur-md border border-white/35 flex items-center justify-center text-cream group-hover:bg-accent group-hover:border-accent transition-all">
                 <Play className="w-8 h-8 fill-white ml-1" />
               </span>
-              <span className="absolute left-7 bottom-6 text-left text-white">
-                <span className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#e3cf9f] block">
+              <span className="absolute left-7 bottom-6 text-left text-cream">
+                <span className="text-[15px] font-sans text-accent-soft block">
                   Sample House Ready · HLS Video
                 </span>
                 <strong className="font-serif text-3xl sm:text-4xl font-medium block mt-0.5">
@@ -112,11 +109,11 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
                 tilt={1.5}
                 delay={idx * 0.05}
                 hoverY={-3}
-                className="bg-[#15130f] border border-white/10 rounded-[18px] p-4 sm:p-6 lg:p-7 hover:border-[#b08d4f]/70 transition-colors shadow-xs"
+                className="border-t border-line py-4 sm:py-6 lg:py-7 transition-colors shadow-xs"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
                   <div
-                    className={`lg:col-span-7 relative aspect-[16/9] w-full rounded-[14px] overflow-hidden bg-[#121110] group ${isReversed ? 'lg:order-2' : ''
+                    className={`theme-ink lg:col-span-7 relative aspect-[16/9] w-full overflow-hidden bg-ink group ${isReversed ? 'lg:order-2' : ''
                       }`}
                   >
                     {isPlayingInline ? (
@@ -154,8 +151,8 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
                           loading="lazy"
                           className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute inset-0 bg-[#121110]/25 group-hover:bg-[#121110]/10 transition-colors flex items-center justify-center">
-                          <span className="w-16 h-16 rounded-full bg-[#b08d4f] text-[#0c0b09] flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                        <div className="absolute inset-0 bg-ink/25 group-hover:bg-ink/10 transition-colors flex items-center justify-center">
+                          <span className="w-16 h-16 rounded-full bg-accent text-on-accent flex items-center justify-center group-hover:scale-110 transition-transform">
                             <Play className="w-6 h-6 fill-current ml-0.5" />
                           </span>
                         </div>
@@ -163,7 +160,7 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
                     )}
 
                     <div className="absolute top-3.5 left-3.5 pointer-events-none flex items-center gap-2">
-                      <span className="px-3 py-1 rounded-full bg-[#121110]/85 backdrop-blur-md border border-white/15 text-[#e3cf9f] text-[10px] font-sans font-bold uppercase tracking-[0.2em]">
+                      <span className="theme-ink px-3 py-1 rounded-full bg-ink/85 backdrop-blur-md border border-line text-accent-soft text-[15px] font-sans font-normal">
                         {video.tag}
                       </span>
                     </div>
@@ -172,7 +169,7 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
                       type="button"
                       onClick={() => openFullscreen(video)}
                       aria-label={`Open ${video.title} in fullscreen`}
-                      className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-[#121110]/85 border border-white/25 text-white hover:bg-[#b08d4f] hover:border-[#b08d4f] flex items-center justify-center transition-colors cursor-pointer shadow-lg"
+                      className="theme-ink absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-ink/85 border border-white/25 text-cream hover:bg-accent hover:border-accent flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <Maximize2 className="w-4 h-4" />
                     </button>
@@ -184,22 +181,22 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
                   >
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="inline-flex items-center gap-2 text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#b08d4f]">
-                          <span className="w-6 h-6 rounded-full bg-[#b08d4f]/15 text-[#d9bf86] inline-flex items-center justify-center text-[10px] tracking-normal">
+                        <span className="inline-flex items-center gap-2 text-[15px] font-sans font-normal text-accent">
+                          <span className="w-6 h-6 rounded-full bg-accent/15 text-accent-soft inline-flex items-center justify-center text-[15px] tracking-normal">
                             {video.number}
                           </span>
                           {video.badge}
                         </span>
-                        <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.14em] text-[#a8a194]">
+                        <span className="text-[15px] font-sans font-normal text-muted">
                           {video.videoSrc ? 'HD Walkthrough' : 'YouTube Video'}
                         </span>
                       </div>
 
-                      <h3 className="font-serif font-semibold text-[clamp(28px,3vw,38px)] leading-[1.1] text-[#f4efe6] m-0">
+                      <h3 className="font-serif font-normal text-[clamp(28px,3vw,38px)] leading-[1.1] text-fg m-0">
                         {video.title}
                       </h3>
 
-                      <p className="text-sm sm:text-[15px] text-[#a8a194] leading-relaxed m-0">
+                      <p className="text-base text-muted leading-relaxed m-0">
                         {video.description}
                       </p>
 
@@ -207,7 +204,7 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
                         {video.highlights.map((tag) => (
                           <span
                             key={tag}
-                            className="px-3 py-1 rounded-full bg-[#0c0b09] border border-white/10 text-[11px] font-medium text-[#d6cfc1]"
+                            className="px-3 py-1 rounded-full bg-canvas border border-line text-[15px] font-medium text-fg-soft"
                           >
                             {tag}
                           </span>
@@ -215,11 +212,11 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
                       </div>
                     </div>
 
-                    <div className="pt-5 border-t border-white/10 flex flex-wrap items-center gap-3">
+                    <div className="pt-5 border-t border-line flex flex-wrap items-center gap-3">
                       <button
                         type="button"
                         onClick={() => openFullscreen(video)}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#b08d4f] hover:bg-[#c9a466] text-[#0c0b09] text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-hover text-on-accent text-[15px] font-normal transition-colors cursor-pointer"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>Watch Fullscreen</span>
@@ -229,10 +226,10 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
                         href={video.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-white/10 bg-[#0c0b09] hover:border-[#e3cf9f] text-xs font-semibold text-[#f4efe6] transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-line bg-canvas hover:border-accent-soft text-[15px] font-normal text-fg transition-colors"
                       >
                         <span>{video.videoSrc ? 'Direct Video File' : 'Open on YouTube'}</span>
-                        <ExternalLink className="w-3 h-3 text-[#d9bf86]" />
+                        <ExternalLink className="w-3 h-3 text-accent-soft" />
                       </a>
                     </div>
                   </div>
@@ -246,17 +243,17 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
         <div className="space-y-6 pt-2">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#b08d4f]">
+              <span className="inline-flex items-center gap-1.5 text-[15px] font-sans font-normal text-accent">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>ARTEFINO AT A GLANCE</span>
+                <span>At a glance</span>
               </span>
-              <h3 className="text-3xl font-serif font-semibold text-[#f4efe6] mt-1.5">
-                Community <em className="italic text-[#b08d4f] font-medium">Specifications</em>
+              <h3 className="text-3xl font-serif font-normal text-fg mt-1.5">
+                Community <em className="text-accent font-medium">Specifications</em>
               </h3>
             </div>
             <Link
               to="/floor-plans"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#f4efe6] hover:text-[#b08d4f]"
+              className="inline-flex items-center gap-1.5 text-[15px] font-normal text-fg hover:text-accent"
             >
               <span>Explore Floor Plans</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -269,12 +266,12 @@ export default function VideoShowcaseSection({ autoPlayFeaturedOnView = false })
                 key={feat.category}
                 delay={idx * 0.04}
                 hoverY={-3}
-                className="bg-[#15130f] border border-white/10 hover:border-[#b08d4f] rounded-[18px] p-5 transition-colors"
+                className="border-t border-line py-5 transition-colors"
               >
-                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.16em] text-[#b08d4f] block">
+                <span className="text-[15px] font-sans font-normal text-accent block">
                   {String(idx + 1).padStart(2, '0')} · {feat.category}
                 </span>
-                <p className="text-xs sm:text-sm font-medium text-[#f4efe6] mt-1.5 leading-relaxed">
+                <p className="text-[15px] font-medium text-fg mt-1.5 leading-relaxed">
                   {feat.detail}
                 </p>
               </MotionCard>

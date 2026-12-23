@@ -6,11 +6,11 @@ export default function Breadcrumbs({ items = [], dark = false }) {
   if (!items.length) return null;
 
   return (
-    <nav aria-label="Breadcrumb" className="inline-flex flex-wrap items-center gap-1.5 text-xs font-sans">
+    <nav aria-label="Breadcrumb" className="inline-flex flex-wrap items-center gap-1.5 text-[15px] font-sans">
       <Link
         to="/"
         className={`inline-flex items-center gap-1.5 transition-colors ${
-          dark ? 'text-[#cfc8b8] hover:text-[#e3cf9f]' : 'text-[#a8a194] hover:text-[#b08d4f]'
+          dark ? 'text-muted hover:text-accent-soft' : 'text-muted hover:text-accent'
         }`}
       >
         <Home className="w-3.5 h-3.5" />
@@ -21,11 +21,11 @@ export default function Breadcrumbs({ items = [], dark = false }) {
         const isLast = idx === items.length - 1;
         return (
           <React.Fragment key={item.label}>
-            <ChevronRight className={`w-3.5 h-3.5 ${dark ? 'text-white/30' : 'text-[#b08d4f]/60'}`} />
+            <ChevronRight className={`w-3.5 h-3.5 ${dark ? 'text-cream/30' : 'text-accent/60'}`} />
             {isLast || !item.to ? (
               <span
                 aria-current="page"
-                className={`font-semibold ${dark ? 'text-[#e3cf9f]' : 'text-[#f4efe6]'}`}
+                className={`font-semibold ${dark ? 'text-accent-soft' : 'text-fg'}`}
               >
                 {item.label}
               </span>
@@ -33,7 +33,7 @@ export default function Breadcrumbs({ items = [], dark = false }) {
               <Link
                 to={item.to}
                 className={`transition-colors ${
-                  dark ? 'text-[#cfc8b8] hover:text-[#e3cf9f]' : 'text-[#a8a194] hover:text-[#b08d4f]'
+                  dark ? 'text-muted hover:text-accent-soft' : 'text-muted hover:text-accent'
                 }`}
               >
                 {item.label}

@@ -1,0 +1,877 @@
+/* ───────────── 1. Ascent: up through the tower ───────────── */
+
+.ascent-track {
+  position: relative;
+  height: 620vh;
+  background: var(--ink);
+}
+
+.ascent-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.ascent-opening,
+.ascent-ride {
+  position: absolute;
+  inset: 0;
+}
+
+.ascent-dusk {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 49.65% 50% !important;
+}
+
+.ascent-dusk-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(14 28 33 / 0.88) 0%, rgb(14 28 33 / 0.5) 24%, transparent 48%);
+}
+
+.ascent-title {
+  position: absolute;
+  inset: auto var(--gutter) clamp(28px, 5svh, 56px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 48px;
+}
+
+.ascent-wordmark {
+  width: min(58vw, 1100px);
+  height: auto;
+}
+
+.ascent-title-side {
+  max-width: 300px;
+  padding-bottom: 0.6vw;
+}
+
+.ascent-title-side p {
+  margin-top: 18px;
+}
+
+.ascent-signature {
+  width: clamp(150px, 15vw, 240px);
+  height: auto;
+}
+
+.ascent-strip {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.ascent-scene {
+  position: absolute;
+  inset-inline: 0;
+  height: 100svh;
+}
+
+.ascent-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ascent-photo {
+  position: absolute;
+  inset: -12svh 0;
+}
+
+.ascent-aerial {
+  inset: 0;
+}
+
+.ascent-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ascent-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(14 28 33 / 0.86) 0%, rgb(14 28 33 / 0.42) 34%, transparent 62%);
+}
+
+/* Concrete floor between two levels, with a warm cove light under it like the real stair core */
+.ascent-slab {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 12svh;
+  background: linear-gradient(to bottom, #0a161a 0%, var(--ink) 55%, #3a2a1c 90%, #d79a5c 100%);
+}
+
+.ascent-copy {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(28px, 6svh, 64px);
+  max-width: min(640px, calc(100% - var(--gutter) * 2));
+}
+
+.ascent-copy .type-lead {
+  margin-top: 18px;
+  max-width: 34ch;
+  color: var(--fg-soft);
+}
+
+.ascent-measure {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(64.6% - 1.25em);
+  text-align: center;
+  font-size: clamp(44px, 6vw, 104px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 60px rgb(14 28 33 / 0.7), 0 0 12px rgb(14 28 33 / 0.45);
+}
+
+.ascent-panel {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(28px, 6svh, 64px);
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.ascent-stops {
+  display: grid;
+  justify-items: end;
+}
+
+/* The lift display counts upwards, so the buttons read bottom to top as well */
+.ascent-stops button {
+  order: calc(4 - var(--n, 0));
+  min-height: 36px;
+  padding: 4px 0;
+  font-size: 16px;
+  color: var(--fg);
+  opacity: 0.72;
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.ascent-stops button:nth-child(1) { --n: 1; }
+.ascent-stops button:nth-child(2) { --n: 2; }
+.ascent-stops button:nth-child(3) { --n: 3; }
+.ascent-stops button:nth-child(4) { --n: 4; }
+
+.ascent-stops button[aria-current],
+.ascent-stops button:hover {
+  opacity: 1;
+}
+
+.ascent-stops button[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+.ascent-floor {
+  min-width: 1.15em;
+  text-align: right;
+  font-size: clamp(88px, 13vw, 220px);
+  font-weight: 200;
+  line-height: 0.74;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .ascent-track {
+    height: 540vh;
+  }
+
+  .ascent-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    bottom: 40px;
+  }
+
+  .ascent-wordmark {
+    width: 100%;
+  }
+
+  .ascent-title-side {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: none;
+    width: 100%;
+  }
+
+  .ascent-title-side p {
+    margin: 0;
+    font-size: 16px;
+    max-width: 18ch;
+  }
+
+  .ascent-signature {
+    flex-shrink: 0;
+    width: 132px;
+  }
+
+  .ascent-copy {
+    bottom: 40px;
+  }
+
+  .ascent-panel {
+    top: 84px;
+    bottom: auto;
+  }
+
+  .ascent-stops {
+    display: none;
+  }
+
+  .ascent-floor {
+    line-height: 0.8;
+  }
+}
+
+/* Upright screens turn the aerial on its side so the courtyard and its measure run full height */
+@media (max-aspect-ratio: 4/5) {
+  .ascent-aerial {
+    inset: 50% auto auto 50%;
+    width: 100svh;
+    height: 100vw;
+    margin: -50vw 0 0 -50svh;
+    transform: rotate(90deg) !important;
+  }
+
+  .ascent-measure {
+    top: 40%;
+    padding-left: 24px;
+    text-align: left;
+    left: 36%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascent-track,
+  .ascent-stage {
+    height: auto;
+  }
+
+  .ascent-stage,
+  .ascent-ride,
+  .ascent-strip,
+  .ascent-scene {
+    position: relative;
+    top: auto !important;
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .ascent-opening {
+    position: relative;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .ascent-dusk,
+  .ascent-title {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .ascent-scene {
+    overflow: hidden;
+  }
+
+  .ascent-slab,
+  .ascent-panel {
+    display: none;
+  }
+
+  .ink-word {
+    opacity: 1 !important;
+  }
+
+  .manifesto-brush g {
+    mask: none;
+  }
+}
+
+/* ───────────── 2. Manifesto ───────────── */
+
+.manifesto {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: center;
+  gap: 5vw;
+  padding-block: clamp(120px, 17vw, 280px);
+}
+
+.manifesto-text {
+  margin: 0;
+  max-width: 17em;
+  font-size: clamp(34px, 4.7vw, 84px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.manifesto-brush {
+  justify-self: center;
+  width: auto;
+  height: clamp(300px, 46vw, 800px);
+}
+
+@media (max-width: 767px) {
+  .manifesto {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+
+  .manifesto-brush {
+    justify-self: end;
+    height: 74vw;
+    margin-right: 8vw;
+  }
+}
+
+/* ───────────── 3. Paint the room ───────────── */
+
+.paint-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding-bottom: clamp(32px, 4vw, 64px);
+}
+
+.paint-head h2 {
+  max-width: 13em;
+}
+
+.paint-head .btn {
+  min-width: 226px;
+}
+
+.paint-frame {
+  position: relative;
+  height: min(92svh, 56.25vw);
+  min-height: 460px;
+  overflow: hidden;
+  touch-action: pan-y;
+  background: #d9c6a6;
+}
+
+.paint-frame img,
+.paint-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.paint-frame img {
+  object-fit: cover;
+}
+
+.paint-cursor {
+  display: none;
+}
+
+.paint-note {
+  padding-top: 18px;
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .paint-frame:not(.is-finished) {
+    cursor: none;
+  }
+
+  .paint-cursor {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 56px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s var(--ease-out);
+  }
+
+  .paint-cursor svg {
+    display: block;
+    width: 56px;
+    height: 99px;
+    transform: translate(-22%, -100%) rotate(6deg);
+  }
+
+  .paint-frame:not(.is-finished):hover .paint-cursor {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .paint-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .paint-frame {
+    height: 125vw;
+  }
+}
+
+/* ───────────── 4. Rooms ───────────── */
+
+.rooms-title {
+  padding-bottom: clamp(32px, 4vw, 64px);
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(28px, 4vw, 72px);
+}
+
+.rooms-photo {
+  position: relative;
+  grid-row: span 2;
+  align-self: stretch;
+  min-height: clamp(420px, 56vw, 900px);
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.rooms-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rooms-wipe {
+  animation: roomWipe 0.9s var(--ease-in-out) both;
+}
+
+@keyframes roomWipe {
+  from {
+    clip-path: inset(0 0 0 100%);
+    transform: scale(1.08);
+  }
+
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
+.rooms-film {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), transform 0.16s var(--ease-out);
+}
+
+.rooms-film:active {
+  transform: scale(0.97);
+}
+
+.rooms-film:focus-visible {
+  outline-color: var(--cream);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rooms-film:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+}
+
+.rooms-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rooms-list button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 46px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: clamp(19px, 1.5vw, 25px);
+  font-weight: 300;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.3s var(--ease-out), padding 0.45s var(--ease-out);
+}
+
+.rooms-list button[aria-pressed='true'] {
+  padding-left: 14px;
+  color: var(--fg);
+  font-weight: 400;
+}
+
+.rooms-size {
+  font-size: 15px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.rooms-plan {
+  align-self: end;
+}
+
+.rooms-plan-sheet {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.rooms-plan-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.rooms-marker {
+  position: absolute;
+  background: rgb(117 93 65 / 0.34);
+  outline: 1.5px solid var(--bronze);
+  transition: all 0.6s var(--ease-out);
+}
+
+@media (max-width: 1023px) {
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rooms-photo {
+    grid-row: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .rooms-list button {
+    min-height: 48px;
+  }
+}
+
+/* ───────────── 5. Scale ───────────── */
+
+.scale {
+  padding-top: clamp(24px, 4vw, 64px);
+}
+
+.scale-lines {
+  margin: 0;
+  list-style: none;
+}
+
+.scale-lines li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.22em;
+  font-size: clamp(33px, 6.3vw, 116px);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+
+.scale-lines li:nth-child(2) {
+  justify-content: center;
+}
+
+.scale-lines li:nth-child(3) {
+  justify-content: flex-end;
+}
+
+.scale-figure {
+  display: inline-flex;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.scale-digit {
+  height: 1.18em;
+  overflow: hidden;
+}
+
+.scale-digit > span {
+  display: block;
+  transition: transform 1.8s var(--ease-in-out);
+}
+
+.scale-digit > span > span {
+  display: block;
+  height: 1.18em;
+}
+
+.scale-image {
+  margin-top: clamp(24px, 3vw, 56px);
+  overflow: hidden;
+}
+
+.scale-image img {
+  display: block;
+  width: 100%;
+  height: min(100svh, 62vw);
+  min-height: 440px;
+  object-fit: cover;
+  object-position: 40% 60%;
+}
+
+@media (max-width: 767px) {
+  .scale-lines li,
+  .scale-lines li:nth-child(n) {
+    justify-content: flex-start;
+    line-height: 1.1;
+    padding-block: 10px;
+  }
+
+  .scale-digit,
+  .scale-digit > span > span {
+    height: 1.1em;
+  }
+}
+
+/* ───────────── 6. Podium slider ───────────── */
+
+.podium {
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.podium-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: clamp(36px, 4.5vw, 72px);
+}
+
+.podium-head h2 {
+  max-width: 12em;
+}
+
+.podium-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.podium-controls button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid color-mix(in srgb, var(--fg) 34%, transparent);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), transform 0.16s var(--ease-out);
+}
+
+.podium-controls button:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .podium-controls button:hover {
+    background: var(--fg);
+    color: var(--canvas);
+  }
+}
+
+.podium-rail {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.podium-rail:focus-visible {
+  outline-offset: -4px;
+}
+
+.podium-rail:not(.is-live) {
+  touch-action: auto;
+}
+
+.podium-rail.is-live {
+  overflow: hidden;
+  cursor: grab;
+}
+
+.podium-rail.is-live:active {
+  cursor: grabbing;
+}
+
+.podium-slide {
+  --h: clamp(340px, 62svh, 640px);
+  flex-shrink: 0;
+  width: min(calc(var(--h) * var(--ratio) + 20px), 86vw);
+  margin: 0;
+  padding-inline: 10px;
+}
+
+.podium-photo {
+  height: var(--h);
+  overflow: hidden;
+}
+
+.podium-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.podium-slide figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  padding-top: 16px;
+  font-size: 20px;
+}
+
+.podium-slide figcaption span + span {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.podium-foot {
+  padding-top: clamp(36px, 4vw, 64px);
+}
+
+@media (max-width: 767px) {
+  .podium-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ───────────── 7. Place and credits ───────────── */
+
+.place {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 130px);
+}
+
+.place-photo {
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+}
+
+.place-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.place-copy .type-lead {
+  margin-top: 22px;
+  color: var(--muted);
+}
+
+.place-list {
+  margin: clamp(32px, 4vw, 64px) 0;
+}
+
+.place-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+}
+
+.place-list dd {
+  margin: 0;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.place-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+}
+
+.credits {
+  padding-bottom: clamp(110px, 14vw, 230px);
+}
+
+.credits dl {
+  margin: 0;
+}
+
+.credits dl > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  gap: clamp(16px, 2vw, 32px);
+  padding-block: 0.12em;
+  font-size: clamp(22px, 3.3vw, 58px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.credits dt {
+  text-align: right;
+  font-size: clamp(15px, 1.2vw, 20px);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.credits dd {
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .place {
+    grid-template-columns: 1fr;
+  }
+
+  .credits dl > div {
+    grid-template-columns: 92px 1fr;
+  }
+
+  .credits dt {
+    text-align: left;
+  }
+}

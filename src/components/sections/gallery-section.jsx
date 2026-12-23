@@ -59,23 +59,20 @@ export default function GallerySection() {
   };
 
   return (
-    <section id="gallery" className="py-20 sm:py-28 relative bg-transparent border-t border-white/10">
-      <div className="w-[min(1200px,calc(100%-32px))] sm:w-[min(1200px,calc(100%-48px))] mx-auto relative z-10">
+    <section id="gallery" className="py-20 sm:py-28 relative bg-transparent border-t border-line">
+      <div className="shell relative z-10">
         {/* Gallery Head + Pill Filters */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
           <div className="min-w-0">
-            <span className="editorial-eyebrow text-[12px] font-sans font-bold uppercase tracking-[0.24em] text-[#b08d4f]">
-              Project Gallery · Renders &amp; Walkthroughs
-            </span>
-            <h2 className="font-serif font-semibold text-[clamp(36px,4.6vw,58px)] leading-[1.05] text-[#f4efe6] mt-3.5 mb-0">
-              Architecture, interiors &amp; <em className="italic text-[#b08d4f] font-medium">open spaces</em>
+            <h2 className="font-serif font-normal text-[clamp(36px,4.6vw,58px)] leading-[1.05] text-fg mt-3.5 mb-0">
+              Architecture, interiors &amp; <em className="text-accent font-medium">open spaces</em>
             </h2>
           </div>
 
           <div
             role="group"
             aria-label="Gallery category filters"
-            className="inline-flex flex-nowrap items-center gap-1 bg-[#0c0b09] border border-white/10 rounded-full p-[5px] max-w-full overflow-x-auto shrink-0 self-start lg:self-auto"
+            className="inline-flex flex-nowrap items-center gap-1 bg-canvas border border-line rounded-full p-[5px] max-w-full overflow-x-auto shrink-0 self-start lg:self-auto"
           >
             {categories.map((cat) => (
               <button
@@ -83,10 +80,10 @@ export default function GallerySection() {
                 type="button"
                 aria-pressed={activeCategory === cat}
                 onClick={() => handleCategoryChange(cat)}
-                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[15px] font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   activeCategory === cat
-                    ? 'bg-[#e3cf9f] text-[#0c0b09]'
-                    : 'text-[#a8a194] hover:text-[#f4efe6]'
+                    ? 'bg-accent-soft text-on-accent'
+                    : 'text-muted hover:text-fg'
                 }`}
               >
                 {cat}
@@ -117,7 +114,7 @@ export default function GallerySection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.5, delay: (idx % 6) * 0.04, ease: [0.2, 0.7, 0.2, 1] }}
-                className={`group relative overflow-hidden rounded-[14px] bg-white/[0.05] p-0 border-0 text-left ${
+                className={`group relative overflow-hidden bg-fg/[0.05] p-0 border-0 text-left ${
                   isVideo ? 'cursor-pointer' : 'cursor-zoom-in'
                 } ${spanClasses}`}
               >
@@ -128,21 +125,21 @@ export default function GallerySection() {
                   decoding="async"
                   className="w-full h-full object-cover object-center group-hover:scale-[1.07] transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a09]/75 via-[#0a0a09]/10 to-transparent opacity-60 sm:opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300" />
                 {isVideo ? (
-                  <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#b08d4f] text-[#0c0b09] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                  <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-accent text-on-accent flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Play className="w-4 h-4 fill-current ml-0.5" />
                   </span>
                 ) : (
-                  <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-[#f4efe6] opacity-0 group-hover:opacity-100 flex items-center justify-center shadow-md transition-all">
+                  <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-fg opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
                     <Expand className="w-4 h-4" />
                   </span>
                 )}
-                <div className="absolute left-4 right-4 bottom-3.5 z-[1] translate-y-1 sm:translate-y-2 sm:opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#e3cf9f]">
+                <div className="absolute left-4 right-4 bottom-3.5 z-[1] translate-y-1 sm:translate-y-2 sm:opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-300">
+                  <span className="block text-[15px] font-normal text-cream">
                     {item.category}
                   </span>
-                  <span className="block font-serif text-base sm:text-lg font-medium text-white leading-snug truncate">
+                  <span className="block font-serif text-base sm:text-lg font-medium text-cream leading-snug truncate">
                     {item.title}
                   </span>
                 </div>
@@ -151,7 +148,7 @@ export default function GallerySection() {
           })}
         </div>
 
-        <div className="flex flex-wrap justify-between gap-3 text-[13px] text-[#a8a194] pt-5">
+        <div className="flex flex-wrap justify-between gap-3 text-[15px] text-muted pt-5">
           <span>{String(filteredItems.length).padStart(2, '0')} visuals</span>
           <span>Tap any image or tour to view full screen</span>
         </div>
@@ -163,7 +160,7 @@ export default function GallerySection() {
         createPortal(
           <div
             ref={viewerRef}
-            className="fixed inset-0 z-[300] bg-[#090908]/95 flex items-center justify-center p-4 pt-20 pb-16 sm:p-[60px_6vw]"
+            className="theme-ink fixed inset-0 z-[300] bg-canvas/95 flex items-center justify-center p-4 pt-20 pb-16 sm:p-[60px_6vw]"
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.title}
@@ -175,7 +172,7 @@ export default function GallerySection() {
               type="button"
               onClick={closeViewer}
               aria-label="Close viewer"
-              className="fixed top-5 right-6 z-30 w-12 h-12 rounded-full border border-white/35 bg-transparent text-white hover:bg-white hover:text-[#0c0b09] flex items-center justify-center cursor-pointer transition-colors"
+              className="fixed top-5 right-6 z-30 w-12 h-12 rounded-full border border-white/35 bg-transparent text-cream hover:bg-white hover:text-ink flex items-center justify-center cursor-pointer transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -189,7 +186,7 @@ export default function GallerySection() {
                     showPrev();
                   }}
                   aria-label="Previous item"
-                  className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full border border-white/35 bg-white/10 text-white hover:bg-white hover:text-[#0c0b09] flex items-center justify-center cursor-pointer transition-colors"
+                  className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full border border-white/35 bg-white/10 text-cream hover:bg-white hover:text-ink flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -201,7 +198,7 @@ export default function GallerySection() {
                     showNext();
                   }}
                   aria-label="Next item"
-                  className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full border border-white/35 bg-white/10 text-white hover:bg-white hover:text-[#0c0b09] flex items-center justify-center cursor-pointer transition-colors"
+                  className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full border border-white/35 bg-white/10 text-cream hover:bg-white hover:text-ink flex items-center justify-center cursor-pointer transition-colors"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -213,7 +210,7 @@ export default function GallerySection() {
               onClick={(e) => e.stopPropagation()}
             >
               {activeItem.type === 'video' ? (
-                <div className="w-full aspect-video rounded-[10px] overflow-hidden bg-black shadow-2xl">
+                <div className="w-full aspect-video overflow-hidden bg-black">
                   {activeItem.hlsSrc || activeItem.videoSrc ? (
                     <HlsVideoPlayer
                       hlsSrc={activeItem.hlsSrc}
@@ -240,10 +237,10 @@ export default function GallerySection() {
                   src={activeItem.src}
                   alt={activeItem.title}
                   decoding="async"
-                  className="max-w-full max-h-[74dvh] object-contain rounded-[10px]"
+                  className="max-w-full max-h-[74dvh] object-contain"
                 />
               )}
-              <div className="mt-4 text-center text-white text-xs tracking-[0.16em] uppercase">
+              <div className="mt-4 text-center text-cream text-[15px]">
                 {activeItem.title} · {activeIndex + 1} / {filteredItems.length}
               </div>
             </div>

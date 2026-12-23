@@ -4,11 +4,10 @@ import { MotionConfig } from 'framer-motion';
 import MainLayout from './layouts/main-layout';
 import AppRouter from './router/app-router';
 import ScrollToTop from './components/routing/scroll-to-top';
-import ArchitecturalBackdrop from './components/ui/architectural-backdrop';
-import ScrollProgressBar from './components/ui/scroll-progress-bar';
+import SmoothScroll from './components/routing/smooth-scroll';
+import BrandSprite from './components/brand/brand-sprite';
 import FloatingWhatsApp from './components/layout/floating-whatsapp';
 import MobileBottomBar from './components/layout/mobile-bottom-bar';
-import BackToTop from './components/layout/back-to-top';
 import ToastNotification from './components/ui/toast-notification';
 import BrochureModal from './components/modals/brochure-modal';
 import { useDocumentMeta } from './hooks/use-document-meta';
@@ -22,7 +21,7 @@ function App() {
   useDocumentMeta(pathname);
 
   const showToast = useCallback((message, type = 'success') => {
-    setToast({ message, type, id: Date.now() });
+    setToast(message ? { message, type, id: Date.now() } : null);
   }, []);
 
   const dismissToast = useCallback(() => setToast(null), []);
@@ -39,24 +38,22 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <SmoothScroll />
       <ScrollToTop />
+      <BrandSprite />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[400] focus:px-5 focus:py-3 focus:rounded-full focus:bg-[#14130f] focus:text-white focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[400] focus:px-5 focus:py-3 focus:rounded-full focus:bg-ink focus:text-cream focus:text-sm focus:font-semibold"
       >
         Skip to main content
       </a>
-      <div className="min-h-screen relative font-sans bg-[#0c0b09] text-[#f4efe6]">
-        <ScrollProgressBar />
-        <ArchitecturalBackdrop />
-
+      <div className="min-h-screen relative font-sans bg-canvas text-fg">
         <MainLayout onOpenBrochure={openBrochureModal}>
           <AppRouter onOpenBrochure={openBrochureModal} onShowToast={showToast} />
         </MainLayout>
 
         <FloatingWhatsApp />
         <MobileBottomBar />
-        <BackToTop />
 
         <BrochureModal
           isOpen={isBrochureOpen}

@@ -7,21 +7,18 @@ import { LOCATION_LANDMARKS, CONNECTIVITY_GROUPS, PROJECT_INFO } from '../../dat
 
 export default function LocationSection() {
   return (
-    <section id="location" className="py-20 sm:py-28 relative bg-transparent border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-14">
+    <section id="location" className="py-20 sm:py-28 relative bg-transparent border-t border-line">
+      <div className="shell relative z-10 space-y-14">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-line pb-8">
           <div className="space-y-3 max-w-2xl">
-            <span className="editorial-eyebrow text-[12px] font-sans font-bold uppercase tracking-[0.24em] text-[#b08d4f]">
-              LOCATION ADVANTAGE · 1–10 MINUTES
-            </span>
             <TypewriterTitle
               as="h2"
-              className="text-4xl sm:text-5xl font-serif font-semibold text-[#f4efe6] tracking-tight block"
+              className="text-4xl sm:text-5xl font-serif font-normal text-fg block"
             >
-              Connected to <em className="italic text-[#b08d4f] font-medium">what matters.</em>
+              Connected to <em className="text-accent font-medium">what matters.</em>
             </TypewriterTitle>
-            <p className="text-sm sm:text-base text-[#a8a194] leading-relaxed">
+            <p className="text-base text-muted leading-relaxed">
               Positioned along Artefino Road, Next to Prime Street Bungalows near Zydus Cancer Hospital — just 1 km from Palladium Mall with rapid 1 to 10 minute access across Thaltej.
             </p>
           </div>
@@ -30,7 +27,7 @@ export default function LocationSection() {
             href={PROJECT_INFO.media.googleMapsShortUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#b08d4f] text-[#0c0b09] text-xs font-bold uppercase tracking-[0.16em] hover:bg-[#c9a466] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-accent text-on-accent text-[15px] font-normal hover:bg-accent-hover transition-colors shrink-0"
           >
             <Navigation className="w-4 h-4" />
             <span>Open Google Maps Directions</span>
@@ -48,25 +45,25 @@ export default function LocationSection() {
             <MotionCard
               delay={0.12}
               hoverY={0}
-              className="h-full p-6 sm:p-8 bg-[#0c0b09] border border-white/10 rounded-[18px] flex flex-col gap-5"
+              className="h-full py-6 sm:py-8 border-t border-line flex flex-col gap-5"
             >
-              <div className="flex items-start gap-3 border-b border-white/10 pb-4 shrink-0">
-                <MapPin className="w-5 h-5 text-[#d9bf86] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 border-b border-line pb-4 shrink-0">
+                <MapPin className="w-5 h-5 text-accent-soft shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#b08d4f] block">
-                    SITE ADDRESS
+                  <span className="text-[15px] font-sans font-normal text-accent block">
+                    Site address
                   </span>
-                  <p className="text-sm font-serif font-semibold text-[#f4efe6] mt-1 leading-relaxed">
+                  <p className="text-base font-serif font-normal text-fg mt-1 leading-relaxed">
                     {PROJECT_INFO.address}
                   </p>
                 </div>
               </div>
 
               <div className="flex-1 flex flex-col gap-2">
-                <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#a8a194] block shrink-0">
-                  THE NEIGHBOURHOOD
+                <span className="text-[15px] font-sans font-normal text-muted block shrink-0">
+                  The neighbourhood
                 </span>
-                <div className="flex-1 divide-y divide-white/10">
+                <div className="flex-1 divide-y divide-line">
                   {LOCATION_LANDMARKS.map((lm, idx) => (
                     <MotionCard
                       key={lm.name}
@@ -75,13 +72,13 @@ export default function LocationSection() {
                       className="py-4 flex items-start justify-between gap-3 bg-transparent border-0 shadow-none"
                     >
                       <div className="flex items-start gap-3">
-                        <Landmark className="w-4 h-4 text-[#d9bf86] shrink-0 mt-1" />
+                        <Landmark className="w-4 h-4 text-accent-soft shrink-0 mt-1" />
                         <div>
-                          <h4 className="text-sm font-semibold text-[#f4efe6]">{lm.name}</h4>
-                          <p className="text-xs text-[#a8a194] mt-0.5 leading-relaxed">{lm.detail}</p>
+                          <h4 className="text-base font-normal text-fg">{lm.name}</h4>
+                          <p className="text-[15px] text-muted mt-0.5 leading-relaxed">{lm.detail}</p>
                         </div>
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#d9bf86] bg-[#b08d4f]/15 rounded-full px-3 py-1 whitespace-nowrap shrink-0">
+                      <span className="text-[15px] font-normal text-accent-soft bg-accent/15 rounded-full px-3 py-1 whitespace-nowrap shrink-0">
                         {lm.category}
                       </span>
                     </MotionCard>
@@ -98,18 +95,18 @@ export default function LocationSection() {
             <MotionCard
               key={group.title}
               delay={idx * 0.05}
-              className="p-6 rounded-[18px] bg-[#0c0b09] border border-white/10 space-y-3"
+              className="py-6 border-t border-line space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <h4 className="font-serif text-xl font-semibold text-[#f4efe6]">{group.title}</h4>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#d9bf86] bg-[#b08d4f]/15 px-2.5 py-0.5 rounded-full">
+                <h4 className="font-serif text-xl font-normal text-fg">{group.title}</h4>
+                <span className="text-[15px] font-normal text-accent-soft bg-accent/15 px-2.5 py-0.5 rounded-full">
                   {group.timing}
                 </span>
               </div>
-              <ul className="space-y-1.5 text-xs text-[#a8a194]">
+              <ul className="space-y-1.5 text-[15px] text-muted">
                 {group.items.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <Clock className="w-3.5 h-3.5 text-[#b08d4f] shrink-0 mt-0.5" />
+                    <Clock className="w-3.5 h-3.5 text-accent shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}

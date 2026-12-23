@@ -9,18 +9,18 @@ const GoogleMapCard = () => {
   const locationVideo = PROJECT_INFO.media.videos[2];
 
   return (
-    <div className="h-full bg-[#15130f] border border-white/10 rounded-[18px] p-5 sm:p-6 flex flex-col justify-between gap-4">
+    <div className="h-full border-t border-line py-5 sm:py-6 flex flex-col justify-between gap-4">
       {/* Header Bar */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-line pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#b08d4f]/15 text-[#d9bf86] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-full bg-accent/15 text-accent-soft flex items-center justify-center shrink-0">
             <MapPin className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <h4 className="text-base font-bold text-[#f4efe6] font-serif tracking-tight">
+            <h4 className="text-base font-normal text-fg font-serif">
               ARTEFINO | Thaltej Site Location
             </h4>
-            <p className="text-xs text-[#a8a194] mt-0.5">
+            <p className="text-[15px] text-muted mt-0.5">
               Artefino Road, Near Zydus Cancer Hospital · Only 1 Km from Palladium Mall
             </p>
           </div>
@@ -30,7 +30,7 @@ const GoogleMapCard = () => {
         <div
           role="group"
           aria-label="Map view options"
-          className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center bg-[#0c0b09] border border-white/10 rounded-full p-1 gap-0.5 self-start xl:self-auto shrink-0"
+          className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center bg-canvas border border-line rounded-full p-1 gap-0.5 self-start xl:self-auto shrink-0"
         >
           {[
             { id: 'google', label: 'Google Map' },
@@ -43,8 +43,8 @@ const GoogleMapCard = () => {
               type="button"
               aria-pressed={mapView === tab.id}
               onClick={() => setMapView(tab.id)}
-              className={`px-3 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap text-center shrink-0 ${
-                mapView === tab.id ? 'bg-[#e3cf9f] text-[#0c0b09]' : 'text-[#a8a194] hover:text-[#f4efe6]'
+              className={`px-3 py-1.5 rounded-full text-[15px] font-semibold cursor-pointer transition-colors whitespace-nowrap text-center shrink-0 ${
+                mapView === tab.id ? 'bg-accent-soft text-on-accent' : 'text-muted hover:text-fg'
               }`}
             >
               {tab.label}
@@ -54,7 +54,7 @@ const GoogleMapCard = () => {
       </div>
 
       {/* Map Viewing Area */}
-      <div className="relative overflow-hidden rounded-[14px] flex-1 min-h-[380px] sm:min-h-[440px] lg:min-h-[460px] border border-white/10 bg-white/[0.05]">
+      <div className="relative overflow-hidden flex-1 min-h-[380px] sm:min-h-[440px] lg:min-h-[460px] border border-line bg-fg/[0.05]">
         {mapView === 'google' ? (
           <iframe
             title="ARTEFINO Thaltej Google Map"
@@ -83,8 +83,8 @@ const GoogleMapCard = () => {
         ) : (
           <Suspense
             fallback={
-              <div className="w-full h-full min-h-[380px] sm:min-h-[440px] lg:min-h-[460px] flex items-center justify-center bg-[#0c0b09] text-[#f4efe6] gap-2 text-xs uppercase tracking-widest">
-                <Loader2 className="w-4 h-4 animate-spin text-[#b08d4f]" />
+              <div className="w-full h-full min-h-[380px] sm:min-h-[440px] lg:min-h-[460px] flex items-center justify-center bg-canvas text-fg gap-2 text-[15px]">
+                <Loader2 className="w-4 h-4 animate-spin text-accent" />
                 <span>Loading 3D Globe...</span>
               </div>
             }
@@ -95,10 +95,10 @@ const GoogleMapCard = () => {
       </div>
 
       {/* Directions Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 p-3.5 bg-[#0c0b09] border border-white/10 rounded-xl text-xs">
-        <div className="flex items-center gap-2 text-[#d6cfc1]">
-          <Navigation className="w-3.5 h-3.5 text-[#d9bf86] shrink-0" />
-          <span className="text-[11px] font-sans font-medium">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 py-3.5 border-t border-line text-[15px]">
+        <div className="flex items-center gap-2 text-fg-soft">
+          <Navigation className="w-3.5 h-3.5 text-accent-soft shrink-0" />
+          <span className="text-[15px] font-sans font-medium">
             Artefino Road, Near Zydus Cancer Hospital, Thaltej - 380059
           </span>
         </div>
@@ -107,7 +107,7 @@ const GoogleMapCard = () => {
           href={PROJECT_INFO.media.googleMapsShortUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#b08d4f] text-[#0c0b09] text-[11px] font-bold uppercase tracking-wider hover:bg-[#c9a466] transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-accent text-on-accent text-[15px] font-normal hover:bg-accent-hover transition-colors whitespace-nowrap"
         >
           <Map className="w-3.5 h-3.5" />
           <span>Get Directions</span>
@@ -117,24 +117,24 @@ const GoogleMapCard = () => {
 
       {/* Quick Location Badges */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div className="p-3 bg-[#0c0b09] border border-white/10 rounded-xl">
-          <span className="text-[10px] font-sans font-bold text-[#a8a194] uppercase block">
+        <div className="py-3 border-t border-line">
+          <span className="text-[15px] font-sans font-normal text-muted block">
             Landmark Proximity
           </span>
-          <span className="text-xs font-semibold text-[#f4efe6] mt-0.5 block">
+          <span className="text-[15px] font-normal text-fg mt-0.5 block">
             Only 1 Km from Palladium Mall · Thaltej
           </span>
         </div>
-        <div className="p-3 bg-[#0c0b09] border border-white/10 rounded-xl flex items-center justify-between gap-2">
+        <div className="py-3 border-t border-line flex items-center justify-between gap-2">
           <div>
-            <span className="text-[10px] font-sans font-bold text-[#a8a194] uppercase block">
+            <span className="text-[15px] font-sans font-normal text-muted block">
               Community Status
             </span>
-            <span className="text-xs font-semibold text-[#f4efe6] mt-0.5 block">
+            <span className="text-[15px] font-normal text-fg mt-0.5 block">
               Possession Shortly · Site Visits Open
             </span>
           </div>
-          <ShieldCheck className="w-4 h-4 text-[#d9bf86] shrink-0" />
+          <ShieldCheck className="w-4 h-4 text-accent-soft shrink-0" />
         </div>
       </div>
     </div>

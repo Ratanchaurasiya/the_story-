@@ -28,14 +28,14 @@ export default function LocationPage() {
       <LocationSection />
       <FaqAccordion />
 
-      <div className="bg-[#0c0b09] border-t border-white/10 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#a8a194]">
+      <div className="bg-canvas border-t border-line py-8">
+        <div className="shell flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[15px] text-muted">
           <span>Site Address: {PROJECT_INFO.address}</span>
           <a
             href={PROJECT_INFO.media.googleMapsShortUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#d9bf86] hover:text-[#f4efe6] underline underline-offset-4 shrink-0"
+            className="font-normal text-accent-soft hover:text-fg underline underline-offset-4 shrink-0"
           >
             Launch Google Maps Navigation ↗
           </a>

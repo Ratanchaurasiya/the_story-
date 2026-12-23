@@ -6,7 +6,7 @@ const ROOT_DIR = process.cwd();
 const DIST_DIR = resolve(ROOT_DIR, 'dist');
 const SSR_DIR = resolve(ROOT_DIR, '.ssr-temp');
 const SITE_URL = String(process.env.VITE_SITE_URL || 'https://artefino.xyz').trim().replace(/\/+$/, '');
-const HOME_HERO_POSTER = '/images/artefino-hero-bg-poster.webp';
+const HOME_HERO_POSTER = '/images/artefino-hero-dusk.webp';
 
 function canonicalFor(route) {
   if (!SITE_URL || route === '/404') return '';

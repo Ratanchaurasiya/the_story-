@@ -1,30 +1,25 @@
 import React from 'react';
-import HeroSection from '../components/sections/hero-section';
-import VideoShowcaseSection from '../components/sections/video-showcase-section';
-import FloorPlansSection from '../components/sections/floor-plans-section';
+import AscentHero from '../components/home/ascent-hero';
+import Manifesto from '../components/home/manifesto';
+import PaintRoom from '../components/home/paint-room';
+import Rooms from '../components/home/rooms';
+import ScaleStatement from '../components/home/scale-statement';
+import PodiumSlider from '../components/home/podium-slider';
+import Makers from '../components/home/makers';
 import SiteVisitSection from '../components/sections/site-visit-section';
-import ScrollReveal from '../components/ui/scroll-reveal';
+import '../styles/home.css';
 
-export default function HomePage({ onOpenBrochure, onShowToast }) {
+export default function HomePage({ onShowToast }) {
   return (
-    <div>
-      {/* 1. Architectural Hero + Full-Bleed Silent Background Video (Voice Off) + Marquee */}
-      <HeroSection onOpenBrochure={onOpenBrochure} />
-
-      {/* 2. Sample House & Walkthrough Films */}
-      <ScrollReveal>
-        <VideoShowcaseSection />
-      </ScrollReveal>
-
-      {/* 3. Official Floor Plans & 4 BHK Unit Plans */}
-      <ScrollReveal>
-        <FloorPlansSection onOpenBrochure={onOpenBrochure} />
-      </ScrollReveal>
-
-      {/* 4. Site Visit & Enquiry Form */}
-      <ScrollReveal>
-        <SiteVisitSection onShowToast={onShowToast} />
-      </ScrollReveal>
-    </div>
+    <>
+      <AscentHero />
+      <Manifesto />
+      <PaintRoom />
+      <Rooms />
+      <ScaleStatement />
+      <PodiumSlider />
+      <Makers />
+      <SiteVisitSection onShowToast={onShowToast} />
+    </>
   );
 }

@@ -26,7 +26,7 @@ export default function VideoLightbox({ video, onClose }) {
   return createPortal(
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-[300] bg-[#090908]/95 flex items-center justify-center p-4 pt-20 sm:p-10 animate-fadeIn"
+      className="theme-ink fixed inset-0 z-[300] bg-canvas/95 flex items-center justify-center p-4 pt-20 sm:p-10 animate-fadeIn"
       role="dialog"
       aria-modal="true"
       aria-label={video.title}
@@ -36,12 +36,12 @@ export default function VideoLightbox({ video, onClose }) {
         type="button"
         onClick={onClose}
         aria-label="Close video"
-        className="fixed top-4 right-4 sm:top-5 sm:right-6 z-30 w-12 h-12 rounded-full border border-white/35 bg-[#090908]/60 text-white hover:bg-white hover:text-[#0c0b09] flex items-center justify-center cursor-pointer transition-colors"
+        className="theme-ink fixed top-4 right-4 sm:top-5 sm:right-6 z-30 w-12 h-12 rounded-full border border-white/35 bg-canvas/60 text-cream hover:bg-white hover:text-ink flex items-center justify-center cursor-pointer transition-colors"
       >
         <X className="w-5 h-5" />
       </button>
       <div
-        className="w-full max-w-5xl aspect-video max-h-[80dvh] rounded-xl overflow-hidden bg-black shadow-2xl"
+        className="w-full max-w-5xl aspect-video max-h-[80dvh] overflow-hidden bg-black"
         onClick={(e) => e.stopPropagation()}
       >
         {hasLocalSource ? (

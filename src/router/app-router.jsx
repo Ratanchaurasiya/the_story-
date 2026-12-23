@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { scrollToTarget } from '../utils/smooth-scroll';
 import HomePage from '../pages/home-page';
 import AboutPage from '../pages/about-page';
 import ProjectOverviewPage from '../pages/project-overview-page';
@@ -18,26 +19,27 @@ import TermsPage from '../pages/terms-page';
 import LogsPage from '../pages/logs-page';
 import NotFoundPage from '../pages/not-found-page';
 
+const CURTAIN_EASE = [0.65, 0, 0.35, 1];
+
+function settleScroll() {
+  const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+  scrollToTarget(target || 0, { immediate: true });
+}
+
 export default function AppRouter({ onOpenBrochure, onShowToast }) {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
-        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        exit={{ opacity: 0, y: -10, filter: 'blur(6px)' }}
-        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-        onAnimationComplete={(definition) => {
-          // Drop the filter once settled so fixed-position children are never trapped by it
-          if (definition?.filter === 'blur(0px)') {
-            const el = document.querySelector('[data-route-frame]');
-            if (el) el.style.filter = 'none';
-          }
-        }}
-        data-route-frame
-      >
+    <AnimatePresence mode="wait" initial={false} onExitComplete={settleScroll}>
+      <motion.div key={location.pathname}>
+        {/* Ink curtain: rises over the old page, lifts off the new one */}
+        <motion.div
+          aria-hidden="true"
+          className="fixed inset-0 z-[180] bg-ink pointer-events-none motion-reduce:hidden"
+          initial={{ scaleY: 1, originY: 0 }}
+          animate={{ scaleY: 0, originY: 0, transition: { duration: 0.6, delay: 0.05, ease: CURTAIN_EASE } }}
+          exit={{ scaleY: 1, originY: 1, transition: { duration: 0.42, originY: { duration: 0 }, ease: CURTAIN_EASE } }}
+        />
         <Routes location={location}>
           <Route path="/" element={<HomePage onOpenBrochure={onOpenBrochure} onShowToast={onShowToast} />} />
           <Route path="/home" element={<Navigate to="/" replace />} />

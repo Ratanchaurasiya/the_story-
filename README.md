@@ -10,7 +10,7 @@
 
 ## Tech stack
 
-React 19 · React Router 7 · Vite 8 (Rolldown) · Tailwind CSS 4 · Framer Motion · hls.js (lazy) · three.js (lazy).
+React 19 · React Router 7 · Vite 8 (Rolldown) · Tailwind CSS 4 · Framer Motion · Lenis · Smooothy · hls.js (lazy) · three.js (lazy).
 Every route is pre-rendered to static HTML at build time and hydrated in the browser.
 
 ## Quick start
@@ -37,8 +37,10 @@ src/
   data/artefino.data.js   All project content (copy, specs, plans, media paths)
   pages/                  One component per route
   components/
+    brand/                Wordmark, brush stroke and signature (SVG)
+    home/                 Home page story (tower ascent, paint-the-room, rooms, sliders)
     layout/               Navbar, footer, floating WhatsApp, mobile action bar
-    sections/             Page sections (hero, floor plans, gallery, site visit form, ...)
+    sections/             Page sections (floor plans, gallery, site visit form, ...)
     media/                Video player (HLS), video lightbox, map card, 3D globe
     modals/               Brochure enquiry dialog
     ui/                   Reusable UI primitives (page header, motion, counters, toast)

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { getLenis } from '../utils/smooth-scroll';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -24,6 +25,7 @@ function lockBodyScroll() {
     savedBodyOverflow = body.style.overflow;
     savedBodyPaddingRight = body.style.paddingRight;
     body.style.overflow = 'hidden';
+    getLenis()?.stop();
     if (scrollbarWidth > 0) {
       body.style.paddingRight = `${scrollbarWidth}px`;
     }
@@ -37,6 +39,7 @@ function unlockBodyScroll() {
   if (scrollLockCount === 0) {
     document.body.style.overflow = savedBodyOverflow;
     document.body.style.paddingRight = savedBodyPaddingRight;
+    getLenis()?.start();
   }
 }
 

@@ -15,18 +15,18 @@ export default function NotFoundPage() {
     <section className="min-h-[82vh] bg-transparent pt-36 pb-24 flex items-center">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
         <div className="inline-flex flex-col items-center gap-4">
-          <BrandLogo layout="vertical" className="h-24 opacity-90" />
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#15130f] border border-white/10 text-[11px] font-sans font-bold uppercase tracking-[0.22em] text-[#b08d4f]">
+          <BrandLogo className="h-24 opacity-90" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface border border-line text-[15px] font-sans font-normal text-accent">
             <Compass className="w-3.5 h-3.5" />
             <span>Error 404 · Page Not Found</span>
           </span>
         </div>
 
         <div className="space-y-3">
-          <h1 className="font-serif font-semibold text-4xl sm:text-6xl text-[#f4efe6] tracking-tight">
-            This residence wing wasn&apos;t <em className="italic text-[#b08d4f] font-medium">found</em>
+          <h1 className="font-serif font-normal text-4xl sm:text-6xl text-fg">
+            This residence wing wasn&apos;t <em className="text-accent font-medium">found</em>
           </h1>
-          <p className="text-sm sm:text-base text-[#a8a194] max-w-xl mx-auto leading-relaxed">
+          <p className="text-base text-muted max-w-xl mx-auto leading-relaxed">
             The URL you requested may have moved or does not exist. Choose any section below to continue exploring ARTEFINO | THALTEJ.
           </p>
         </div>
@@ -38,18 +38,18 @@ export default function NotFoundPage() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="group p-5 rounded-[18px] bg-[#15130f] border border-white/10 hover:border-[#b08d4f] transition-all flex flex-col justify-between gap-4"
+                className="group p-5 bg-surface border border-line hover:border-accent transition-all flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
-                  <div className="w-10 h-10 rounded-full bg-[#b08d4f]/15 text-[#d9bf86] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full bg-accent/15 text-accent-soft flex items-center justify-center">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <h2 className="font-serif text-lg font-semibold text-[#f4efe6]">
+                  <h2 className="font-serif text-lg font-normal text-fg">
                     {item.label}
                   </h2>
-                  <p className="text-xs text-[#a8a194] leading-relaxed">{item.desc}</p>
+                  <p className="text-[15px] text-muted leading-relaxed">{item.desc}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d9bf86] group-hover:text-[#f4efe6]">
+                <span className="inline-flex items-center gap-1 text-[15px] font-normal text-accent-soft group-hover:text-fg">
                   <span>Open</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
@@ -61,7 +61,7 @@ export default function NotFoundPage() {
         <div>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#e3cf9f] hover:bg-[#f0dfb4] text-[#0c0b09] text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent-soft hover:bg-accent-hover text-on-accent text-[15px] font-normal transition-colors"
           >
             <span>Return to Homepage</span>
             <ArrowUpRight className="w-4 h-4" />

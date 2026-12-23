@@ -1,29 +1,22 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { scrollToTarget } from '../../utils/smooth-scroll';
 
 /**
- * Scrolls to the matching #hash target or top of page whenever the route changes.
+ * Scrolls to a #hash target on first load and on same-page hash links.
+ * Page changes are reset by the router, behind the curtain, once the old page has left.
  */
 export default function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { hash } = useLocation();
 
   useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-
-    if (hash) {
-      const id = hash.replace(/^#/, '');
-      const timer = window.setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 60);
-      return () => window.clearTimeout(timer);
-    }
-
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    return undefined;
-  }, [pathname, hash]);
+    if (!hash) return undefined;
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(hash.slice(1));
+      if (el) scrollToTarget(el);
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [hash]);
 
   return null;
 }

@@ -166,51 +166,51 @@ export default function LogsPage({ onShowToast }) {
       label: 'Site Visit Bookings',
       value: visits.length,
       icon: Calendar,
-      accent: 'text-[#f4efe6]',
+      accent: 'text-fg',
     },
     {
       label: 'Brochure Enquiries',
       value: enquiries.length,
       icon: FileText,
-      accent: 'text-[#f4efe6]',
+      accent: 'text-fg',
     },
     {
       label: `${PROJECT_INFO.name} Leads`,
       value: artefinoLeadsCount,
       icon: Users,
-      accent: 'text-[#d9bf86]',
+      accent: 'text-accent-soft',
     },
     {
       label: 'Filtered Records',
       value: filteredItems.length,
       icon: Search,
-      accent: 'text-[#f4efe6]',
+      accent: 'text-fg',
     },
   ];
 
   return (
     <section className="min-h-screen bg-transparent pt-28 sm:pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="shell">
         {/* Top Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-line">
           <div className="space-y-3">
             <Breadcrumbs items={[{ label: 'Enquiry & Visit Logs' }]} />
             <div>
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase text-[#d9bf86] hover:text-[#f4efe6] font-semibold mb-2 transition-colors"
+                className="inline-flex items-center gap-2 text-[15px] text-accent-soft hover:text-fg font-normal mb-2 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back to Website
               </Link>
             </div>
-            <p className="text-[11px] tracking-[0.26em] uppercase text-[#d9bf86] font-semibold">
+            <p className="text-[15px] text-accent-soft font-normal">
               {PROJECT_INFO.name} · Static Browser Records
             </p>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#f4efe6] mt-1">
+            <h1 className="font-serif text-3xl sm:text-4xl text-fg mt-1">
               Enquiry &amp; Site Visit Logs
             </h1>
-            <p className="text-sm text-[#d6cfc1] mt-2 max-w-2xl">
+            <p className="text-base text-fg-soft mt-2 max-w-2xl">
               Review, search, export CSV, and manage site visit bookings and brochure download enquiries saved in this browser.
             </p>
           </div>
@@ -219,7 +219,7 @@ export default function LogsPage({ onShowToast }) {
             <button
               type="button"
               onClick={refreshLogs}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#15130f] border border-white/10 text-xs font-semibold tracking-[0.12em] uppercase text-[#f4efe6] hover:border-[#b08d4f] transition-colors shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface border border-line text-[15px] font-normal text-fg hover:border-accent transition-colors shadow-xs cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Refresh
@@ -227,9 +227,9 @@ export default function LogsPage({ onShowToast }) {
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#e3cf9f] text-[#0c0b09] text-xs font-semibold tracking-[0.12em] uppercase hover:bg-[#f0dfb4] transition-colors shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-soft text-on-accent text-[15px] font-normal hover:bg-accent-hover transition-colors shadow-xs cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5 text-[#e3cf9f]" />
+              <Download className="w-3.5 h-3.5 text-accent-soft" />
               Export CSV
             </button>
           </div>
@@ -242,16 +242,16 @@ export default function LogsPage({ onShowToast }) {
             return (
               <div
                 key={card.label}
-                className="bg-[#15130f] rounded-[18px] border border-white/10 p-5 shadow-xs flex items-center justify-between"
+                className="bg-surface border border-line p-5 shadow-xs flex items-center justify-between"
               >
                 <div>
-                  <p className="text-[11px] tracking-[0.16em] uppercase text-[#a8a194] font-semibold">
+                  <p className="text-[15px] text-muted font-normal">
                     {card.label}
                   </p>
                   <p className={`font-serif text-3xl mt-1.5 ${card.accent}`}>{card.value}</p>
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-[#b08d4f]/15 border border-white/10 flex items-center justify-center">
-                  <IconComponent className="w-5 h-5 text-[#d9bf86]" />
+                <div className="w-11 h-11 bg-accent/15 border border-line flex items-center justify-center">
+                  <IconComponent className="w-5 h-5 text-accent-soft" />
                 </div>
               </div>
             );
@@ -259,9 +259,9 @@ export default function LogsPage({ onShowToast }) {
         </div>
 
         {/* Controls: Tabs + Search + Project Filter */}
-        <div className="mt-8 bg-[#15130f] rounded-[18px] border border-white/10 p-4 sm:p-5 shadow-xs">
+        <div className="mt-8 bg-surface border border-line p-4 sm:p-5 shadow-xs">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="inline-flex p-1 rounded-xl bg-[#0c0b09] border border-white/10 self-start">
+            <div className="inline-flex p-1 bg-canvas border border-line self-start">
               {Object.values(TAB_CONFIG).map((tab) => {
                 const count = tab.id === 'visits' ? visits.length : enquiries.length;
                 const active = activeTab === tab.id;
@@ -273,16 +273,16 @@ export default function LogsPage({ onShowToast }) {
                       setActiveTab(tab.id);
                       setConfirmRef(null);
                     }}
-                    className={`px-4 py-2 rounded-lg text-xs font-semibold tracking-[0.1em] uppercase transition-all cursor-pointer flex items-center gap-2 ${
+                    className={`px-4 py-2 text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 ${
                       active
-                        ? 'bg-[#e3cf9f] text-[#0c0b09] shadow-xs'
-                        : 'text-[#d6cfc1] hover:text-[#f4efe6]'
+                        ? 'bg-accent-soft text-on-accent shadow-xs'
+                        : 'text-fg-soft hover:text-fg'
                     }`}
                   >
                     <span>{tab.label}</span>
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[10px] ${
-                        active ? 'bg-[#b08d4f] text-[#0c0b09]' : 'bg-white/[0.08] text-[#f4efe6]'
+                      className={`px-1.5 py-0.5 rounded text-[15px] ${
+                        active ? 'bg-accent text-on-accent' : 'bg-fg/[0.08] text-fg'
                       }`}
                     >
                       {count}
@@ -294,13 +294,13 @@ export default function LogsPage({ onShowToast }) {
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 lg:max-w-xl justify-end">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#a8a194] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search name, phone, email, reference ID..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-[#f4efe6] placeholder:text-[#a8a194]/70 focus:outline-none focus:border-[#b08d4f]"
+                  className="w-full pl-10 pr-4 py-2.5 bg-fg/[0.04] border border-line text-base text-fg placeholder:text-muted/70 focus:outline-none focus:border-accent"
                 />
               </div>
 
@@ -308,7 +308,7 @@ export default function LogsPage({ onShowToast }) {
                 aria-label="Filter by project"
                 value={projectFilter}
                 onChange={(e) => setProjectFilter(e.target.value)}
-                className="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-semibold uppercase tracking-[0.08em] text-[#f4efe6] focus:outline-none focus:border-[#b08d4f] cursor-pointer"
+                className="px-3.5 py-2.5 bg-fg/[0.04] border border-line text-[15px] font-normal text-fg focus:outline-none focus:border-accent cursor-pointer"
               >
                 <option value="all">All Projects</option>
                 <option value="artefino">ARTEFINO | THALTEJ Only</option>
@@ -319,8 +319,8 @@ export default function LogsPage({ onShowToast }) {
           <div className="mt-5 overflow-x-auto">
             {filteredItems.length === 0 ? (
               <div className="py-16 text-center">
-                <p className="font-serif text-xl text-[#f4efe6]">No matching log records found</p>
-                <p className="text-xs text-[#a8a194] mt-1">
+                <p className="font-serif text-xl text-fg">No matching log records found</p>
+                <p className="text-[15px] text-muted mt-1">
                   {searchQuery || projectFilter !== 'all'
                     ? 'Try clearing your search or project filter.'
                     : `Submit a ${activeTab === 'visits' ? 'site visit booking' : 'brochure enquiry'} on the site to see it logged here.`}
@@ -329,18 +329,18 @@ export default function LogsPage({ onShowToast }) {
             ) : (
               <table className="w-full text-left border-collapse min-w-[820px]">
                 <thead>
-                  <tr className="border-b border-white/10 text-[10px] tracking-[0.18em] uppercase text-[#a8a194]">
-                    <th className="py-3 px-3 font-semibold">Ref &amp; Project</th>
-                    <th className="py-3 px-3 font-semibold">Visitor / Lead</th>
-                    <th className="py-3 px-3 font-semibold">Unit / Budget</th>
-                    <th className="py-3 px-3 font-semibold">
+                  <tr className="border-b border-line text-[15px] text-muted">
+                    <th className="py-3 px-3 font-normal">Ref &amp; Project</th>
+                    <th className="py-3 px-3 font-normal">Visitor / Lead</th>
+                    <th className="py-3 px-3 font-normal">Unit / Budget</th>
+                    <th className="py-3 px-3 font-normal">
                       {activeTab === 'visits' ? 'Visit Date' : 'Submitted'}
                     </th>
-                    <th className="py-3 px-3 font-semibold">Notes</th>
-                    <th className="py-3 px-3 font-semibold text-right">Actions</th>
+                    <th className="py-3 px-3 font-normal">Notes</th>
+                    <th className="py-3 px-3 font-normal text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.07] text-sm">
+                <tbody className="divide-y divide-line text-base">
                   {filteredItems.map((item, idx) => {
                     const refId = item.referenceId || `row-${idx}`;
                     const projectName = getRecordProject(item, activeTab);
@@ -349,16 +349,16 @@ export default function LogsPage({ onShowToast }) {
                     const isConfirming = confirmRef === item.referenceId;
 
                     return (
-                      <tr key={refId} className="hover:bg-white/[0.07] transition-colors align-top">
+                      <tr key={refId} className="hover:bg-fg/[0.07] transition-colors align-top">
                         <td className="py-4 px-3">
-                          <div className="font-mono text-xs font-semibold text-[#f4efe6]">
+                          <div className="font-mono text-[15px] font-normal text-fg">
                             {item.referenceId || '—'}
                           </div>
                           <span
-                            className={`inline-block mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-[0.08em] uppercase ${
+                            className={`inline-block mt-1.5 px-2 py-0.5 rounded-full text-[15px] font-semibold ${
                               isArtefino
-                                ? 'bg-[#b08d4f]/15 text-[#d9bf86]'
-                                : 'bg-[#0c0b09] text-[#a8a194]'
+                                ? 'bg-accent/15 text-accent-soft'
+                                : 'bg-canvas text-muted'
                             }`}
                           >
                             {projectName}
@@ -366,45 +366,45 @@ export default function LogsPage({ onShowToast }) {
                         </td>
 
                         <td className="py-4 px-3">
-                          <div className="font-semibold text-[#f4efe6]">
+                          <div className="font-normal text-fg">
                             {item.fullName || 'Unnamed Lead'}
                           </div>
-                          <div className="flex flex-wrap items-center gap-3 mt-1 text-xs text-[#d6cfc1]">
+                          <div className="flex flex-wrap items-center gap-3 mt-1 text-[15px] text-fg-soft">
                             {item.mobile && (
                               <a
                                 href={`tel:${item.mobile}`}
-                                className="inline-flex items-center gap-1 hover:text-[#f4efe6]"
+                                className="inline-flex items-center gap-1 hover:text-fg"
                               >
-                                <Phone className="w-3 h-3 text-[#b08d4f]" />
+                                <Phone className="w-3 h-3 text-accent" />
                                 {item.mobile}
                               </a>
                             )}
                             {item.email && (
                               <a
                                 href={`mailto:${item.email}`}
-                                className="inline-flex items-center gap-1 hover:text-[#f4efe6]"
+                                className="inline-flex items-center gap-1 hover:text-fg"
                               >
-                                <Mail className="w-3 h-3 text-[#b08d4f]" />
+                                <Mail className="w-3 h-3 text-accent" />
                                 {item.email}
                               </a>
                             )}
                           </div>
                         </td>
 
-                        <td className="py-4 px-3 text-xs text-[#f4efe6] font-medium">
+                        <td className="py-4 px-3 text-[15px] text-fg font-medium">
                           {getRecordPreference(item, activeTab)}
                         </td>
 
-                        <td className="py-4 px-3 text-xs text-[#d6cfc1]">
+                        <td className="py-4 px-3 text-[15px] text-fg-soft">
                           <div>{getRecordDate(item, activeTab)}</div>
                           {activeTab === 'visits' && item.createdAt && (
-                            <div className="text-[11px] text-[#a8a194] mt-1">
+                            <div className="text-[15px] text-muted mt-1">
                               Logged: {formatTimestamp(item.createdAt)}
                             </div>
                           )}
                         </td>
 
-                        <td className="py-4 px-3 text-xs text-[#d6cfc1] max-w-xs">
+                        <td className="py-4 px-3 text-[15px] text-fg-soft max-w-xs">
                           <p className="line-clamp-3 break-words">{item.message || '—'}</p>
                         </td>
 
@@ -416,7 +416,7 @@ export default function LogsPage({ onShowToast }) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 title="Message on WhatsApp"
-                                className="p-2 rounded-lg border border-white/10 text-emerald-700 hover:bg-emerald-50 transition-colors"
+                                className="p-2 border border-line text-emerald-700 hover:bg-emerald-50 transition-colors"
                               >
                                 <MessageCircle className="w-3.5 h-3.5" />
                               </a>
@@ -429,10 +429,10 @@ export default function LogsPage({ onShowToast }) {
                                 onBlur={() => {
                                   if (isConfirming) setConfirmRef(null);
                                 }}
-                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer ${
+                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 border text-[15px] font-semibold transition-colors cursor-pointer ${
                                   isConfirming
-                                    ? 'bg-red-600 border-red-600 text-white hover:bg-red-700'
-                                    : 'border-white/10 text-[#a8a194] hover:border-red-300 hover:text-red-600'
+                                    ? 'bg-red-600 border-red-600 text-cream hover:bg-red-700'
+                                    : 'border-line text-muted hover:border-red-300 hover:text-red-600'
                                 }`}
                               >
                                 <Trash2 className="w-3.5 h-3.5" />

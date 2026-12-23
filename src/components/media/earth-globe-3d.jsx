@@ -421,14 +421,14 @@ export default function EarthGlobe3D() {
 
   if (webglError) {
     return (
-      <div className="w-full h-full bg-white/[0.04] flex flex-col items-center justify-center text-center p-6 text-[#f4efe6] space-y-3">
-        <Globe className="w-8 h-8 text-[#b08d4f]" />
+      <div className="w-full h-full bg-fg/[0.04] flex flex-col items-center justify-center text-center p-6 text-fg space-y-3">
+        <Globe className="w-8 h-8 text-accent" />
         <p className="text-xs font-semibold">ARTEFINO • Thaltej, Ahmedabad (23.06°N, 72.52°E)</p>
         <a
           href={PROJECT_INFO.media.googleMapsShortUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2 rounded-full bg-[#e3cf9f] hover:bg-[#f0dfb4] text-[#0c0b09] text-xs font-semibold uppercase tracking-wider cursor-pointer transition-colors"
+          className="px-4 py-2 rounded-full bg-accent-soft hover:bg-accent-hover text-on-accent text-xs font-semibold uppercase tracking-wider cursor-pointer transition-colors"
         >
           Open in Google Maps
         </a>
@@ -438,15 +438,15 @@ export default function EarthGlobe3D() {
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden select-none bg-white/[0.04]"
+      className="relative w-full h-full overflow-hidden select-none bg-fg/[0.04]"
       style={{
         background: 'radial-gradient(circle at 50% 48%, #ffffff 0%, #f6f2ea 70%, #ece5d6 100%)',
       }}
     >
       {isLoading && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 z-10 text-[#f4efe6] pointer-events-none">
-          <Loader2 className="w-6 h-6 text-[#b08d4f] animate-spin" />
-          <span className="text-[11px] uppercase tracking-widest">Loading 3D Earth...</span>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 z-10 text-fg pointer-events-none">
+          <Loader2 className="w-6 h-6 text-accent animate-spin" />
+          <span className="text-[15px]">Loading 3D Earth...</span>
         </div>
       )}
 

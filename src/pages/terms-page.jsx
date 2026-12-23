@@ -17,28 +17,28 @@ export default function TermsPage() {
   const [activeSection, setActiveSection] = useState('general-use');
 
   return (
-    <div className="pt-28 sm:pt-32 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+    <div className="pt-28 sm:pt-32 pb-20 shell space-y-10">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
         <Breadcrumbs items={[{ label: 'Terms & Conditions' }]} />
 
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs font-sans font-semibold uppercase tracking-[0.18em] text-[#d9bf86] hover:text-[#f4efe6] transition-colors"
+          className="inline-flex items-center gap-2 text-[15px] font-sans font-normal text-accent-soft hover:text-fg transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return Home</span>
         </Link>
       </div>
 
-      <div className="bg-[#15130f] border border-white/10 rounded-[18px] p-8 sm:p-12 shadow-sm">
+      <div className="border-t border-line py-8 sm:py-12">
         <div className="max-w-3xl space-y-3">
           <TypewriterTitle
             as="h1"
-            className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#f4efe6] tracking-tight block"
+            className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-fg block"
           >
             Terms &amp; Conditions
           </TypewriterTitle>
-          <p className="text-sm sm:text-base text-[#d6cfc1] font-light leading-relaxed">
+          <p className="text-base text-fg-soft font-light leading-relaxed">
             Please review these terms before using the ARTEFINO | THALTEJ project website, watching sample house walkthroughs, or scheduling a site visit.
           </p>
         </div>
@@ -46,9 +46,9 @@ export default function TermsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-6">
-          <div className="bg-[#15130f] border border-white/10 rounded-[18px] p-6 space-y-4 shadow-sm">
-            <span className="text-[10px] font-sans font-bold uppercase tracking-[0.22em] text-[#d9bf86] block border-b border-white/10 pb-2">
-              TERMS SECTIONS
+          <div className="border-t border-line py-6 space-y-4">
+            <span className="text-[15px] font-sans font-normal text-accent-soft block border-b border-line pb-2">
+              On this page
             </span>
             <nav className="space-y-1.5">
               {TERMS_SECTIONS.map((sec) => (
@@ -56,10 +56,10 @@ export default function TermsPage() {
                   key={sec.id}
                   href={`#${sec.id}`}
                   onClick={() => setActiveSection(sec.id)}
-                  className={`block px-3 py-2 rounded-lg text-xs font-sans transition-colors cursor-pointer ${
+                  className={`block px-3 py-2 text-xs font-sans transition-colors cursor-pointer ${
                     activeSection === sec.id
-                      ? 'bg-[#0c0b09] border-l-2 border-[#b08d4f] text-[#f4efe6] font-semibold'
-                      : 'text-[#d6cfc1] hover:text-[#f4efe6] hover:bg-white/[0.07]'
+                      ? 'bg-canvas border-l-2 border-accent text-fg font-normal'
+                      : 'text-fg-soft hover:text-fg hover:bg-fg/[0.07]'
                   }`}
                 >
                   {sec.title}
@@ -68,35 +68,35 @@ export default function TermsPage() {
             </nav>
           </div>
 
-          <div className="bg-[#15130f] border border-white/10 rounded-[18px] p-6 space-y-3 shadow-sm">
-            <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#a8a194] block">
+          <div className="border-t border-line py-6 space-y-3">
+            <span className="text-[15px] font-sans font-normal text-muted block">
               ARTEFINO Project Desk
             </span>
-            <div className="space-y-2 pt-1 text-xs">
-              <a href={PROJECT_INFO.contact.phoneHref} className="flex items-center gap-2 text-[#f4efe6] hover:text-[#b08d4f] transition-colors">
-                <Phone className="w-3.5 h-3.5 text-[#d9bf86]" />
+            <div className="space-y-2 pt-1 text-[15px]">
+              <a href={PROJECT_INFO.contact.phoneHref} className="flex items-center gap-2 text-fg hover:text-accent transition-colors">
+                <Phone className="w-3.5 h-3.5 text-accent-soft" />
                 <span>{PROJECT_INFO.contact.phoneDisplay}</span>
               </a>
-              <a href={PROJECT_INFO.contact.emailHref} className="flex items-center gap-2 text-[#f4efe6] hover:text-[#b08d4f] transition-colors">
-                <Mail className="w-3.5 h-3.5 text-[#d9bf86]" />
+              <a href={PROJECT_INFO.contact.emailHref} className="flex items-center gap-2 text-fg hover:text-accent transition-colors">
+                <Mail className="w-3.5 h-3.5 text-accent-soft" />
                 <span>{PROJECT_INFO.contact.email}</span>
               </a>
             </div>
           </div>
         </div>
 
-        <div className="lg:col-span-8 bg-[#15130f] border border-white/10 rounded-[18px] p-8 sm:p-12 shadow-sm space-y-10 text-xs sm:text-sm text-[#d6cfc1] leading-relaxed font-light">
-          <div className="p-4 bg-[#0c0b09] border border-white/10 rounded-xl text-xs text-[#d6cfc1] font-sans space-y-1">
+        <div className="lg:col-span-8 border-t border-line py-8 sm:py-12 space-y-10 text-[15px] text-fg-soft leading-relaxed font-light">
+          <div className="py-4 border-t border-line text-[15px] text-fg-soft font-sans space-y-1">
             <p>
-              By accessing this website, you agree to comply with these Terms &amp; Conditions governing the digital presentation of ARTEFINO | THALTEJ by <strong className="text-[#f4efe6]">{PROJECT_INFO.developerFull}</strong>.
+              By accessing this website, you agree to comply with these Terms &amp; Conditions governing the digital presentation of ARTEFINO | THALTEJ by <strong className="text-fg">{PROJECT_INFO.developerFull}</strong>.
             </p>
-            <p className="font-mono text-[11px] text-[#a8a194]">
+            <p className="font-mono text-[15px] text-muted">
               Gujarat RERA: {PROJECT_INFO.reraNumber}
             </p>
           </div>
 
           <section id="general-use" className="space-y-3 pt-2">
-            <h2 className="text-lg sm:text-xl font-serif font-bold text-[#f4efe6]">
+            <h2 className="text-[24px] leading-tight text-fg">
               1. General Terms of Use &amp; Statutory Charges
             </h2>
             <p>
@@ -104,8 +104,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section id="visuals-disclaimer" className="space-y-3 pt-6 border-t border-white/10">
-            <h2 className="text-lg sm:text-xl font-serif font-bold text-[#f4efe6]">
+          <section id="visuals-disclaimer" className="space-y-3 pt-6 border-t border-line">
+            <h2 className="text-[24px] leading-tight text-fg">
               2. Visuals &amp; Specifications Disclaimer
             </h2>
             <p>
@@ -113,8 +113,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section id="due-diligence" className="space-y-3 pt-6 border-t border-white/10">
-            <h2 className="text-lg sm:text-xl font-serif font-bold text-[#f4efe6]">
+          <section id="due-diligence" className="space-y-3 pt-6 border-t border-line">
+            <h2 className="text-[24px] leading-tight text-fg">
               3. Site Inspection &amp; Verification
             </h2>
             <p>
@@ -122,8 +122,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section id="intellectual-property" className="space-y-3 pt-6 border-t border-white/10">
-            <h2 className="text-lg sm:text-xl font-serif font-bold text-[#f4efe6]">
+          <section id="intellectual-property" className="space-y-3 pt-6 border-t border-line">
+            <h2 className="text-[24px] leading-tight text-fg">
               4. Project Assets &amp; Premises Conduct
             </h2>
             <p>
@@ -131,8 +131,8 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section id="jurisdiction" className="space-y-3 pt-6 border-t border-white/10">
-            <h2 className="text-lg sm:text-xl font-serif font-bold text-[#f4efe6]">
+          <section id="jurisdiction" className="space-y-3 pt-6 border-t border-line">
+            <h2 className="text-[24px] leading-tight text-fg">
               5. Governing Law &amp; Jurisdiction
             </h2>
             <p>
