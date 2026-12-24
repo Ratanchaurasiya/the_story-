@@ -419,128 +419,174 @@
     });
   }
 
-  // In-page video player modal (Google Drive embed + native HTML5 video)
-  var vm = $('#video-modal');
-  if (vm) {
-    var vTitle = $('#video-modal-title');
-    var vStage = $('#video-stage');
-    var vWrap = $('#video-player-wrap');
-    var vLoad = $('#video-loading');
-    var vFail = $('#video-fallback');
-    var vFailMsg = $('#video-fallback-msg');
-    var vClose = $('.video-close', vm);
-    var vFs = $('.video-fs', vm);
-    var vReturnFocus = null;
-    var vTimer = null;
-
-    var parseVideoSource = function (rawUrl) {
-      var u = String(rawUrl || '').trim();
-      if (!u) return { type: 'error', message: 'Video URL is not configured.' };
-      if (/drive\.google\.com\/drive\/folders\//i.test(u)) {
-        return { type: 'error', message: 'This link points to a Google Drive folder instead of a playable video file.' };
-      }
-      var m = /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i.exec(u) ||
-              /drive\.google\.com\/(?:open|uc)\b[^#]*[?&]id=([a-zA-Z0-9_-]+)/i.exec(u) ||
-              /drive\.google\.com\/.*[?&]id=([a-zA-Z0-9_-]+)/i.exec(u);
-      if (m && m[1]) {
-        return { type: 'iframe', src: 'https://drive.google.com/file/d/' + m[1] + '/preview' };
-      }
-      return { type: 'video', src: u };
-    };
-
-    var showVideoFallback = function (msg) {
-      if (vTimer) { clearTimeout(vTimer); vTimer = null; }
-      vLoad.hidden = true;
-      vFailMsg.textContent = msg || 'Unable to load this video right now. Please try again later.';
-      vFail.hidden = false;
-    };
-
-    var closeVideoModal = function () {
-      if (vTimer) { clearTimeout(vTimer); vTimer = null; }
-      if (document.fullscreenElement) {
-        try { document.exitFullscreen(); } catch (e) {}
-      }
-      var vid = $('video', vWrap);
-      if (vid) {
-        try { vid.pause(); } catch (e) {}
-        vid.removeAttribute('src');
-        vid.load();
-      }
-      vWrap.innerHTML = '';
-      vLoad.hidden = true;
-      vFail.hidden = true;
-      vm.hidden = true;
-      if (vReturnFocus && typeof vReturnFocus.focus === 'function') vReturnFocus.focus();
-      vReturnFocus = null;
-    };
-
-    var openVideoModal = function (url, title, trigger) {
-      vReturnFocus = trigger || document.activeElement;
-      vTitle.textContent = title || 'Video';
-      vWrap.innerHTML = '';
-      vFail.hidden = true;
-      vLoad.hidden = false;
-      vm.hidden = false;
-
-      var parsed = parseVideoSource(url);
-      if (parsed.type === 'error') {
-        showVideoFallback(parsed.message);
-      } else if (parsed.type === 'iframe') {
-        var ifr = document.createElement('iframe');
-        ifr.src = parsed.src;
-        ifr.title = title || 'Video player';
-        ifr.allow = 'autoplay; fullscreen; picture-in-picture';
-        ifr.setAttribute('allowfullscreen', '');
-        ifr.setAttribute('loading', 'eager');
-        ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-        ifr.addEventListener('load', function () {
-          if (vTimer) { clearTimeout(vTimer); vTimer = null; }
-          vLoad.hidden = true;
-        });
-        vTimer = setTimeout(function () {
-          if (!vLoad.hidden) showVideoFallback('The video player took too long to respond. Please check your connection and try again.');
-        }, 15000);
-        vWrap.appendChild(ifr);
-      } else {
-        var vid = document.createElement('video');
-        vid.controls = true;
-        vid.playsInline = true;
-        vid.preload = 'metadata';
-        vid.autoplay = true;
-        vid.src = parsed.src;
-        vid.addEventListener('canplay', function () { vLoad.hidden = true; });
-        vid.addEventListener('playing', function () { vLoad.hidden = true; });
-        vid.addEventListener('waiting', function () { vLoad.hidden = false; });
-        vid.addEventListener('error', function () {
-          showVideoFallback('Unable to play this video format or source. Please try again later.');
-        });
-        vWrap.appendChild(vid);
-      }
-      if (vClose) vClose.focus();
-    };
-
-    $$('[data-video]').forEach(function (el) {
-      el.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        openVideoModal(el.getAttribute('data-video'), el.getAttribute('data-video-title') || el.textContent.trim(), el);
-      });
-    });
-
-    if (vClose) vClose.addEventListener('click', closeVideoModal);
-    if (vFs && vStage) {
-      vFs.addEventListener('click', function () {
-        if (document.fullscreenElement) {
-          document.exitFullscreen();
-        } else if (vStage.requestFullscreen) {
-          vStage.requestFullscreen();
-        } else if (vStage.webkitRequestFullscreen) {
-          vStage.webkitRequestFullscreen();
-        }
-      });
+  // Inline video player (replaces thumbnail in-place, no popup/modal)
+  var parseVideoSource = function (rawUrl) {
+    var u = String(rawUrl || '').trim();
+    if (!u) return { type: 'error', message: 'Video URL is not configured.' };
+    if (/drive\.google\.com\/drive\/folders\//i.test(u)) {
+      return { type: 'error', message: 'This link points to a Google Drive folder instead of a playable video file.' };
     }
-    vm.addEventListener('click', function (ev) { if (ev.target === vm) closeVideoModal(); });
-    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !vm.hidden) closeVideoModal(); });
-  }
+    var m = /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i.exec(u) ||
+            /drive\.google\.com\/(?:open|uc)\b[^#]*[?&]id=([a-zA-Z0-9_-]+)/i.exec(u) ||
+            /drive\.google\.com\/.*[?&]id=([a-zA-Z0-9_-]+)/i.exec(u);
+    if (m && m[1]) {
+      return { type: 'iframe', src: 'https://drive.google.com/file/d/' + m[1] + '/preview' };
+    }
+    return { type: 'video', src: u };
+  };
+
+  var hlsPromise = null;
+  var loadHls = function () {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    if (hlsPromise) return hlsPromise;
+    hlsPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'js/hls.min.js';
+      s.async = true;
+      s.onload = function () { resolve(window.Hls); };
+      s.onerror = function () { reject(new Error('Failed to load HLS player')); };
+      document.head.appendChild(s);
+    });
+    return hlsPromise;
+  };
+
+  var playInlineCard = function (card) {
+    if (!card) return;
+    var existing = $('video', card);
+    if (existing) {
+      $$('.video-inline-stage video').forEach(function (v) { if (v !== existing) try { v.pause(); } catch (e) {} });
+      try { existing.play(); } catch (e) {}
+      return;
+    }
+    if ($('.video-inline-stage', card)) return;
+
+    var trigger = $('.video-trigger', card);
+    if (!trigger) return;
+
+    var url = card.getAttribute('data-video');
+    var title = card.getAttribute('data-video-title') || 'Video';
+    var poster = card.getAttribute('data-video-poster') || '';
+    var parsed = parseVideoSource(url);
+
+    var stage = document.createElement('div');
+    stage.className = 'video-inline-stage';
+
+    var loader = document.createElement('div');
+    loader.className = 'video-loading';
+    loader.setAttribute('role', 'status');
+    loader.setAttribute('aria-live', 'polite');
+    loader.innerHTML = '<span class="video-spinner" aria-hidden="true"></span><span>Loading video…</span>';
+
+    var fallback = document.createElement('div');
+    fallback.className = 'video-fallback';
+    fallback.hidden = true;
+    fallback.innerHTML = '<p>Unable to load this video right now. Please try again later.</p>';
+
+    stage.appendChild(loader);
+    stage.appendChild(fallback);
+    card.replaceChild(stage, trigger);
+
+    if (parsed.type === 'error') {
+      loader.hidden = true;
+      fallback.firstChild.textContent = parsed.message;
+      fallback.hidden = false;
+      return;
+    }
+
+    if (parsed.type === 'iframe') {
+      var ifr = document.createElement('iframe');
+      ifr.src = parsed.src;
+      ifr.title = title;
+      ifr.allow = 'autoplay; fullscreen; picture-in-picture';
+      ifr.setAttribute('allowfullscreen', '');
+      ifr.setAttribute('loading', 'eager');
+      ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      var t = setTimeout(function () {
+        if (!loader.hidden) { loader.hidden = true; fallback.hidden = false; }
+      }, 15000);
+      ifr.addEventListener('load', function () { clearTimeout(t); loader.hidden = true; });
+      stage.insertBefore(ifr, loader);
+      return;
+    }
+
+    $$('.video-inline-stage video').forEach(function (v) { try { v.pause(); } catch (e) {} });
+
+    var vid = document.createElement('video');
+    vid.controls = true;
+    vid.playsInline = true;
+    vid.preload = 'metadata';
+    vid.autoplay = true;
+    vid.setAttribute('controlsList', 'nodownload');
+    if (poster) vid.poster = poster;
+    vid.addEventListener('loadeddata', function () { loader.hidden = true; });
+    vid.addEventListener('canplay', function () { loader.hidden = true; });
+    vid.addEventListener('playing', function () { loader.hidden = true; });
+    vid.addEventListener('waiting', function () { loader.hidden = false; });
+    vid.addEventListener('error', function () { loader.hidden = true; fallback.hidden = false; });
+    stage.insertBefore(vid, loader);
+
+    if (/\.m3u8(\?|$)/i.test(parsed.src) && !vid.canPlayType('application/vnd.apple.mpegurl')) {
+      loadHls().then(function (Hls) {
+        if (!Hls || !Hls.isSupported()) {
+          loader.hidden = true;
+          fallback.hidden = false;
+          return;
+        }
+        var hls = new Hls({ maxBufferLength: 12, maxMaxBufferLength: 24 });
+        hls.loadSource(parsed.src);
+        hls.attachMedia(vid);
+        hls.on(Hls.Events.MANIFEST_PARSED, function () {
+          try { vid.play(); } catch (e) {}
+        });
+        hls.on(Hls.Events.ERROR, function (_ev, data) {
+          if (data && data.fatal) {
+            loader.hidden = true;
+            fallback.hidden = false;
+          }
+        });
+      }).catch(function () {
+        loader.hidden = true;
+        fallback.hidden = false;
+      });
+    } else {
+      vid.src = parsed.src;
+    }
+  };
+
+  $$('[data-video]').forEach(function (card) {
+    var trigger = $('.video-trigger', card);
+    if (trigger) {
+      trigger.addEventListener('click', function () { playInlineCard(card); });
+    }
+  });
+
+  $$('[data-video-jump]').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      var targetUrl = btn.getAttribute('data-video-jump');
+      var match = $$('[data-video]').find(function (c) { return c.getAttribute('data-video') === targetUrl; });
+      if (match) {
+        ev.preventDefault();
+        match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        playInlineCard(match);
+      }
+    });
+  });
+
+  // Content & asset copy-protection deterrents (keeps form inputs usable)
+  document.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+  document.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
+  ['copy', 'cut', 'paste'].forEach(function (type) {
+    document.addEventListener(type, function (ev) { ev.preventDefault(); });
+  });
+  document.addEventListener('keydown', function (ev) {
+    var k = (ev.key || '').toLowerCase();
+    var mod = ev.ctrlKey || ev.metaKey;
+    if (ev.key === 'F12') { ev.preventDefault(); return; }
+    if (mod && ev.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k')) { ev.preventDefault(); return; }
+    if (mod && (k === 'c' || k === 'x' || k === 'v' || k === 'u' || k === 's' || k === 'p' || k === 'a')) {
+      ev.preventDefault();
+    }
+  });
 
   var y = $('#year');
   if (y) y.textContent = new Date().getFullYear();

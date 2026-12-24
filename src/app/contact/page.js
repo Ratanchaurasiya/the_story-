@@ -1,6 +1,6 @@
 import PageShell from '../../components/PageShell';
 import {
-  ADDRESS, ADVAITYA_LOGO, banner, bro, buildMetadata, DEVELOPER, e, emailLink, FORM, googleMapEmbed, MAPS, PHONE, phoneLink, RERA, table, WA, WA_ICON,
+  ADDRESS, banner, bro, buildMetadata, DEVELOPER, e, emailLink, FORM, googleMapEmbed, MAPS, PHONE, phoneLink, RERA, table, WA, WA_ICON,
 } from '../../lib/site';
 
 const PAGE = 'contact.html';
@@ -14,7 +14,6 @@ export default function ContactPage() {
 <section>
   <div class="wrap split top">
     <div>
-      ${ADVAITYA_LOGO()}
       <h2>Visit The Stories</h2>
       ${table([
         ['Call', phoneLink],

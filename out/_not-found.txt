@@ -2,22 +2,10 @@
 2:"/_next/static/chunks/12zzghlqdi8c5.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-f:I[68027,["$2"],"default",1]
+e:I[68027,["$2"],"default",1]
 :HL["assets/fonts/jost.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
-:HL["css/style.min.css?v=a659dadb","style"]
-5:T402,<div class="wrap">
-    <div class="brand-group">
-      <a href="./" class="logo" aria-label="The Stories home"><img src="assets/images/the-stories-logo-dark.png" alt="The Stories" class="stories-logo"></a>
-      <span class="brand-sep" aria-hidden="true"></span>
-      <a href="project.html" class="header-dev-logo" aria-label="Advaitya Projects"><img src="assets/images/advaitya-logo.png" alt="Advaitya Projects" class="header-advaitya" loading="lazy" decoding="async"></a>
-    </div>
-    <nav id="nav" aria-label="Main">
-      <a href="./">Home</a><a href="project.html">Project</a><a href="floor-plans.html">Floor Plans</a><a href="amenities.html">Amenities</a><a href="location.html">Location</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
-      <a href="tel:+919898554542" class="nav-tel">+91 9898 5 5454 2</a>
-    </nav>
-    <a href="contact.html" class="btn sm">Book a site visit</a>
-    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-  </div>6:T50f,<section class="banner">
+:HL["css/style.min.css?v=b2530293","style"]
+5:T50f,<section class="banner">
   <picture><source type="image/webp" srcset="assets/images/the-stories-exterior-dusk-800.webp 800w, assets/images/the-stories-exterior-dusk-1200.webp 1200w, assets/images/the-stories-exterior-dusk.webp 1600w" sizes="100vw"><img src="assets/images/the-stories-exterior-dusk.jpg" width="1600" height="1001" alt="" fetchpriority="high"></picture>
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Not found</span></nav>
@@ -31,7 +19,7 @@ f:I[68027,["$2"],"default",1]
     <div class="row"><a href="contact.html" class="btn gold">Book a site visit</a><a href="tel:+919898554542" class="btn out-white"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> +91 9898 5 5454 2</a></div>
   </div>
 </section>
-7:T1f10,<footer class="footer">
+6:T1abe,<footer class="footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
@@ -40,7 +28,6 @@ f:I[68027,["$2"],"default",1]
       </div>
       <div>
         <h2>Project by</h2>
-        <img src="assets/images/advaitya-logo.png" alt="Advaitya Projects" class="advaitya-logo advaitya-logo-light" loading="lazy" decoding="async">
         <p>Urban Edge Buildcon<br><a href="tel:+919898554542">+91 9898 5 5454 2</a><br><a href="mailto:naranpuraofficial@gmail.com">naranpuraofficial@gmail.com</a><br>Beside Shree Natvar Pushti Sadan Haveli, Nr. Veer Savarkar (Naranpura) Sports Complex, Naranpura, Ahmedabad, Gujarat 380063<br>RERA No.: RAA17503</p>
         <p><a href="https://maps.app.goo.gl/Kha4R12j9wo4GKWB8" target="_blank" rel="noopener">Open in Google Maps</a></p>
       </div>
@@ -52,12 +39,15 @@ f:I[68027,["$2"],"default",1]
         <h2>Resources</h2>
         <ul>
           <li><button type="button" class="link-btn" data-brochure="view" data-file="https://rebrand.ly/le9fszl" data-name="The-Stories-Brochure.pdf">View official brochure</button></li>
-          <li><a href="#video-modal" data-video="https://drive.google.com/file/d/1y-WeSeRMh9ji-Zfjee6DMVnC9l7hmI9T/view" data-video-title="The Stories Project Video">Project video</a></li>
-          <li><a href="#video-modal" data-video="https://drive.google.com/file/d/1pF7k42j4mvSRER371S5Hu1KOAbdQAlSe/view" data-video-title="Sample House Video Tour">Sample house video</a></li>
+          <li><a href="project.html#project-video" data-video-jump="assets/videos/project/index.m3u8">Project video</a></li>
+          <li><a href="gallery.html#videos" data-video-jump="assets/videos/sample/index.m3u8">Sample house video</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms &amp; Conditions</a></li>
         </ul>
       </div>
+    </div>
+    <div class="foot-partners">
+      <img src="assets/images/footer-partners-logo.png" alt="Nirvanaa Corp, Monarch, Advaitya Group" loading="lazy" decoding="async">
     </div>
     <p class="foot-end">Images shown are architectural renders and artistic impressions for representation only. RERA No.: RAA17503. © <span id="year">2026</span> Urban Edge Buildcon. All rights reserved.</p>
   </div>
@@ -87,63 +77,30 @@ f:I[68027,["$2"],"default",1]
       </select></div>
       <div class="field field-full"><label for="b-msg">Message / Requirements</label><textarea id="b-msg" name="message" rows="2" maxlength="300" placeholder="3 BHK Palatial Living, 4 BHK Duplex, or brochure questions..."></textarea></div>
     </div>
-    <p class="form-note">By clicking <strong>Submit &amp; Open Brochure</strong>, you agree to Advaitya Projects&#x27; <a href="terms.html" class="link-terms">Terms &amp; Conditions</a> and <a href="privacy.html" class="link-privacy">Privacy Policy</a>.</p>
+    <p class="form-note">By clicking <strong>Submit &amp; Open Brochure</strong>, you agree to The Stories&#x27; <a href="terms.html" class="link-terms">Terms &amp; Conditions</a> and <a href="privacy.html" class="link-privacy">Privacy Policy</a>.</p>
     <div class="form-actions">
       <button type="submit" class="btn btn-gold-pill btn-full"><svg class="send-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg> <span>Submit &amp; Open Brochure</span></button>
     </div>
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
 </div>
-<div class="modal video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
-  <div class="video-dialog">
-    <div class="video-dialog-head">
-      <h2 id="video-modal-title">Video</h2>
-      <div class="video-dialog-actions">
-        <button type="button" class="video-fs" aria-label="Toggle fullscreen">Fullscreen</button>
-        <button type="button" class="video-close" aria-label="Close">×</button>
-      </div>
-    </div>
-    <div class="video-stage" id="video-stage">
-      <div class="video-loading" id="video-loading" role="status" aria-live="polite">
-        <span class="video-spinner" aria-hidden="true"></span>
-        <span>Loading video…</span>
-      </div>
-      <div class="video-player-wrap" id="video-player-wrap"></div>
-      <div class="video-fallback" id="video-fallback" hidden>
-        <p id="video-fallback-msg">Unable to load this video right now. Please try again later.</p>
-      </div>
-    </div>
-  </div>
-</div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
   <button type="button" class="lb-close">Close</button>
   <button type="button" class="lb-prev" aria-label="Previous image">‹</button>
   <figure><img alt=""><figcaption></figcaption></figure>
   <button type="button" class="lb-next" aria-label="Next image">›</button>
-</div>b:X
-c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
-9:[["children",{"s":"/_not-found","h":512,"d":{"r":"$La","p":false,"v":"$b"},"c":"$Qc"}]]
-0:{"P":null,"c":["","_not-found"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en-IN","children":[["$","head",null,{"children":[null,null,["$","link",null,{"rel":"icon","type":"image/png","sizes":"48x48","href":"assets/icons/favicon.png"}],["$","link",null,{"rel":"apple-touch-icon","href":"assets/icons/apple-touch-icon.png"}],["$","link",null,{"rel":"manifest","href":"site.webmanifest"}],["$","link",null,{"rel":"preload","href":"assets/fonts/jost.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}],["$","link",null,{"rel":"stylesheet","href":"css/style.min.css?v=a659dadb"}]]}],["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"document.documentElement.classList.add(\"js\")"}}],["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[null,["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","header",null,{"className":"site-header","id":"top","dangerouslySetInnerHTML":{"__html":"$5"}}],["$","main",null,{"id":"main","dangerouslySetInnerHTML":{"__html":"$6"}}],["$","div",null,{"style":{"display":"contents"},"dangerouslySetInnerHTML":{"__html":"$7"}}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],"$L8"]}]]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$f",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"oXWdIdfW7INrA0FipVU4L"}
-14:"ViewportBoundary"
-15:I[97367,["$2"],"$14"]
-17:"MetadataBoundary"
-18:I[97367,["$2"],"$17"]
-19:"$Sreact.suspense"
-8:["$","script",null,{"src":"js/main.min.js?v=a659dadb","defer":true}]
-a:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-10:T402,<div class="wrap">
-    <div class="brand-group">
-      <a href="./" class="logo" aria-label="The Stories home"><img src="assets/images/the-stories-logo-dark.png" alt="The Stories" class="stories-logo"></a>
-      <span class="brand-sep" aria-hidden="true"></span>
-      <a href="project.html" class="header-dev-logo" aria-label="Advaitya Projects"><img src="assets/images/advaitya-logo.png" alt="Advaitya Projects" class="header-advaitya" loading="lazy" decoding="async"></a>
-    </div>
-    <nav id="nav" aria-label="Main">
-      <a href="./">Home</a><a href="project.html">Project</a><a href="floor-plans.html">Floor Plans</a><a href="amenities.html">Amenities</a><a href="location.html">Location</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
-      <a href="tel:+919898554542" class="nav-tel">+91 9898 5 5454 2</a>
-    </nav>
-    <a href="contact.html" class="btn sm">Book a site visit</a>
-    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-  </div>11:T50f,<section class="banner">
+</div>a:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lc","p":false,"v":null}}]]
+8:[["children",{"s":"/_not-found","h":512,"d":{"r":"$L9","p":false,"v":"$a"},"c":"$Qb"}]]
+0:{"P":null,"c":["","_not-found"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en-IN","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[null,null,["$","link",null,{"rel":"icon","type":"image/png","sizes":"48x48","href":"assets/icons/favicon.png"}],["$","link",null,{"rel":"apple-touch-icon","href":"assets/icons/apple-touch-icon.png"}],["$","link",null,{"rel":"manifest","href":"site.webmanifest"}],["$","link",null,{"rel":"preload","href":"assets/fonts/jost.woff2","as":"font","type":"font/woff2","crossOrigin":"anonymous"}],["$","link",null,{"rel":"stylesheet","href":"css/style.min.css?v=b2530293"}]]}],["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"document.documentElement.classList.add(\"js\")"}}],["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[null,["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","header",null,{"className":"site-header","id":"top","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<div class=\"wrap\">\n    <div class=\"brand-group\">\n      <a href=\"./\" class=\"logo\" aria-label=\"The Stories home\"><img src=\"assets/images/the-stories-logo-dark.png\" alt=\"The Stories\" class=\"stories-logo\"></a>\n    </div>\n    <nav id=\"nav\" aria-label=\"Main\">\n      <a href=\"./\">Home</a><a href=\"project.html\">Project</a><a href=\"floor-plans.html\">Floor Plans</a><a href=\"amenities.html\">Amenities</a><a href=\"location.html\">Location</a><a href=\"gallery.html\">Gallery</a><a href=\"contact.html\">Contact</a>\n      <a href=\"tel:+919898554542\" class=\"nav-tel\">+91 9898 5 5454 2</a>\n    </nav>\n    <a href=\"contact.html\" class=\"btn sm\">Book a site visit</a>\n    <button type=\"button\" class=\"menu-toggle\" aria-expanded=\"false\" aria-controls=\"nav\">Menu</button>\n  </div>"}}],["$","main",null,{"id":"main","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$5"}}],["$","div",null,{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$6"}}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],"$L7"]}]]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":"$Ld","p":false,"v":null}},"m":"$undefined","G":["$e",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"qpZ8OEbIYqzBUNP-eIBLf"}
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:"$Sreact.suspense"
+7:["$","script",null,{"src":"js/main.min.js?v=b2530293","defer":true}]
+9:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+f:T50f,<section class="banner">
   <picture><source type="image/webp" srcset="assets/images/the-stories-exterior-dusk-800.webp 800w, assets/images/the-stories-exterior-dusk-1200.webp 1200w, assets/images/the-stories-exterior-dusk.webp 1600w" sizes="100vw"><img src="assets/images/the-stories-exterior-dusk.jpg" width="1600" height="1001" alt="" fetchpriority="high"></picture>
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Not found</span></nav>
@@ -157,7 +114,7 @@ a:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children
     <div class="row"><a href="contact.html" class="btn gold">Book a site visit</a><a href="tel:+919898554542" class="btn out-white"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> +91 9898 5 5454 2</a></div>
   </div>
 </section>
-12:T1f10,<footer class="footer">
+10:T1abe,<footer class="footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
@@ -166,7 +123,6 @@ a:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children
       </div>
       <div>
         <h2>Project by</h2>
-        <img src="assets/images/advaitya-logo.png" alt="Advaitya Projects" class="advaitya-logo advaitya-logo-light" loading="lazy" decoding="async">
         <p>Urban Edge Buildcon<br><a href="tel:+919898554542">+91 9898 5 5454 2</a><br><a href="mailto:naranpuraofficial@gmail.com">naranpuraofficial@gmail.com</a><br>Beside Shree Natvar Pushti Sadan Haveli, Nr. Veer Savarkar (Naranpura) Sports Complex, Naranpura, Ahmedabad, Gujarat 380063<br>RERA No.: RAA17503</p>
         <p><a href="https://maps.app.goo.gl/Kha4R12j9wo4GKWB8" target="_blank" rel="noopener">Open in Google Maps</a></p>
       </div>
@@ -178,12 +134,15 @@ a:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children
         <h2>Resources</h2>
         <ul>
           <li><button type="button" class="link-btn" data-brochure="view" data-file="https://rebrand.ly/le9fszl" data-name="The-Stories-Brochure.pdf">View official brochure</button></li>
-          <li><a href="#video-modal" data-video="https://drive.google.com/file/d/1y-WeSeRMh9ji-Zfjee6DMVnC9l7hmI9T/view" data-video-title="The Stories Project Video">Project video</a></li>
-          <li><a href="#video-modal" data-video="https://drive.google.com/file/d/1pF7k42j4mvSRER371S5Hu1KOAbdQAlSe/view" data-video-title="Sample House Video Tour">Sample house video</a></li>
+          <li><a href="project.html#project-video" data-video-jump="assets/videos/project/index.m3u8">Project video</a></li>
+          <li><a href="gallery.html#videos" data-video-jump="assets/videos/sample/index.m3u8">Sample house video</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms &amp; Conditions</a></li>
         </ul>
       </div>
+    </div>
+    <div class="foot-partners">
+      <img src="assets/images/footer-partners-logo.png" alt="Nirvanaa Corp, Monarch, Advaitya Group" loading="lazy" decoding="async">
     </div>
     <p class="foot-end">Images shown are architectural renders and artistic impressions for representation only. RERA No.: RAA17503. © <span id="year">2026</span> Urban Edge Buildcon. All rights reserved.</p>
   </div>
@@ -213,44 +172,23 @@ a:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children
       </select></div>
       <div class="field field-full"><label for="b-msg">Message / Requirements</label><textarea id="b-msg" name="message" rows="2" maxlength="300" placeholder="3 BHK Palatial Living, 4 BHK Duplex, or brochure questions..."></textarea></div>
     </div>
-    <p class="form-note">By clicking <strong>Submit &amp; Open Brochure</strong>, you agree to Advaitya Projects&#x27; <a href="terms.html" class="link-terms">Terms &amp; Conditions</a> and <a href="privacy.html" class="link-privacy">Privacy Policy</a>.</p>
+    <p class="form-note">By clicking <strong>Submit &amp; Open Brochure</strong>, you agree to The Stories&#x27; <a href="terms.html" class="link-terms">Terms &amp; Conditions</a> and <a href="privacy.html" class="link-privacy">Privacy Policy</a>.</p>
     <div class="form-actions">
       <button type="submit" class="btn btn-gold-pill btn-full"><svg class="send-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg> <span>Submit &amp; Open Brochure</span></button>
     </div>
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
 </div>
-<div class="modal video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
-  <div class="video-dialog">
-    <div class="video-dialog-head">
-      <h2 id="video-modal-title">Video</h2>
-      <div class="video-dialog-actions">
-        <button type="button" class="video-fs" aria-label="Toggle fullscreen">Fullscreen</button>
-        <button type="button" class="video-close" aria-label="Close">×</button>
-      </div>
-    </div>
-    <div class="video-stage" id="video-stage">
-      <div class="video-loading" id="video-loading" role="status" aria-live="polite">
-        <span class="video-spinner" aria-hidden="true"></span>
-        <span>Loading video…</span>
-      </div>
-      <div class="video-player-wrap" id="video-player-wrap"></div>
-      <div class="video-fallback" id="video-fallback" hidden>
-        <p id="video-fallback-msg">Unable to load this video right now. Please try again later.</p>
-      </div>
-    </div>
-  </div>
-</div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
   <button type="button" class="lb-close">Close</button>
   <button type="button" class="lb-prev" aria-label="Previous image">‹</button>
   <figure><img alt=""><figcaption></figcaption></figure>
   <button type="button" class="lb-next" aria-label="Next image">›</button>
-</div>d:["$","$1","c",{"children":[[null,["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","header",null,{"className":"site-header","id":"top","dangerouslySetInnerHTML":{"__html":"$10"}}],["$","main",null,{"id":"main","dangerouslySetInnerHTML":{"__html":"$11"}}],["$","div",null,{"style":{"display":"contents"},"dangerouslySetInnerHTML":{"__html":"$12"}}]],null,"$L13"]}]
-e:["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L15",null,{"children":"$L16"}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":"$L1a"}]}],null]}],null]}]
-1b:I[97367,["$2"],"OutletBoundary"]
-b:C
-13:["$","$L1b",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1c"}]}]
-16:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0c4a2e"}]]
-1a:[["$","title","0",{"children":"Page not found | The Stories"}],["$","meta","1",{"name":"description","content":"This page could not be found."}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","meta","3",{"property":"og:title","content":"Page not found | The Stories"}],["$","meta","4",{"property":"og:description","content":"This page could not be found."}],["$","meta","5",{"property":"og:url","content":"https://thestories.propkingrealty.co.in/404.html"}],["$","meta","6",{"property":"og:site_name","content":"The Stories"}],["$","meta","7",{"property":"og:locale","content":"en_IN"}],["$","meta","8",{"property":"og:image","content":"https://thestories.propkingrealty.co.in/assets/images/the-stories-og.jpg"}],["$","meta","9",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"The Stories – 26 Exclusive 3 BHK & 4 BHK Duplex Residences in Naranpura, Ahmedabad"}],["$","meta","13",{"property":"og:type","content":"website"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Page not found | The Stories"}],["$","meta","16",{"name":"twitter:description","content":"This page could not be found."}],["$","meta","17",{"name":"twitter:image","content":"https://thestories.propkingrealty.co.in/assets/images/the-stories-og.jpg"}],["$","meta","18",{"name":"twitter:image:alt","content":"The Stories – 26 Exclusive 3 BHK & 4 BHK Duplex Residences in Naranpura, Ahmedabad"}]]
-1c:null
+</div>c:["$","$1","c",{"children":[[null,["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","header",null,{"className":"site-header","id":"top","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<div class=\"wrap\">\n    <div class=\"brand-group\">\n      <a href=\"./\" class=\"logo\" aria-label=\"The Stories home\"><img src=\"assets/images/the-stories-logo-dark.png\" alt=\"The Stories\" class=\"stories-logo\"></a>\n    </div>\n    <nav id=\"nav\" aria-label=\"Main\">\n      <a href=\"./\">Home</a><a href=\"project.html\">Project</a><a href=\"floor-plans.html\">Floor Plans</a><a href=\"amenities.html\">Amenities</a><a href=\"location.html\">Location</a><a href=\"gallery.html\">Gallery</a><a href=\"contact.html\">Contact</a>\n      <a href=\"tel:+919898554542\" class=\"nav-tel\">+91 9898 5 5454 2</a>\n    </nav>\n    <a href=\"contact.html\" class=\"btn sm\">Book a site visit</a>\n    <button type=\"button\" class=\"menu-toggle\" aria-expanded=\"false\" aria-controls=\"nav\">Menu</button>\n  </div>"}}],["$","main",null,{"id":"main","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$f"}}],["$","div",null,{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$10"}}]],null,"$L11"]}]
+d:["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":"$L18"}]}],null]}],null]}]
+19:I[97367,["$2"],"OutletBoundary"]
+a:C
+11:["$","$L19",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0c4a2e"}]]
+18:[["$","title","0",{"children":"Page not found | The Stories"}],["$","meta","1",{"name":"description","content":"This page could not be found."}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","meta","3",{"property":"og:title","content":"Page not found | The Stories"}],["$","meta","4",{"property":"og:description","content":"This page could not be found."}],["$","meta","5",{"property":"og:url","content":"https://thestories.propkingrealty.co.in/404.html"}],["$","meta","6",{"property":"og:site_name","content":"The Stories"}],["$","meta","7",{"property":"og:locale","content":"en_IN"}],["$","meta","8",{"property":"og:image","content":"https://thestories.propkingrealty.co.in/assets/images/the-stories-og.jpg"}],["$","meta","9",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"The Stories – 26 Exclusive 3 BHK & 4 BHK Duplex Residences in Naranpura, Ahmedabad"}],["$","meta","13",{"property":"og:type","content":"website"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Page not found | The Stories"}],["$","meta","16",{"name":"twitter:description","content":"This page could not be found."}],["$","meta","17",{"name":"twitter:image","content":"https://thestories.propkingrealty.co.in/assets/images/the-stories-og.jpg"}],["$","meta","18",{"name":"twitter:image:alt","content":"The Stories – 26 Exclusive 3 BHK & 4 BHK Duplex Residences in Naranpura, Ahmedabad"}]]
+1a:null

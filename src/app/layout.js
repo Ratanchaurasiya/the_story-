@@ -12,7 +12,7 @@ export default function RootLayout({ children }) {
     : '';
 
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         {GSC_VERIFY ? <meta name="google-site-verification" content={GSC_VERIFY} /> : null}
         {gtmScript ? <script dangerouslySetInnerHTML={{ __html: gtmScript }} /> : null}

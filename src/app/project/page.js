@@ -1,6 +1,6 @@
 import PageShell from '../../components/PageShell';
 import {
-  ADDRESS, ADVAITYA_LOGO, banner, bro, buildMetadata, ctaBand, DEVELOPER, e, emailLink, HIGHLIGHT_ICONS, HIGHLIGHTS, ic, join, phoneLink, pic, PROJECT_VIDEO, RERA, secHead, table, VALUE,
+  ADDRESS, banner, bro, buildMetadata, ctaBand, DEVELOPER, e, emailLink, HIGHLIGHT_ICONS, HIGHLIGHTS, ic, join, phoneLink, pic, PROJECT_VIDEO, RERA, secHead, table, VALUE, videoCard,
 } from '../../lib/site';
 
 const PAGE = 'project.html';
@@ -41,7 +41,8 @@ export default function ProjectPage() {
     <div class="reveal">
       <h2>Project facts</h2>
       <p class="lead">Verified specifications and project details from the official The Stories brochure.</p>
-      <div class="row">${bro('View brochure', 'btn')}<a href="#video-modal" data-video="${e(PROJECT_VIDEO)}" data-video-title="The Stories Project Video" class="btn out">Project video</a></div>
+      <div class="row">${bro('View brochure', 'btn')}<button type="button" data-video-jump="${e(PROJECT_VIDEO)}" class="btn out">Project video</button></div>
+      <div class="side-media" id="project-video">${videoCard(PROJECT_VIDEO, 'The Stories project video', 'Watch project film', 'the-stories-living-room')}</div>
     </div>
     ${table(glance.map(([k, v]) => [k, e(v)]))}
   </div>
@@ -65,7 +66,6 @@ export default function ProjectPage() {
   <div class="wrap split">
     <figure class="photo reveal">${pic('the-stories-exterior-dusk', 'The Stories dusk architectural elevation', '(min-width: 861px) 45vw, 100vw')}</figure>
     <div class="reveal">
-      ${ADVAITYA_LOGO()}
       <h2>Project by ${e(DEVELOPER)}</h2>
       <p>Visit The Stories site near Veer Savarkar (Naranpura) Sports Complex or connect with our team to experience the sample house and floor plans.</p>
       ${table([['Phone', phoneLink], ['Email', emailLink], ['Site address', ADDRESS], ['RERA', RERA]])}

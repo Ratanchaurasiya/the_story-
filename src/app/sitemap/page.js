@@ -38,8 +38,8 @@ export default function SitemapPage() {
       <h3>Media &amp; Brochure</h3>
       <ul>
         <li><a href="gallery.html">Architectural &amp; Interior Gallery</a></li>
-        <li><a href="#video-modal" data-video="${e(PROJECT_VIDEO)}" data-video-title="The Stories Project Video">The Stories Project Video</a></li>
-        <li><a href="#video-modal" data-video="${e(SAMPLE_VIDEO)}" data-video-title="Sample House Video Tour">Sample House Video Tour</a></li>
+        <li><a href="project.html#project-video" data-video-jump="${e(PROJECT_VIDEO)}">The Stories Project Video</a></li>
+        <li><a href="gallery.html#videos" data-video-jump="${e(SAMPLE_VIDEO)}">Sample House Video Tour</a></li>
         <li><a href="${e(BROCHURE)}" target="_blank" rel="noopener">Official Brochure</a></li>
         <li><a href="${e(MAPS)}" target="_blank" rel="noopener">Google Maps Directions</a></li>
       </ul>

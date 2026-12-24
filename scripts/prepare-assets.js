@@ -19,6 +19,7 @@ function copyDir(src, dst) {
 
 async function main() {
   fs.mkdirSync(PUB, { recursive: true });
+  fs.rmSync(path.join(PUB, 'assets'), { recursive: true, force: true });
   copyDir(path.join(SRC, 'assets'), path.join(PUB, 'assets'));
   fs.copyFileSync(path.join(SRC, 'site.webmanifest'), path.join(PUB, 'site.webmanifest'));
 
@@ -43,6 +44,8 @@ async function main() {
   fs.mkdirSync(path.join(PUB, 'js'), { recursive: true });
   fs.writeFileSync(path.join(PUB, 'css', 'style.min.css'), minCss);
   fs.writeFileSync(path.join(PUB, 'js', 'main.min.js'), minJs);
+  const hlsSrc = path.join(ROOT, 'node_modules', 'hls.js', 'dist', 'hls.min.js');
+  if (fs.existsSync(hlsSrc)) fs.copyFileSync(hlsSrc, path.join(PUB, 'js', 'hls.min.js'));
   console.log(`Prepared public/ assets (css ${css.length} -> ${minCss.length}, js ${js.length} -> ${minJs.length})`);
 }
 

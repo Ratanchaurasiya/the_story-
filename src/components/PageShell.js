@@ -10,9 +10,9 @@ export default function PageShell({ page, title, desc, body, schema = null, sd =
     <>
       {ld ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} /> : null}
       <a className="skip" href="#main">Skip to content</a>
-      <header className="site-header" id="top" dangerouslySetInnerHTML={{ __html: hdr }} />
-      <main id="main" dangerouslySetInnerHTML={{ __html: fixedBody }} />
-      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: ftr }} />
+      <header className="site-header" id="top" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: hdr }} />
+      <main id="main" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: fixedBody }} />
+      <div style={{ display: 'contents' }} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ftr }} />
     </>
   );
 }

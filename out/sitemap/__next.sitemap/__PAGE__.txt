@@ -2,27 +2,15 @@
 3:"/_next/static/chunks/12zzghlqdi8c5.js"
 4:I[39756,["$3"],"default"]
 5:I[37457,["$3"],"default"]
-10:"ViewportBoundary"
-11:I[97367,["$3"],"$10"]
-12:"MetadataBoundary"
-13:I[97367,["$3"],"$12"]
-14:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$3"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$3"],"$11"]
+13:"$Sreact.suspense"
 7:X
 7:C
 8:X
-a:T66f,{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thestories.propkingrealty.co.in/#org","name":"Urban Edge Buildcon","telephone":"+91-9898-5-5454-2","email":"naranpuraofficial@gmail.com","url":"https://thestories.propkingrealty.co.in/","logo":"https://thestories.propkingrealty.co.in/assets/icons/icon-512.png","address":{"@type":"PostalAddress","streetAddress":"Beside Shree Natvar Pushti Sadan Haveli, Nr. Veer Savarkar Sports Complex, Naranpura","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380063","addressCountry":"IN"}},{"@type":"WebSite","@id":"https://thestories.propkingrealty.co.in/#website","url":"https://thestories.propkingrealty.co.in/","name":"The Stories","inLanguage":"en-IN","publisher":{"@id":"https://thestories.propkingrealty.co.in/#org"}},{"@type":"WebPage","@id":"https://thestories.propkingrealty.co.in/sitemap.html#webpage","url":"https://thestories.propkingrealty.co.in/sitemap.html","name":"HTML Sitemap | The Stories, Naranpura Ahmedabad","description":"Complete HTML sitemap of The Stories website: explore 3 BHK & 4 BHK Duplex floor plans, amenities, Naranpura location, gallery, videos, and contact pages.","isPartOf":{"@id":"https://thestories.propkingrealty.co.in/#website"},"inLanguage":"en-IN","primaryImageOfPage":"https://thestories.propkingrealty.co.in/assets/images/the-stories-og.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thestories.propkingrealty.co.in/"},{"@type":"ListItem","position":2,"name":"HTML Sitemap","item":"https://thestories.propkingrealty.co.in/sitemap.html"}]}]}b:T402,<div class="wrap">
-    <div class="brand-group">
-      <a href="./" class="logo" aria-label="The Stories home"><img src="assets/images/the-stories-logo-dark.png" alt="The Stories" class="stories-logo"></a>
-      <span class="brand-sep" aria-hidden="true"></span>
-      <a href="project.html" class="header-dev-logo" aria-label="Advaitya Projects"><img src="assets/images/advaitya-logo.png" alt="Advaitya Projects" class="header-advaitya" loading="lazy" decoding="async"></a>
-    </div>
-    <nav id="nav" aria-label="Main">
-      <a href="./">Home</a><a href="project.html">Project</a><a href="floor-plans.html">Floor Plans</a><a href="amenities.html">Amenities</a><a href="location.html">Location</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
-      <a href="tel:+919898554542" class="nav-tel">+91 9898 5 5454 2</a>
-    </nav>
-    <a href="contact.html" class="btn sm">Book a site visit</a>
-    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-  </div>c:Te59,<section class="banner">
+a:T66f,{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thestories.propkingrealty.co.in/#org","name":"Urban Edge Buildcon","telephone":"+91-9898-5-5454-2","email":"naranpuraofficial@gmail.com","url":"https://thestories.propkingrealty.co.in/","logo":"https://thestories.propkingrealty.co.in/assets/icons/icon-512.png","address":{"@type":"PostalAddress","streetAddress":"Beside Shree Natvar Pushti Sadan Haveli, Nr. Veer Savarkar Sports Complex, Naranpura","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380063","addressCountry":"IN"}},{"@type":"WebSite","@id":"https://thestories.propkingrealty.co.in/#website","url":"https://thestories.propkingrealty.co.in/","name":"The Stories","inLanguage":"en-IN","publisher":{"@id":"https://thestories.propkingrealty.co.in/#org"}},{"@type":"WebPage","@id":"https://thestories.propkingrealty.co.in/sitemap.html#webpage","url":"https://thestories.propkingrealty.co.in/sitemap.html","name":"HTML Sitemap | The Stories, Naranpura Ahmedabad","description":"Complete HTML sitemap of The Stories website: explore 3 BHK & 4 BHK Duplex floor plans, amenities, Naranpura location, gallery, videos, and contact pages.","isPartOf":{"@id":"https://thestories.propkingrealty.co.in/#website"},"inLanguage":"en-IN","primaryImageOfPage":"https://thestories.propkingrealty.co.in/assets/images/the-stories-og.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thestories.propkingrealty.co.in/"},{"@type":"ListItem","position":2,"name":"HTML Sitemap","item":"https://thestories.propkingrealty.co.in/sitemap.html"}]}]}b:Tdd3,<section class="banner">
   <picture><source type="image/webp" srcset="assets/images/the-stories-exterior-day-800.webp 800w, assets/images/the-stories-exterior-day-1200.webp 1200w, assets/images/the-stories-exterior-day.webp 1600w" sizes="100vw"><img src="assets/images/the-stories-exterior-day.jpg" width="1600" height="1001" alt="" fetchpriority="high"></picture>
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">HTML Sitemap</span></nav>
@@ -60,8 +48,8 @@ a:T66f,{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":
       <h3>Media &amp; Brochure</h3>
       <ul>
         <li><a href="gallery.html">Architectural &amp; Interior Gallery</a></li>
-        <li><a href="#video-modal" data-video="https://drive.google.com/file/d/1y-WeSeRMh9ji-Zfjee6DMVnC9l7hmI9T/view" data-video-title="The Stories Project Video">The Stories Project Video</a></li>
-        <li><a href="#video-modal" data-video="https://drive.google.com/file/d/1pF7k42j4mvSRER371S5Hu1KOAbdQAlSe/view" data-video-title="Sample House Video Tour">Sample House Video Tour</a></li>
+        <li><a href="project.html#project-video" data-video-jump="assets/videos/project/index.m3u8">The Stories Project Video</a></li>
+        <li><a href="gallery.html#videos" data-video-jump="assets/videos/sample/index.m3u8">Sample House Video Tour</a></li>
         <li><a href="https://rebrand.ly/le9fszl" target="_blank" rel="noopener">Official Brochure</a></li>
         <li><a href="https://maps.app.goo.gl/Kha4R12j9wo4GKWB8" target="_blank" rel="noopener">Google Maps Directions</a></li>
       </ul>
@@ -83,11 +71,11 @@ a:T66f,{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":
     <div class="row"><a href="contact.html" class="btn gold">Book a site visit</a><a href="tel:+919898554542" class="btn out-white"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> +91 9898 5 5454 2</a></div>
   </div>
 </section>
-9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$a"}}],["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","header",null,{"className":"site-header","id":"top","dangerouslySetInnerHTML":{"__html":"$b"}}],["$","main",null,{"id":"main","dangerouslySetInnerHTML":{"__html":"$c"}}],"$Ld"],null,"$Le"]}],"p":"$@f","v":null,"s":"$8"}}]]
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$a"}}],["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","header",null,{"className":"site-header","id":"top","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"<div class=\"wrap\">\n    <div class=\"brand-group\">\n      <a href=\"./\" class=\"logo\" aria-label=\"The Stories home\"><img src=\"assets/images/the-stories-logo-dark.png\" alt=\"The Stories\" class=\"stories-logo\"></a>\n    </div>\n    <nav id=\"nav\" aria-label=\"Main\">\n      <a href=\"./\">Home</a><a href=\"project.html\">Project</a><a href=\"floor-plans.html\">Floor Plans</a><a href=\"amenities.html\">Amenities</a><a href=\"location.html\">Location</a><a href=\"gallery.html\">Gallery</a><a href=\"contact.html\">Contact</a>\n      <a href=\"tel:+919898554542\" class=\"nav-tel\">+91 9898 5 5454 2</a>\n    </nav>\n    <a href=\"contact.html\" class=\"btn sm\">Book a site visit</a>\n    <button type=\"button\" class=\"menu-toggle\" aria-expanded=\"false\" aria-controls=\"nav\">Menu</button>\n  </div>"}}],["$","main",null,{"id":"main","suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$b"}}],"$Lc"],null,"$Ld"]}],"p":"$@e","v":null,"s":"$8"}}]]
 1:[["children",{"s":"sitemap","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0c4a2e"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"HTML Sitemap | The Stories, Naranpura Ahmedabad"}],["$","meta","1",{"name":"description","content":"Complete HTML sitemap of The Stories website: explore 3 BHK & 4 BHK Duplex floor plans, amenities, Naranpura location, gallery, videos, and contact pages."}],["$","meta","2",{"name":"robots","content":"index, follow, max-image-preview:large"}],["$","link","3",{"rel":"canonical","href":"https://thestories.propkingrealty.co.in/sitemap.html"}],["$","meta","4",{"property":"og:title","content":"HTML Sitemap | The Stories, Naranpura Ahmedabad"}],["$","meta","5",{"property":"og:description","content":"Complete HTML sitemap of The Stories website: explore 3 BHK & 4 BHK Duplex floor plans, amenities, Naranpura location, gallery, videos, and contact pages."}],["$","meta","6",{"property":"og:url","content":"https://thestories.propkingrealty.co.in/sitemap.html"}],["$","meta","7",{"property":"og:site_name","content":"The Stories"}],["$","meta","8",{"property":"og:locale","content":"en_IN"}],["$","meta","9",{"property":"og:image","content":"https://thestories.propkingrealty.co.in/assets/images/the-stories-og.jpg"}],["$","meta","10",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"The Stories – 26 Exclusive 3 BHK & 4 BHK Duplex Residences in Naranpura, Ahmedabad"}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"HTML Sitemap | The Stories, Naranpura Ahmedabad"}],["$","meta","17",{"name":"twitter:description","content":"Complete HTML sitemap of The Stories website: explore 3 BHK & 4 BHK Duplex floor plans, amenities, Naranpura location, gallery, videos, and contact pages."}],["$","meta","18",{"name":"twitter:image","content":"https://thestories.propkingrealty.co.in/assets/images/the-stories-og.jpg"}],["$","meta","19",{"name":"twitter:image:alt","content":"The Stories – 26 Exclusive 3 BHK & 4 BHK Duplex Residences in Naranpura, Ahmedabad"}]]}]}],null]}],null]}],"p":"$@15","v":null,"s":"$8"}},"u":"$@16","b":"oXWdIdfW7INrA0FipVU4L"}
-18:I[97367,["$3"],"OutletBoundary"]
-17:T1f10,<footer class="footer">
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0c4a2e"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"HTML Sitemap | The Stories, Naranpura Ahmedabad"}],["$","meta","1",{"name":"description","content":"Complete HTML sitemap of The Stories website: explore 3 BHK & 4 BHK Duplex floor plans, amenities, Naranpura location, gallery, videos, and contact pages."}],["$","meta","2",{"name":"robots","content":"index, follow, max-image-preview:large"}],["$","link","3",{"rel":"canonical","href":"https://thestories.propkingrealty.co.in/sitemap.html"}],["$","meta","4",{"property":"og:title","content":"HTML Sitemap | The Stories, Naranpura Ahmedabad"}],["$","meta","5",{"property":"og:description","content":"Complete HTML sitemap of The Stories website: explore 3 BHK & 4 BHK Duplex floor plans, amenities, Naranpura location, gallery, videos, and contact pages."}],["$","meta","6",{"property":"og:url","content":"https://thestories.propkingrealty.co.in/sitemap.html"}],["$","meta","7",{"property":"og:site_name","content":"The Stories"}],["$","meta","8",{"property":"og:locale","content":"en_IN"}],["$","meta","9",{"property":"og:image","content":"https://thestories.propkingrealty.co.in/assets/images/the-stories-og.jpg"}],["$","meta","10",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"The Stories – 26 Exclusive 3 BHK & 4 BHK Duplex Residences in Naranpura, Ahmedabad"}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"HTML Sitemap | The Stories, Naranpura Ahmedabad"}],["$","meta","17",{"name":"twitter:description","content":"Complete HTML sitemap of The Stories website: explore 3 BHK & 4 BHK Duplex floor plans, amenities, Naranpura location, gallery, videos, and contact pages."}],["$","meta","18",{"name":"twitter:image","content":"https://thestories.propkingrealty.co.in/assets/images/the-stories-og.jpg"}],["$","meta","19",{"name":"twitter:image:alt","content":"The Stories – 26 Exclusive 3 BHK & 4 BHK Duplex Residences in Naranpura, Ahmedabad"}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$8"}},"u":"$@15","b":"qpZ8OEbIYqzBUNP-eIBLf"}
+17:I[97367,["$3"],"OutletBoundary"]
+16:T1abe,<footer class="footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
@@ -96,7 +84,6 @@ a:T66f,{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":
       </div>
       <div>
         <h2>Project by</h2>
-        <img src="assets/images/advaitya-logo.png" alt="Advaitya Projects" class="advaitya-logo advaitya-logo-light" loading="lazy" decoding="async">
         <p>Urban Edge Buildcon<br><a href="tel:+919898554542">+91 9898 5 5454 2</a><br><a href="mailto:naranpuraofficial@gmail.com">naranpuraofficial@gmail.com</a><br>Beside Shree Natvar Pushti Sadan Haveli, Nr. Veer Savarkar (Naranpura) Sports Complex, Naranpura, Ahmedabad, Gujarat 380063<br>RERA No.: RAA17503</p>
         <p><a href="https://maps.app.goo.gl/Kha4R12j9wo4GKWB8" target="_blank" rel="noopener">Open in Google Maps</a></p>
       </div>
@@ -108,12 +95,15 @@ a:T66f,{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":
         <h2>Resources</h2>
         <ul>
           <li><button type="button" class="link-btn" data-brochure="view" data-file="https://rebrand.ly/le9fszl" data-name="The-Stories-Brochure.pdf">View official brochure</button></li>
-          <li><a href="#video-modal" data-video="https://drive.google.com/file/d/1y-WeSeRMh9ji-Zfjee6DMVnC9l7hmI9T/view" data-video-title="The Stories Project Video">Project video</a></li>
-          <li><a href="#video-modal" data-video="https://drive.google.com/file/d/1pF7k42j4mvSRER371S5Hu1KOAbdQAlSe/view" data-video-title="Sample House Video Tour">Sample house video</a></li>
+          <li><a href="project.html#project-video" data-video-jump="assets/videos/project/index.m3u8">Project video</a></li>
+          <li><a href="gallery.html#videos" data-video-jump="assets/videos/sample/index.m3u8">Sample house video</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms &amp; Conditions</a></li>
         </ul>
       </div>
+    </div>
+    <div class="foot-partners">
+      <img src="assets/images/footer-partners-logo.png" alt="Nirvanaa Corp, Monarch, Advaitya Group" loading="lazy" decoding="async">
     </div>
     <p class="foot-end">Images shown are architectural renders and artistic impressions for representation only. RERA No.: RAA17503. © <span id="year">2026</span> Urban Edge Buildcon. All rights reserved.</p>
   </div>
@@ -143,45 +133,24 @@ a:T66f,{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":
       </select></div>
       <div class="field field-full"><label for="b-msg">Message / Requirements</label><textarea id="b-msg" name="message" rows="2" maxlength="300" placeholder="3 BHK Palatial Living, 4 BHK Duplex, or brochure questions..."></textarea></div>
     </div>
-    <p class="form-note">By clicking <strong>Submit &amp; Open Brochure</strong>, you agree to Advaitya Projects&#x27; <a href="terms.html" class="link-terms">Terms &amp; Conditions</a> and <a href="privacy.html" class="link-privacy">Privacy Policy</a>.</p>
+    <p class="form-note">By clicking <strong>Submit &amp; Open Brochure</strong>, you agree to The Stories&#x27; <a href="terms.html" class="link-terms">Terms &amp; Conditions</a> and <a href="privacy.html" class="link-privacy">Privacy Policy</a>.</p>
     <div class="form-actions">
       <button type="submit" class="btn btn-gold-pill btn-full"><svg class="send-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg> <span>Submit &amp; Open Brochure</span></button>
     </div>
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
 </div>
-<div class="modal video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
-  <div class="video-dialog">
-    <div class="video-dialog-head">
-      <h2 id="video-modal-title">Video</h2>
-      <div class="video-dialog-actions">
-        <button type="button" class="video-fs" aria-label="Toggle fullscreen">Fullscreen</button>
-        <button type="button" class="video-close" aria-label="Close">×</button>
-      </div>
-    </div>
-    <div class="video-stage" id="video-stage">
-      <div class="video-loading" id="video-loading" role="status" aria-live="polite">
-        <span class="video-spinner" aria-hidden="true"></span>
-        <span>Loading video…</span>
-      </div>
-      <div class="video-player-wrap" id="video-player-wrap"></div>
-      <div class="video-fallback" id="video-fallback" hidden>
-        <p id="video-fallback-msg">Unable to load this video right now. Please try again later.</p>
-      </div>
-    </div>
-  </div>
-</div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
   <button type="button" class="lb-close">Close</button>
   <button type="button" class="lb-prev" aria-label="Previous image">‹</button>
   <figure><img alt=""><figcaption></figcaption></figure>
   <button type="button" class="lb-next" aria-label="Next image">›</button>
-</div>d:["$","div",null,{"style":{"display":"contents"},"dangerouslySetInnerHTML":{"__html":"$17"}}]
-e:["$","$L18",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]
-16:true
+</div>c:["$","div",null,{"style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$16"}}]
+d:["$","$L17",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]
+15:true
 8:300
-19:null
+18:null
 8:C
 6:"$undefined"
-15:"$undefined"
-f:"$undefined"
+14:"$undefined"
+e:"$undefined"

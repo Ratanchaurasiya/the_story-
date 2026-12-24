@@ -21,9 +21,9 @@ export default function HomePage() {
 <div class="wrap">
   <dl class="key-facts">
     <div><dt>Exclusive families</dt><dd>26</dd></div>
-    <div><dt>Units per floor</dt><dd>Only 2</dd></div>
-    <div><dt>Palatial &amp; duplex</dt><dd>3 &amp; 4 BHK</dd></div>
-    <div><dt>Allotted parkings</dt><dd>2 cars</dd></div>
+    <div><dt>Spacious residences</dt><dd>3 BHK Palatial</dd></div>
+    <div><dt>Two-level penthouses</dt><dd>4 BHK Duplex</dd></div>
+    <div><dt>Private foyer access</dt><dd>Personal Lift</dd></div>
   </dl>
 </div>
 

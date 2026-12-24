@@ -26,8 +26,8 @@ export const DEVELOPER = process.env.DEVELOPER || 'Urban Edge Buildcon';
 export const MAPS = process.env.MAPS_URL || 'https://maps.app.goo.gl/Kha4R12j9wo4GKWB8';
 export const MAPS_EMBED = process.env.MAPS_EMBED_URL || 'https://www.google.com/maps?q=Shree%20Natvar%20Pushti%20Sadan%20Haveli%2C%20Naranpura%2C%20Ahmedabad%2C%20Gujarat%20380063&t=&z=16&ie=UTF8&iwloc=&output=embed';
 export const BROCHURE = process.env.BROCHURE_URL || 'https://rebrand.ly/le9fszl';
-export const PROJECT_VIDEO = process.env.PROJECT_VIDEO_URL || 'https://drive.google.com/file/d/1y-WeSeRMh9ji-Zfjee6DMVnC9l7hmI9T/view';
-export const SAMPLE_VIDEO = process.env.SAMPLE_VIDEO_URL || 'https://drive.google.com/file/d/1pF7k42j4mvSRER371S5Hu1KOAbdQAlSe/view';
+export const PROJECT_VIDEO = process.env.PROJECT_VIDEO_URL || 'assets/videos/project/index.m3u8';
+export const SAMPLE_VIDEO = process.env.SAMPLE_VIDEO_URL || 'assets/videos/sample/index.m3u8';
 
 export const OG_IMG = SITE + '/assets/images/the-stories-og.jpg';
 export const OG_ALT = 'The Stories – 26 Exclusive 3 BHK & 4 BHK Duplex Residences in Naranpura, Ahmedabad';
@@ -267,7 +267,6 @@ export const NAV = [
 
 export const LOGO = `<a href="./" class="logo" aria-label="The Stories home"><img src="assets/images/the-stories-logo-dark.png" alt="The Stories" class="stories-logo"></a>`;
 export const LOGO_LIGHT = `<a href="./" class="logo" aria-label="The Stories home"><img src="assets/images/the-stories-logo-light.png" alt="The Stories" class="stories-logo"></a>`;
-export const ADVAITYA_LOGO = (cls = 'advaitya-logo') => `<img src="assets/images/advaitya-logo.png" alt="Advaitya Projects" class="${cls}" loading="lazy" decoding="async">`;
 export const SEND_ICON = '<svg class="send-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>';
 export const CHEVRON_ICON = '<svg class="chev-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
 export const WA_ICON = '<svg class="wa-ic" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c0-.1-.3-.2-.6-.4z"/></svg>';
@@ -277,8 +276,6 @@ export function headerInnerHtml(page) {
   return `<div class="wrap">
     <div class="brand-group">
       ${LOGO}
-      <span class="brand-sep" aria-hidden="true"></span>
-      <a href="project.html" class="header-dev-logo" aria-label="Advaitya Projects">${ADVAITYA_LOGO('header-advaitya')}</a>
     </div>
     <nav id="nav" aria-label="Main">
       ${links}
@@ -299,7 +296,6 @@ export function footerHtml() {
       </div>
       <div>
         <h2>Project by</h2>
-        ${ADVAITYA_LOGO('advaitya-logo advaitya-logo-light')}
         <p>${e(DEVELOPER)}<br><a href="${TEL}">${PHONE}</a><br><a href="${MAILTO}">${e(EMAIL)}</a><br>${ADDRESS}<br>RERA No.: ${RERA}</p>
         <p><a href="${MAPS}" target="_blank" rel="noopener">Open in Google Maps</a></p>
       </div>
@@ -311,12 +307,15 @@ export function footerHtml() {
         <h2>Resources</h2>
         <ul>
           <li>${bro('View official brochure', 'link-btn')}</li>
-          <li><a href="#video-modal" data-video="${e(PROJECT_VIDEO)}" data-video-title="The Stories Project Video">Project video</a></li>
-          <li><a href="#video-modal" data-video="${e(SAMPLE_VIDEO)}" data-video-title="Sample House Video Tour">Sample house video</a></li>
+          <li><a href="project.html#project-video" data-video-jump="${e(PROJECT_VIDEO)}">Project video</a></li>
+          <li><a href="gallery.html#videos" data-video-jump="${e(SAMPLE_VIDEO)}">Sample house video</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms &amp; Conditions</a></li>
         </ul>
       </div>
+    </div>
+    <div class="foot-partners">
+      <img src="assets/images/footer-partners-logo.png" alt="Nirvanaa Corp, Monarch, Advaitya Group" loading="lazy" decoding="async">
     </div>
     <p class="foot-end">Images shown are architectural renders and artistic impressions for representation only. RERA No.: ${RERA}. © <span id="year">2026</span> ${e(DEVELOPER)}. All rights reserved.</p>
   </div>
@@ -346,33 +345,12 @@ export function footerHtml() {
       </select>`, false)}
       <div class="field field-full"><label for="b-msg">Message / Requirements</label><textarea id="b-msg" name="message" rows="2" maxlength="300" placeholder="3 BHK Palatial Living, 4 BHK Duplex, or brochure questions..."></textarea></div>
     </div>
-    <p class="form-note">By clicking <strong>Submit &amp; Open Brochure</strong>, you agree to Advaitya Projects&#x27; <a href="terms.html" class="link-terms">Terms &amp; Conditions</a> and <a href="privacy.html" class="link-privacy">Privacy Policy</a>.</p>
+    <p class="form-note">By clicking <strong>Submit &amp; Open Brochure</strong>, you agree to The Stories&#x27; <a href="terms.html" class="link-terms">Terms &amp; Conditions</a> and <a href="privacy.html" class="link-privacy">Privacy Policy</a>.</p>
     <div class="form-actions">
       <button type="submit" class="btn btn-gold-pill btn-full">${SEND_ICON} <span>Submit &amp; Open Brochure</span></button>
     </div>
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
-</div>
-<div class="modal video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
-  <div class="video-dialog">
-    <div class="video-dialog-head">
-      <h2 id="video-modal-title">Video</h2>
-      <div class="video-dialog-actions">
-        <button type="button" class="video-fs" aria-label="Toggle fullscreen">Fullscreen</button>
-        <button type="button" class="video-close" aria-label="Close">×</button>
-      </div>
-    </div>
-    <div class="video-stage" id="video-stage">
-      <div class="video-loading" id="video-loading" role="status" aria-live="polite">
-        <span class="video-spinner" aria-hidden="true"></span>
-        <span>Loading video…</span>
-      </div>
-      <div class="video-player-wrap" id="video-player-wrap"></div>
-      <div class="video-fallback" id="video-fallback" hidden>
-        <p id="video-fallback-msg">Unable to load this video right now. Please try again later.</p>
-      </div>
-    </div>
-  </div>
 </div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
   <button type="button" class="lb-close">Close</button>
@@ -495,10 +473,12 @@ export const galleryCell = ([cat, img, caption], group) => zoom(img, caption, gr
   `<span class="photo">${pic(img, caption, '(min-width: 861px) 33vw, 50vw')}</span><span class="caption">${e(caption)}</span>`,
   `cell${cat === 'plans' ? ' is-plan' : ''}`, ` data-cat="${cat}"`);
 
-export const videoCard = (url, title, label, img) => `<a class="video reveal" href="#video-modal" data-video="${e(url)}" data-video-title="${e(title)}">
-        <span class="photo">${pic(img, '', '(min-width: 561px) 50vw, 100vw')}<i>${ic('play')}</i></span>
+export const videoCard = (url, title, label, img) => `<div class="video reveal" data-video="${e(url)}" data-video-title="${e(title)}" data-video-poster="assets/images/${img}.jpg">
+        <button type="button" class="video-trigger" aria-label="Play ${e(title)}">
+          <span class="photo">${pic(img, title, '(min-width: 561px) 50vw, 100vw')}<i>${ic('play')}</i></span>
+        </button>
         <h3>${e(title)}</h3><p>${e(label)}</p>
-      </a>`;
+      </div>`;
 
 export const videos = (title, sub = '') => `<section class="mist" id="videos">
   <div class="wrap">
@@ -565,7 +545,7 @@ export const FORM = `<form class="form enquiry-card" id="enquiry-form" novalidat
         </select>`)}
         <div class="field field-full"><label for="f-msg">Message / Requirements</label><textarea id="f-msg" name="message" rows="2" maxlength="300" placeholder="Garden-facing or road-facing preference, floor preference, or sample house tour questions..."></textarea></div>
       </div>
-      <p class="form-note">By clicking <strong>Confirm Site Visit</strong>, you agree to Advaitya Projects&#x27; <a href="terms.html" class="link-terms">Terms &amp; Conditions</a> and <a href="privacy.html" class="link-privacy">Privacy Policy</a>.</p>
+      <p class="form-note">By clicking <strong>Confirm Site Visit</strong>, you agree to The Stories&#x27; <a href="terms.html" class="link-terms">Terms &amp; Conditions</a> and <a href="privacy.html" class="link-privacy">Privacy Policy</a>.</p>
       <div class="form-actions">
         <button type="submit" class="btn btn-gold-pill">${SEND_ICON} <span>Confirm Site Visit</span></button>
         <button type="button" class="btn btn-wa-pill" id="wa-submit">${WA_ICON} <span>Send via WhatsApp</span></button>

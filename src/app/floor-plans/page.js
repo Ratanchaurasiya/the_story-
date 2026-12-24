@@ -1,5 +1,5 @@
 import PageShell from '../../components/PageShell';
-import { banner, bro, buildMetadata, ctaBand, e, planPanel, PLANS, SAMPLE_VIDEO } from '../../lib/site';
+import { banner, bro, buildMetadata, ctaBand, e, planPanel, PLANS, SAMPLE_VIDEO, videoCard } from '../../lib/site';
 
 const PAGE = 'floor-plans.html';
 const TITLE = 'Floor Plans & Unit Layouts | The Stories, Naranpura';
@@ -13,7 +13,8 @@ export default function FloorPlansPage() {
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="Plans">${PLANS.map((p, i) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="plan-${p.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${e(p.tab)}</button>`).join('')}</div>
     ${PLANS.map(planPanel).join('\n    ')}
-    <div class="row">${bro('View full brochure', 'btn')}<a href="#video-modal" data-video="${e(SAMPLE_VIDEO)}" data-video-title="Sample House Video Tour" class="btn out">Sample house video</a></div>
+    <div class="row">${bro('View full brochure', 'btn')}<button type="button" data-video-jump="${e(SAMPLE_VIDEO)}" class="btn out">Sample house video</button></div>
+    <div class="side-media">${videoCard(SAMPLE_VIDEO, 'Sample house video tour', 'Watch sample house tour', 'the-stories-kitchen-living')}</div>
   </div>
 </section>
 ` + ctaBand('Want to walk through the sample house?', 'Watch the sample house video or book an in-person site visit with our team.');
