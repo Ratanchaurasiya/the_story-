@@ -293,6 +293,14 @@ export function footerHtml() {
       <div>
         ${LOGO_LIGHT}
         <p>Pure residential 3 BHK palatial living &amp; 4 BHK duplex penthouses in Naranpura, Ahmedabad.</p>
+        <div class="foot-rera">
+          <div class="foot-rera-qr"><img src="assets/images/rera-qr.png" alt="RERA QR Code - RERA No. ${RERA}" loading="lazy" decoding="async"></div>
+          <div class="foot-rera-meta">
+            <span class="foot-rera-label">GujRERA Reg. No.</span>
+            <strong class="foot-rera-num">${RERA}</strong>
+            <span class="foot-rera-hint">Scan to verify</span>
+          </div>
+        </div>
       </div>
       <div>
         <h2>Project by</h2>
