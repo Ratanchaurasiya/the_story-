@@ -5,7 +5,6 @@ import MainLayout from './layouts/main-layout';
 import AppRouter from './router/app-router';
 import ScrollToTop from './components/routing/scroll-to-top';
 import SmoothScroll from './components/routing/smooth-scroll';
-import BrandSprite from './components/brand/brand-sprite';
 import FloatingWhatsApp from './components/layout/floating-whatsapp';
 import MobileBottomBar from './components/layout/mobile-bottom-bar';
 import ToastNotification from './components/ui/toast-notification';
@@ -40,7 +39,6 @@ function App() {
     <MotionConfig reducedMotion="user">
       <SmoothScroll />
       <ScrollToTop />
-      <BrandSprite />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[400] focus:px-5 focus:py-3 focus:rounded-full focus:bg-ink focus:text-cream focus:text-sm focus:font-semibold"

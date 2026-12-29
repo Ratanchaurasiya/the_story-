@@ -8,20 +8,20 @@ export default function LocationPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="ARTEFINO ROAD · NEAR ZYDUS CANCER HOSPITAL · THALTEJ"
+        eyebrow="BESIDE SHREE NATVAR PUSHTI SADAN HAVELI · NR. VEER SAVARKAR SPORTS COMPLEX · NARANPURA"
         title="Location &"
         accent="Connectivity"
-        subtitle={`Positioned just 1 km from Palladium Mall — surrounded by West Ahmedabad's premier medical centres, educational institutions, clubs, and shopping boulevards within 1 to 10 minutes.`}
+        subtitle="Positioned in Naranpura along a 12.0 Mt. wide T.R.P Road — surrounded by 5 temples & Jain derasars, top schools, banks, and rapid access to 132 Feet Ring Road & S.G. Highway."
         breadcrumbs={[{ label: 'Location & Connectivity' }]}
         actions={[
-          { label: 'Watch Sample House', to: '/sample-house' },
+          { label: 'View Floor Plans', to: '/floor-plans' },
           { label: 'Book Site Visit', to: '/book-site-visit', variant: 'secondary' },
         ]}
         stats={[
-          { label: 'Palladium Mall', value: 'Only 1 Km' },
-          { label: 'Healthcare', value: 'Zydus · CIMS · SAL (2–5m)' },
-          { label: 'Frontage', value: '12.00 Mt. Road · 25 Ft. Entry' },
-          { label: 'Locality', value: 'Thaltej, Ahmedabad - 380059' },
+          { label: 'Sports Complex', value: 'Veer Savarkar (1m)' },
+          { label: 'Spiritual', value: '5 Temples & Derasars' },
+          { label: 'Frontage', value: '12.0 Mt. Wide T.R.P Rd' },
+          { label: 'Locality', value: 'Naranpura, Ahmedabad - 380063' },
         ]}
       />
 

@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import BrushStroke from '../brand/brush-stroke';
 
 const WORDS =
-  'We won’t hand you the keys to your home, but rather a paintbrush to sketch the story called life.'.split(' ');
+  'This development stands as a signature of highest standards. Designed for those who recognise that the finest things in life don’t just happen; they are authored.'.split(' ');
 
 function Word({ children, index, progress }) {
   const start = 0.08 + (index / WORDS.length) * 0.62;
@@ -15,12 +15,11 @@ function Word({ children, index, progress }) {
   );
 }
 
-/** The brochure's own promise, inked in as you read while the brand stroke paints itself. */
+/** The brochure's own promise, inked in as you read while the three-bar motif reveals itself. */
 export default function Manifesto() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 85%'] });
   const stem = useTransform(scrollYProgress, [0.05, 0.8], [0, 1]);
-  const dot = useTransform(scrollYProgress, [0.8, 0.95], [0, 1]);
 
   return (
     <section ref={ref} className="manifesto shell">
@@ -31,7 +30,7 @@ export default function Manifesto() {
           </Word>
         ))}
       </blockquote>
-      <BrushStroke stem={stem} dot={dot} className="manifesto-brush" />
+      <BrushStroke stem={stem} className="manifesto-brush" />
     </section>
   );
 }

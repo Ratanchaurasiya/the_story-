@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import BrandLogo from '../brand/brand-logo';
 import Signature from '../brand/signature';
 import { PROJECT_INFO } from '../../data/artefino.data';
+import { assetUrl } from '../../utils/asset-url';
 import { scrollToTarget } from '../../utils/smooth-scroll';
 
 const COPYRIGHT_YEAR = new Date().getFullYear();
@@ -17,7 +18,7 @@ const COLUMNS = [
     ['About us', '/about'],
   ],
   [
-    ['Sample homes', '/sample-house'],
+    ['Interior spaces', '/sample-house'],
     ['Floor plans', '/floor-plans'],
     ['Gallery', '/gallery'],
     ['Films', '/videos'],
@@ -27,7 +28,7 @@ const COLUMNS = [
 ];
 
 export default function Footer({ onOpenBrochure }) {
-  const { contact, media } = PROJECT_INFO;
+  const { contact } = PROJECT_INFO;
 
   return (
     <footer className="site-footer theme-ink" data-tone="ink">
@@ -36,7 +37,6 @@ export default function Footer({ onOpenBrochure }) {
           <Signature className="site-footer-signature" />
           <a href={contact.phoneHref} className="link-draw type-title">{contact.phoneDisplay}</a>
           <p>
-            <a href={contact.emailHref} className="link-draw">{contact.email}</a>
             <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="link-draw">WhatsApp</a>
           </p>
           <address>{PROJECT_INFO.address}</address>
@@ -54,7 +54,7 @@ export default function Footer({ onOpenBrochure }) {
           ))}
           <ul>
             <li>
-              <a href={media.brochurePdfUrl} download={media.brochureFileName} className="link-draw">Download brochure</a>
+              <button type="button" onClick={() => onOpenBrochure?.()} className="link-draw">Download brochure</button>
             </li>
             <li>
               <button type="button" onClick={() => onOpenBrochure?.()} className="link-draw">Request floor plans</button>
@@ -71,9 +71,25 @@ export default function Footer({ onOpenBrochure }) {
       </div>
 
       <div className="shell site-footer-legal">
-        <p>Gujarat RERA: {PROJECT_INFO.reraNumber}</p>
+        <div className="flex items-center gap-4">
+          <div className="bg-white p-1.5 rounded-sm shrink-0 text-center">
+            <img
+              src={assetUrl('/images/stories/rera-qr.png')}
+              alt={`Gujarat RERA QR Code (${PROJECT_INFO.reraNumber})`}
+              width="72"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              className="w-[68px] h-[68px] object-contain block mx-auto"
+            />
+            <span className="block text-[9px] font-semibold tracking-wider text-neutral-900 mt-1 leading-none">
+              {PROJECT_INFO.reraNumber}
+            </span>
+          </div>
+          <p>RERA NO. : {PROJECT_INFO.reraNumber} · {PROJECT_INFO.reraWebsite}</p>
+        </div>
         <div>
-          <span>© {COPYRIGHT_YEAR} Sheladia Pushp Realty. {PROJECT_INFO.jurisdiction}.</span>
+          <span>© {COPYRIGHT_YEAR} Urban Edge Buildcon · THE STORIES. {PROJECT_INFO.jurisdiction}.</span>
           <span className="site-footer-policies">
             <Link to="/privacy-policy" className="link-draw">Privacy</Link>
             <Link to="/terms-and-conditions" className="link-draw">Terms</Link>

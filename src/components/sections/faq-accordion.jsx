@@ -24,7 +24,7 @@ const FaqAccordion = () => {
             Good to know <em className="text-accent font-medium">before you visit</em>
           </TypewriterTitle>
           <p className="text-muted text-base leading-relaxed max-w-md">
-            Clear answers regarding ARTEFINO | THALTEJ — our 165 exclusive 4 BHK residences, 43,200 sq. ft. podium, 350 ft. tower spacing, and sample house tours.
+            Clear answers regarding THE STORIES | NARANPURA — our 26 exclusive 3 BHK Palatial Living &amp; 4 BHK Duplex residences, lifetime free electricity, and personal lift foyers.
           </p>
           <div className="pt-1">
             <a

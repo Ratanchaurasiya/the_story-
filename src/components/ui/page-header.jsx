@@ -8,16 +8,16 @@ import Breadcrumbs from './breadcrumbs';
 const EASE = [0.22, 1, 0.36, 1];
 
 const HEADER_IMAGES = {
-  '/about': ['home/elevation-day.webp', '50% 62%'],
-  '/project-overview': ['home/aerial-master.webp', '50% 50%'],
-  '/highlights': ['home/master.webp', '50% 60%'],
-  '/sample-house': ['home/living.webp', '50% 60%'],
-  '/floor-plans': ['home/dining.webp', '50% 62%'],
-  '/amenities': ['home/courtyard-pond.webp', '50% 60%'],
-  '/location': ['artefino-hero-dusk.webp', '50% 62%'],
-  '/gallery': ['home/arrival-fountain.webp', '50% 60%'],
-  '/videos': ['home/family.webp', '50% 60%'],
-  '/contact': ['artefino-foyer.webp', '50% 55%'],
+  '/about': ['stories/elevation-day.webp', '50% 50%'],
+  '/project-overview': ['stories/elevation-street.webp', '50% 50%'],
+  '/highlights': ['stories/facade-balcony.webp', '50% 50%'],
+  '/sample-house': ['stories/living-pooja.webp', '50% 50%'],
+  '/floor-plans': ['stories/kitchen-living.webp', '50% 50%'],
+  '/amenities': ['stories/foyer-lobby.webp', '50% 50%'],
+  '/location': ['stories/elevation-dusk.webp', '50% 50%'],
+  '/gallery': ['stories/balcony-view.webp', '50% 50%'],
+  '/videos': ['stories/master-bedroom.webp', '50% 50%'],
+  '/contact': ['stories/foyer-lobby.webp', '50% 50%'],
 };
 
 function Action({ action }) {

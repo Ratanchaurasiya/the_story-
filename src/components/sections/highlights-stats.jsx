@@ -1,21 +1,11 @@
 import React from 'react';
-import { BedDouble, TreePine, ShieldCheck, Building2, MapPin, Sparkles, Car, Home } from 'lucide-react';
+import { BedDouble, Zap, ShieldCheck, Building2, MapPin, Sparkles, Car, Home } from 'lucide-react';
 import AnimatedCounter from '../ui/animated-counter';
 import TypewriterTitle from '../ui/typewriter-title';
 import { MotionCard } from '../ui/motion-primitives';
-import { PROJECT_HIGHLIGHTS, PROJECT_INFO } from '../../data/artefino.data';
-
-const findHighlight = (id, fallback) =>
-  PROJECT_HIGHLIGHTS.find((item) => item.id === id) || fallback;
+import { PROJECT_INFO } from '../../data/artefino.data';
 
 const HighlightsStats = () => {
-  const exclusiveResidences = findHighlight('exclusive-residences', {});
-  const floorPrivacy = findHighlight('floor-privacy', {});
-  const openSpace = findHighlight('open-space', {});
-  const podiumLifestyle = findHighlight('podium-lifestyle', {});
-  const landParcel = findHighlight('land-parcel', {});
-  const palladiumLocation = findHighlight('palladium-location', {});
-
   return (
     <section id="highlights" className="py-20 sm:py-28 relative bg-transparent border-t border-line">
       <div className="shell relative z-10 space-y-12 sm:space-y-14">
@@ -25,11 +15,11 @@ const HighlightsStats = () => {
               as="h2"
               className="text-4xl sm:text-5xl font-serif font-normal text-fg block"
             >
-              Designed around <em className="text-accent font-medium">your lifestyle</em>
+              A rare route to <em className="text-accent font-medium">quiet luxury</em>
             </TypewriterTitle>
           </div>
           <p className="text-base text-muted leading-relaxed max-w-md">
-            Thoughtfully planned 4 BHK residences with generous spaces, 43,200 sq. ft. elevated podium, and 40+ club-class amenities.
+            Thoughtfully planned 3 BHK Palatial Living &amp; 4 BHK Duplex Penthouses limited to 26 exclusive residences in Naranpura, Ahmedabad.
           </p>
         </div>
 
@@ -43,8 +33,8 @@ const HighlightsStats = () => {
             className="theme-ink group relative sm:col-span-2 lg:row-span-2 overflow-hidden min-h-[380px] sm:min-h-[440px] flex flex-col justify-end text-cream bg-ink"
           >
             <img
-              src={PROJECT_INFO.media.aerialMasterUrl}
-              alt="ARTEFINO Thaltej aerial master plan — 9 towers and central podium"
+              src={PROJECT_INFO.media.elevationDayUrl}
+              alt="THE STORIES Naranpura architectural elevation"
               loading="lazy"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-1000"
@@ -52,24 +42,24 @@ const HighlightsStats = () => {
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
-                background: 'linear-gradient(transparent 10%, rgba(14,28,33,0.78) 45%, rgba(14,28,33,0.94) 100%)',
+                background: 'linear-gradient(transparent 10%, rgba(17,16,15,0.78) 45%, rgba(17,16,15,0.94) 100%)',
               }}
             />
             <div className="relative z-10 p-7 sm:p-9 space-y-3">
               <div className="inline-flex items-center gap-2 text-[15px] font-sans font-normal text-cream">
                 <Building2 className="w-4 h-4" />
-                <span>Low-density living</span>
+                <span>Pure Residential Project</span>
               </div>
               <h3 className="text-3xl sm:text-4xl font-serif font-normal text-cream leading-tight">
-                <AnimatedCounter value={exclusiveResidences.metric} /> · Blocks A to I
+                <AnimatedCounter value="26" /> Exclusive Units · Blocks A &amp; B
               </h3>
               <p className="text-[15px] text-fg-soft leading-relaxed max-w-md">
-                {exclusiveResidences.description}
+                Only 26 boutique residences designed for those who recognise that the finest things in life don’t just happen; they are authored.
               </p>
             </div>
           </MotionCard>
 
-          {/* Paper Tile — Just 2 Homes Per Floor */}
+          {/* Paper Tile — Only 2 Units Each Floor */}
           <MotionCard
             as="article"
             delay={0.08}
@@ -81,15 +71,15 @@ const HighlightsStats = () => {
             </div>
             <div className="pt-6 space-y-1.5">
               <h3 className="text-3xl font-serif font-normal text-fg">
-                {floorPrivacy.metric}
+                2 / Floor
               </h3>
               <p className="text-[15px] text-muted leading-relaxed">
-                {floorPrivacy.title} · {floorPrivacy.subtitle}
+                Only 2 Units Each Floor · Pure Residential Privacy
               </p>
             </div>
           </MotionCard>
 
-          {/* Paper Tile — 43,200 Sq. Ft. Podium */}
+          {/* Paper Tile — Lifetime Free Electricity */}
           <MotionCard
             as="article"
             delay={0.12}
@@ -97,19 +87,19 @@ const HighlightsStats = () => {
             className="group border-t border-line py-7 flex flex-col justify-between min-h-[210px] transition-all"
           >
             <div className="w-[52px] h-[52px] rounded-full bg-accent/15 text-accent-soft flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5" />
+              <Zap className="w-5 h-5" />
             </div>
             <div className="pt-6 space-y-1.5">
               <h3 className="text-3xl font-serif font-normal text-fg">
-                {podiumLifestyle.metric}
+                Lifetime
               </h3>
               <p className="text-[15px] text-muted leading-relaxed">
-                Sq. Ft. Podium · 40+ club-class amenities
+                Free Electricity for every residence
               </p>
             </div>
           </MotionCard>
 
-          {/* Dark Contrast Tile — 350 Ft. Open Space */}
+          {/* Dark Contrast Tile — Personal Lift & Foyer */}
           <MotionCard
             as="article"
             delay={0.16}
@@ -117,19 +107,19 @@ const HighlightsStats = () => {
             className="theme-ink group bg-ink border border-ink p-7 flex flex-col justify-between min-h-[210px] text-cream transition-all"
           >
             <div className="w-[52px] h-[52px] rounded-full bg-surface text-accent-soft flex items-center justify-center shrink-0">
-              <TreePine className="w-5 h-5" />
+              <Sparkles className="w-5 h-5" />
             </div>
             <div className="pt-6 space-y-1.5">
               <h3 className="text-3xl font-serif font-normal text-cream">
-                <AnimatedCounter value={openSpace.metric} />
+                11&apos;-0&quot; × 10&apos;-0&quot;
               </h3>
               <p className="text-[15px] text-muted leading-relaxed">
-                Open landscaped space between towers
+                Personal Lift With Personal Foyer
               </p>
             </div>
           </MotionCard>
 
-          {/* Paper Tile — 1,18,935 Sq. Ft. Land Parcel */}
+          {/* Paper Tile — Indoor Game & Gym */}
           <MotionCard
             as="article"
             delay={0.2}
@@ -141,15 +131,15 @@ const HighlightsStats = () => {
             </div>
             <div className="pt-6 space-y-1.5">
               <h3 className="text-3xl font-serif font-normal text-fg">
-                {landParcel.metric}
+                32&apos;-0&quot; × 24&apos;-8&quot;
               </h3>
               <p className="text-[15px] text-muted leading-relaxed">
-                Sq. Ft. Land Parcel · All-Side Open Project
+                Indoor Game Hall &amp; Fitness Gym
               </p>
             </div>
           </MotionCard>
 
-          {/* Wide Tile — 2 Living Areas + 4 Master Bedrooms */}
+          {/* Wide Tile — 3 BHK & 4 BHK Duplex */}
           <MotionCard
             as="article"
             delay={0.22}
@@ -162,19 +152,19 @@ const HighlightsStats = () => {
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-2xl sm:text-3xl font-serif font-normal text-fg">
-                  2 Living Areas + 4 Master Bedrooms
+                  3 BHK Palatial Living &amp; 4 BHK Duplex
                 </h3>
                 <span className="text-[15px] font-normal px-2.5 py-0.5 rounded-full bg-accent/15 text-accent-soft">
-                  21&apos;7&quot; × 5&apos; Balcony Option
+                  Full Height Glass Windows
                 </span>
               </div>
               <p className="text-[15px] text-muted leading-relaxed">
-                Thoughtfully planned 4 BHK residences with 2 spacious balconies and an expansive deck option for elevated family living.
+                L-shape kitchen space, wide 11&apos;-0&quot; × 5&apos;-0&quot; balcony, walk-in wardrobe space, and standing balconies in all bedrooms.
               </p>
             </div>
           </MotionCard>
 
-          {/* Wide Tile — 3 Car Parks + 1 Km Palladium Mall */}
+          {/* Wide Tile — Naranpura Location & Parking */}
           <MotionCard
             as="article"
             delay={0.26}
@@ -187,15 +177,15 @@ const HighlightsStats = () => {
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-2xl sm:text-3xl font-serif font-normal text-fg">
-                  3 Dedicated Car Parks · {palladiumLocation.title}
+                  12.0 Mt. Wide T.R.P Road · Cellar &amp; GF Parking
                 </h3>
                 <span className="inline-flex items-center gap-1 text-[15px] font-normal px-2.5 py-0.5 rounded-full bg-accent/15 text-accent-soft">
                   <MapPin className="w-3 h-3" />
-                  {palladiumLocation.metric}
+                  5 Temples &amp; Jain Derasars
                 </span>
               </div>
               <p className="text-[15px] text-muted leading-relaxed">
-                Basement &amp; Ground Floor parking in a serene Thaltej enclave along Artefino Road near Zydus Cancer Hospital.
+                Beside Shree Natvar Pushti Sadan Haveli, near Veer Savarkar Sports Complex, Naranpura, Ahmedabad 380063.
               </p>
             </div>
           </MotionCard>

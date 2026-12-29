@@ -27,12 +27,12 @@ const TAB_CONFIG = {
   visits: {
     id: 'visits',
     label: 'Site Visits',
-    csvFilename: 'artefino-thaltej-site-visits.csv',
+    csvFilename: 'the-stories-naranpura-site-visits.csv',
   },
   enquiries: {
     id: 'enquiries',
-    label: 'Dossier Enquiries',
-    csvFilename: 'artefino-thaltej-enquiries.csv',
+    label: 'Brochure Enquiries',
+    csvFilename: 'the-stories-naranpura-enquiries.csv',
   },
 };
 
@@ -51,9 +51,9 @@ function formatTimestamp(value) {
 
 function getRecordProject(item, activeTab) {
   if (activeTab === 'visits') {
-    return item.project || 'ARTEFINO | THALTEJ';
+    return item.project || 'THE STORIES | NARANPURA';
   }
-  return item.projectName || item.project || 'ARTEFINO | THALTEJ';
+  return item.projectName || item.project || 'THE STORIES | NARANPURA';
 }
 
 function getRecordPreference(item, activeTab) {
@@ -78,8 +78,8 @@ function buildWhatsAppUrl(item, activeTab) {
   const phone = digits.length === 10 ? `91${digits}` : digits;
   const greeting =
     activeTab === 'visits'
-      ? `Namaste ${item.fullName || 'Guest'}, thank you for scheduling a site visit for ARTEFINO | THALTEJ (Ref: ${item.referenceId || ''}). How may we assist you today?`
-      : `Namaste ${item.fullName || 'Guest'}, thank you for enquiring about ARTEFINO | THALTEJ (Ref: ${item.referenceId || ''}). Would you like to schedule a sample house visit?`;
+      ? `Namaste ${item.fullName || 'Guest'}, thank you for scheduling a site visit for THE STORIES | NARANPURA (Ref: ${item.referenceId || ''}). How may we assist you today?`
+      : `Namaste ${item.fullName || 'Guest'}, thank you for enquiring about THE STORIES | NARANPURA (Ref: ${item.referenceId || ''}). Would you like to schedule a site visit?`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(greeting)}`;
 }
 
@@ -108,7 +108,7 @@ export default function LogsPage({ onShowToast }) {
     const q = searchQuery.trim().toLowerCase();
     return currentItems.filter((item) => {
       const projectName = getRecordProject(item, activeTab);
-      if (projectFilter === 'artefino' && !projectName.toLowerCase().includes('artefino')) {
+      if (projectFilter === 'artefino' && !projectName.toLowerCase().includes('stories')) {
         return false;
       }
       if (!q) return true;
@@ -135,7 +135,7 @@ export default function LogsPage({ onShowToast }) {
     const all = [...visits, ...enquiries];
     return all.filter((item) => {
       const name = String(item.project || item.projectName || '').toLowerCase();
-      return name.includes('artefino');
+      return name.includes('stories');
     }).length;
   }, [visits, enquiries]);
 
@@ -311,7 +311,7 @@ export default function LogsPage({ onShowToast }) {
                 className="px-3.5 py-2.5 bg-fg/[0.04] border border-line text-[15px] font-normal text-fg focus:outline-none focus:border-accent cursor-pointer"
               >
                 <option value="all">All Projects</option>
-                <option value="artefino">ARTEFINO | THALTEJ Only</option>
+                <option value="artefino">THE STORIES | NARANPURA Only</option>
               </select>
             </div>
           </div>
@@ -344,7 +344,7 @@ export default function LogsPage({ onShowToast }) {
                   {filteredItems.map((item, idx) => {
                     const refId = item.referenceId || `row-${idx}`;
                     const projectName = getRecordProject(item, activeTab);
-                    const isArtefino = projectName.toLowerCase().includes('artefino');
+                    const isArtefino = projectName.toLowerCase().includes('stories');
                     const whatsappUrl = buildWhatsAppUrl(item, activeTab);
                     const isConfirming = confirmRef === item.referenceId;
 

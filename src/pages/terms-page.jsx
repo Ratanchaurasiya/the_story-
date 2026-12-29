@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Phone, Mail } from 'lucide-react';
+import { ArrowLeft, Phone } from 'lucide-react';
 import Breadcrumbs from '../components/ui/breadcrumbs';
 import TypewriterTitle from '../components/ui/typewriter-title';
 import { PROJECT_INFO } from '../data/artefino.data';
@@ -39,7 +39,7 @@ export default function TermsPage() {
             Terms &amp; Conditions
           </TypewriterTitle>
           <p className="text-base text-fg-soft font-light leading-relaxed">
-            Please review these terms before using the ARTEFINO | THALTEJ project website, watching sample house walkthroughs, or scheduling a site visit.
+            Please review these terms and official brochure disclosures before using the THE STORIES | NARANPURA website or scheduling a site visit.
           </p>
         </div>
       </div>
@@ -70,16 +70,12 @@ export default function TermsPage() {
 
           <div className="border-t border-line py-6 space-y-3">
             <span className="text-[15px] font-sans font-normal text-muted block">
-              ARTEFINO Project Desk
+              THE STORIES Inquiry Desk
             </span>
             <div className="space-y-2 pt-1 text-[15px]">
               <a href={PROJECT_INFO.contact.phoneHref} className="flex items-center gap-2 text-fg hover:text-accent transition-colors">
                 <Phone className="w-3.5 h-3.5 text-accent-soft" />
                 <span>{PROJECT_INFO.contact.phoneDisplay}</span>
-              </a>
-              <a href={PROJECT_INFO.contact.emailHref} className="flex items-center gap-2 text-fg hover:text-accent transition-colors">
-                <Mail className="w-3.5 h-3.5 text-accent-soft" />
-                <span>{PROJECT_INFO.contact.email}</span>
               </a>
             </div>
           </div>
@@ -88,10 +84,10 @@ export default function TermsPage() {
         <div className="lg:col-span-8 border-t border-line py-8 sm:py-12 space-y-10 text-[15px] text-fg-soft leading-relaxed font-light">
           <div className="py-4 border-t border-line text-[15px] text-fg-soft font-sans space-y-1">
             <p>
-              By accessing this website, you agree to comply with these Terms &amp; Conditions governing the digital presentation of ARTEFINO | THALTEJ by <strong className="text-fg">{PROJECT_INFO.developerFull}</strong>.
+              By accessing this website, you agree to comply with these Terms &amp; Conditions governing the digital presentation of THE STORIES | NARANPURA by <strong className="text-fg">{PROJECT_INFO.developerFull}</strong>.
             </p>
             <p className="font-mono text-[15px] text-muted">
-              Gujarat RERA: {PROJECT_INFO.reraNumber}
+              Gujarat RERA: {PROJECT_INFO.reraNumber} · {PROJECT_INFO.reraWebsite}
             </p>
           </div>
 
@@ -100,7 +96,7 @@ export default function TermsPage() {
               1. General Terms of Use &amp; Statutory Charges
             </h2>
             <p>
-              The information provided on this website is intended for 4 BHK residential project orientation, sample house tour scheduling, and enquiry assistance for ARTEFINO | THALTEJ. Stamp duty, registration charges, legal documentation charges, GST, maintenance deposit, Torrent Power charges, and any additional charges levied by the government or local authority during or after completion shall be borne separately by the buyer.
+              UGVCL power charges, gas charges, legal charges, and other government charges shall be paid separately. The maintenance deposit shall be paid separately. Stamp duty, registration fees, and applicable taxes on the allotment and possession of the property shall be borne by the purchaser as per prevailing law. Any additional liabilities due to changes in by-laws or government laws shall be borne by the members. A new rate will be applicable in case of a delay in payment terms. Terms &amp; Conditions will be a separate agreement.
             </p>
           </section>
 
@@ -109,7 +105,7 @@ export default function TermsPage() {
               2. Visuals &amp; Specifications Disclaimer
             </h2>
             <p>
-              The brochure and model are not part of any legal documents. All dimensions and measurements indicated are unfinished and approximate. Photographs, 3D renders, and artistic impressions are for reference only; the actual building may vary from representations in the brochure. Internal changes, if requested, shall require prior permission and are chargeable in advance; changes in external elevation are not permitted. The developer reserves all rights for alteration, modification, or improvement in specifications, dimensions, and planning, which shall be binding on all parties.
+              Premium quality materials or equivalent branded products shall be used for all construction work. Right of any changes in dimensions, design &amp; specifications will be reserved with the developer, which shall be binding for all members. External changes are strictly not allowed. Variations may occur per local regulations and the developer’s policy of improvement.
             </p>
           </section>
 
@@ -118,7 +114,7 @@ export default function TermsPage() {
               3. Site Inspection &amp; Verification
             </h2>
             <p>
-              This presentation does not constitute an advertisement, offer, invitation, or commitment of any nature under RERA. Recipients are advised to appraise themselves of all necessary information and visit Artefino Road, Next to Prime Street Bungalows, Near Zydus Cancer Hospital, Thaltej, Ahmedabad - 380059 prior to making any purchase decision. Irregular payments may attract interest or lead to cancellation of booking.
+              This brochure and website are meant only for information, presentation &amp; guidance purposes; it is not an authorized document or an agreement and does not form the basis of any contract. Recipients are advised to visit {PROJECT_INFO.address} prior to making any purchase decision.
             </p>
           </section>
 
@@ -127,7 +123,7 @@ export default function TermsPage() {
               4. Project Assets &amp; Premises Conduct
             </h2>
             <p>
-              Business practices leading to pollution or causing material damage to the building or members are not allowed on the premises. All architectural plans, renders, and walkthroughs published on this site belong to {PROJECT_INFO.developerFull} (ARTEFINO | THALTEJ) and may not be reproduced commercially without authorization.
+              All architectural plans, renders, and materials published on this site belong to {PROJECT_INFO.developerFull} (THE STORIES | NARANPURA) and may not be reproduced commercially without authorization.
             </p>
           </section>
 

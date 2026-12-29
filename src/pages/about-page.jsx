@@ -9,9 +9,9 @@ export default function AboutPage({ onOpenBrochure }) {
   return (
     <div>
       <PageHeader
-        eyebrow={`A PROJECT BY ${PROJECT_INFO.developer} · RGB PHILOSOPHY`}
+        eyebrow={`A PROJECT BY ${PROJECT_INFO.developer} · NIRVANAA CORP · MONARCH · ADVAITYA`}
         title="About"
-        accent="SHELADIA | PUSHP"
+        accent="THE STORIES"
         subtitle={PROJECT_INFO.sellingProposition}
         breadcrumbs={[{ label: 'About Us' }]}
         actions={[
@@ -19,10 +19,10 @@ export default function AboutPage({ onOpenBrochure }) {
           { label: 'Schedule Site Visit', to: '/book-site-visit', variant: 'secondary' },
         ]}
         stats={[
-          { label: 'Developer', value: PROJECT_INFO.developer },
-          { label: 'Philosophy', value: PROJECT_INFO.rgbPhilosophy },
-          { label: 'Architect', value: 'The Diagram Architects' },
-          { label: 'Possession', value: PROJECT_INFO.possessionStatus },
+          { label: 'Project By', value: PROJECT_INFO.developer },
+          { label: 'Endorsed By', value: 'Urvashi Rautela' },
+          { label: 'Exclusivity', value: '26 Units · 2 / Floor' },
+          { label: 'Gujarat RERA', value: PROJECT_INFO.reraNumber },
         ]}
       />
 

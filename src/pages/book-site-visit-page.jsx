@@ -8,20 +8,20 @@ export default function BookSiteVisitPage({ onShowToast }) {
   return (
     <div>
       <PageHeader
-        eyebrow="PRIVATE TOUR SCHEDULING · SAMPLE HOUSE READY"
+        eyebrow="PRIVATE TOUR SCHEDULING · NARANPURA, AHMEDABAD"
         title="Book a"
         accent="Site Visit"
-        subtitle={`Reserve a private appointment to walk through our Furnished Sample House and 4000 Sq. Ft. Naked Residence at ${PROJECT_INFO.address}.`}
+        subtitle={`Reserve a private appointment to explore 3 BHK Palatial Living & 4 BHK Duplex Penthouses at ${PROJECT_INFO.address}.`}
         breadcrumbs={[{ label: 'Book Site Visit' }]}
         actions={[
-          { label: 'Watch Sample House First', to: '/sample-house' },
-          { label: 'View Thaltej Location', to: '/location', variant: 'secondary' },
+          { label: 'View Floor Plans', to: '/floor-plans' },
+          { label: 'View Naranpura Location', to: '/location', variant: 'secondary' },
         ]}
         stats={[
           { label: 'Visiting Hours', value: 'Daily · By Appointment' },
-          { label: 'Tour Options', value: 'Furnished & Naked Flats' },
-          { label: 'Advisory Line', value: PROJECT_INFO.contact.phoneDisplay },
-          { label: 'Landmark', value: '1 Km from Palladium Mall' },
+          { label: 'Configurations', value: '3 BHK & 4 BHK Duplex' },
+          { label: 'For Inquiries', value: PROJECT_INFO.contact.phoneDisplay },
+          { label: 'Landmark', value: 'Nr. Veer Savarkar Complex' },
         ]}
       />
 

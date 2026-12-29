@@ -3,9 +3,9 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { assetUrl } from '../../utils/asset-url';
 
 const LINES = [
-  { figure: '165', text: 'homes in nine towers' },
-  { figure: '2', text: 'homes to a floor' },
-  { figure: '3', text: 'parking places for each home' },
+  { figure: '26', text: 'exclusive units in two blocks' },
+  { figure: '2', text: 'units to each floor' },
+  { figure: '1', text: 'personal lift & foyer per home' },
 ];
 
 function Figure({ value }) {
@@ -13,7 +13,6 @@ function Figure({ value }) {
   const inView = useInView(ref, { once: true, amount: 0.7 });
   const [armed, setArmed] = useState(false);
 
-  // Digits show their real value until the page is interactive, then wait to roll into view
   useEffect(() => {
     const box = ref.current?.getBoundingClientRect();
     if (box && box.top > window.innerHeight) setArmed(true);
@@ -40,7 +39,7 @@ function Figure({ value }) {
   );
 }
 
-/** Three facts that set the scale of the place, then the towers opening out to the full width. */
+/** Three facts that set the scale of THE STORIES, then the street elevation opening out. */
 export default function ScaleStatement() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 90%', 'start 5%'] });
@@ -49,7 +48,7 @@ export default function ScaleStatement() {
 
   return (
     <section className="scale">
-      <h2 className="sr-only">Artefino in numbers</h2>
+      <h2 className="sr-only">THE STORIES in numbers</h2>
       <ul className="shell scale-lines">
         {LINES.map((line) => (
           <li key={line.figure}>
@@ -61,10 +60,10 @@ export default function ScaleStatement() {
       <div ref={ref} className="scale-image" data-tone="ink">
         <motion.div style={{ clipPath }}>
           <motion.img
-            src={assetUrl('/images/home/elevation-day.webp')}
-            alt="Artefino in daylight, seen from Artefino Road"
-            width="1724"
-            height="859"
+            src={assetUrl('/images/stories/elevation-street.webp')}
+            alt="THE STORIES street perspective along 12.0 Mt. wide T.R.P Road, Naranpura"
+            width="1920"
+            height="1129"
             loading="lazy"
             decoding="async"
             style={{ scale }}

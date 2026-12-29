@@ -17,7 +17,6 @@ import {
   BookOpen,
   ShoppingBag,
   Waves,
-  Play,
 } from 'lucide-react';
 import TypewriterTitle from '../ui/typewriter-title';
 import { MotionCard, MotionItem, ParallaxFrame } from '../ui/motion-primitives';
@@ -52,10 +51,10 @@ export default function LifestyleSection() {
             as="h2"
             className="text-4xl sm:text-5xl font-serif font-normal text-fg block"
           >
-            40+ Club-Class <em className="text-accent font-medium">Experiences</em>
+            Authored <em className="text-accent font-medium">Experiences</em>
           </TypewriterTitle>
           <p className="text-base text-muted leading-relaxed">
-            Every corner at ARTEFINO | THALTEJ is planned to bring serenity, openness, and belonging — combining a 43,200 sq. ft. podium and 350 ft. tower spacing.
+            Every corner at THE STORIES | NARANPURA is planned to bring natural light, airy surrounds, and unhurried grace — with only 26 exclusive residences.
           </p>
         </div>
 
@@ -84,23 +83,9 @@ export default function LifestyleSection() {
                       className="w-full h-[116%] -mt-[8%] object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     />
                   </ParallaxFrame>
-                  <a
-                    href={pillar.videoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Watch tour for ${pillar.title}`}
-                    className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent flex items-center justify-center"
-                  >
-                    <span className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/40 text-cream flex items-center justify-center group-hover:bg-accent group-hover:scale-110 transition-all">
-                      <Play className="w-5 h-5 fill-current ml-0.5" />
-                    </span>
-                  </a>
                   <div className="absolute right-5 bottom-5 bg-surface border border-line px-5 py-4 pointer-events-none">
-                    <strong className="block font-serif text-3xl sm:text-4xl font-normal leading-none text-accent-soft">
-                      {pillar.badgeMetric}
-                    </strong>
-                    <span className="block text-[15px] font-sans text-muted mt-1">
-                      {pillar.badgeLabel}
+                    <span className="block text-[15px] font-sans text-accent-soft">
+                      {pillar.subtitle}
                     </span>
                   </div>
                 </MotionCard>
@@ -130,15 +115,14 @@ export default function LifestyleSection() {
                       to="/book-site-visit"
                       className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-full bg-accent hover:bg-accent-hover text-on-accent text-[15px] font-normal transition-all"
                     >
-                      <span>Experience ARTEFINO</span>
+                      <span>Experience THE STORIES</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                     <Link
-                      to="/sample-house"
+                      to="/floor-plans"
                       className="inline-flex items-center gap-2 px-5 py-[15px] rounded-full border border-line bg-canvas hover:border-accent-soft text-fg text-[15px] font-normal transition-colors"
                     >
-                      <Play className="w-3.5 h-3.5 text-accent-soft fill-current" />
-                      <span>Watch Tour</span>
+                      <span>View Floor Plans</span>
                     </Link>
                   </div>
                 </MotionItem>
@@ -162,7 +146,7 @@ export default function LifestyleSection() {
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface border border-line self-start md:self-auto shrink-0">
               <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
               <span className="text-[15px] font-sans font-normal text-fg">
-                43,200 Sq. Ft. Podium · 40+ Club-Class Amenities
+                26 Exclusive Units · Only 2 Units Each Floor
               </span>
             </div>
           </div>

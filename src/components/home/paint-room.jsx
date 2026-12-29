@@ -235,7 +235,7 @@ export default function PaintRoom() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         loader.disconnect();
-        photo.src = assetUrl('/images/home/dressed.webp');
+        photo.src = assetUrl('/images/stories/elevation-dusk.webp');
         photo.decode().then(() => {
           ready = true;
           requestPaint();
@@ -288,17 +288,17 @@ export default function PaintRoom() {
   return (
     <section className="paint">
       <div className="shell paint-head">
-        <h2 className="type-title">This one is still bare. Go on, paint it.</h2>
+        <h2 className="type-title">Daylight to dusk. Brush to reveal the evening glow.</h2>
         <button type="button" className="btn btn-line" onClick={toggle}>
-          {finished ? 'Start over' : 'Paint the whole room'}
+          {finished ? 'Return to daylight' : 'Reveal twilight elevation'}
         </button>
       </div>
       <div ref={frameRef} className={`paint-frame ${finished ? 'is-finished' : ''}`}>
         <img
-          src={assetUrl('/images/home/bare.webp')}
-          alt="The bare sample home: cream walls and polished marble running to a wide balcony window"
-          width="1280"
-          height="720"
+          src={assetUrl('/images/stories/elevation-day.webp')}
+          alt="THE STORIES front elevation in daylight"
+          width="1920"
+          height="1201"
           loading="lazy"
           decoding="async"
         />
@@ -309,8 +309,8 @@ export default function PaintRoom() {
       </div>
       <p className="shell paint-note type-small" aria-live="polite">
         {finished
-          ? 'The furnished sample home, looking down the dining and family rooms.'
-          : 'The bare sample home and the furnished one, seen from the same spot. You can walk through both.'}
+          ? 'THE STORIES twilight elevation — warm brick framing, glass balconies, and 26 exclusive residences.'
+          : 'Move across the elevation to transition from morning daylight to evening illumination.'}
       </p>
     </section>
   );

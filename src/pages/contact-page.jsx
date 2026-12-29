@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MessageCircle, MapPin, ShieldCheck, ArrowUpRight, FileText } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, ShieldCheck, ArrowUpRight, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/ui/page-header';
 import GoogleMapCard from '../components/media/google-map-card';
@@ -10,10 +10,10 @@ export default function ContactPage({ onOpenBrochure, onShowToast }) {
   return (
     <div>
       <PageHeader
-        eyebrow="DIRECT HOSPITALITY & SALES DESK · THALTEJ"
+        eyebrow="DIRECT INQUIRY & ADVISORY DESK · NARANPURA"
         title="Contact"
-        accent="ARTEFINO"
-        subtitle="Reach our advisory team by phone, email, or WhatsApp for unit availability, 4 BHK floor plans, and private site visit coordination."
+        accent="THE STORIES"
+        subtitle="Reach our advisory team by phone or WhatsApp (9898 5 5454 2) for 3 BHK Palatial Living & 4 BHK Duplex floor plans, availability, and private site visits."
         breadcrumbs={[{ label: 'Contact Us' }]}
         actions={[
           { label: 'Book Site Visit', to: '/book-site-visit' },
@@ -24,7 +24,7 @@ export default function ContactPage({ onOpenBrochure, onShowToast }) {
       {/* Direct Contact Cards & Interactive Map Overview */}
       <section className="py-16 sm:py-20 bg-transparent border-b border-line">
         <div className="shell space-y-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <a
               href={PROJECT_INFO.contact.phoneHref}
               className="p-6 bg-surface border border-line hover:border-accent transition-all space-y-3"
@@ -39,22 +39,6 @@ export default function ContactPage({ onOpenBrochure, onShowToast }) {
                 {PROJECT_INFO.contact.phoneDisplay}
               </strong>
               <span className="text-[15px] text-muted block">Call for immediate assistance</span>
-            </a>
-
-            <a
-              href={PROJECT_INFO.contact.emailHref}
-              className="p-6 bg-surface border border-line hover:border-accent transition-all space-y-3"
-            >
-              <div className="w-11 h-11 rounded-full bg-accent/15 text-accent-soft flex items-center justify-center">
-                <Mail className="w-5 h-5" />
-              </div>
-              <span className="text-[15px] font-sans font-normal text-accent block">
-                Official Email
-              </span>
-              <strong className="font-serif text-xl text-fg block break-all">
-                {PROJECT_INFO.contact.email}
-              </strong>
-              <span className="text-[15px] text-muted block">Brochures, plans &amp; enquiries</span>
             </a>
 
             <a
@@ -75,22 +59,22 @@ export default function ContactPage({ onOpenBrochure, onShowToast }) {
               <span className="text-[15px] text-muted block">Share preferences &amp; directions</span>
             </a>
 
-            <a
-              href={PROJECT_INFO.media.brochurePdfUrl}
-              download={PROJECT_INFO.media.brochureFileName}
-              className="p-6 bg-surface border border-line hover:border-accent transition-all space-y-3"
+            <button
+              type="button"
+              onClick={() => onOpenBrochure?.()}
+              className="p-6 bg-surface border border-line hover:border-accent transition-all space-y-3 text-left cursor-pointer"
             >
               <div className="w-11 h-11 rounded-full bg-accent/15 text-accent-soft flex items-center justify-center">
                 <FileText className="w-5 h-5" />
               </div>
               <span className="text-[15px] font-sans font-normal text-accent block">
-                Official Dossier
+                Official Brochure
               </span>
               <strong className="font-serif text-xl text-fg block">
-                Download 28-Page PDF
+                Download Brochure PDF
               </strong>
-              <span className="text-[15px] text-muted block">Plans, podium &amp; specifications</span>
-            </a>
+              <span className="text-[15px] text-muted block">Plans, specs &amp; Naranpura map</span>
+            </button>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -104,7 +88,7 @@ export default function ContactPage({ onOpenBrochure, onShowToast }) {
                   <span>Site Office Address</span>
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl font-normal text-fg">
-                  ARTEFINO | THALTEJ
+                  THE STORIES | NARANPURA
                 </h2>
                 <p className="text-base text-fg-soft leading-relaxed">
                   {PROJECT_INFO.address}

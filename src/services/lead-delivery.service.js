@@ -24,7 +24,7 @@ export async function submitLead(formType, record) {
   const payload = {
     ...fields,
     formType,
-    subject: `ARTEFINO | THALTEJ — ${formType === 'site-visit' ? 'Site Visit Request' : 'Brochure Enquiry'} (${record?.referenceId || ''})`,
+    subject: `THE STORIES | NARANPURA — ${formType === 'site-visit' ? 'Site Visit Request' : 'Brochure Enquiry'} (${record?.referenceId || ''})`,
     pageUrl: typeof window !== 'undefined' ? window.location.href : '',
     ...(LEAD_ACCESS_KEY ? { access_key: LEAD_ACCESS_KEY } : {}),
   };

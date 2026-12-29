@@ -1,7 +1,7 @@
 import { normalizeIndianMobile } from '../utils/validation';
 
-const SITE_VISITS_KEY = 'artefino_thaltej_site_visits_v1';
-const BROCHURE_ENQUIRIES_KEY = 'artefino_thaltej_brochure_enquiries_v1';
+const SITE_VISITS_KEY = 'the_stories_naranpura_site_visits_v1';
+const BROCHURE_ENQUIRIES_KEY = 'the_stories_naranpura_brochure_enquiries_v1';
 const MAX_STORED_RECORDS = 100;
 const DUPLICATE_WINDOW_MS = 24 * 60 * 60 * 1000;
 
@@ -45,7 +45,7 @@ export function saveSiteVisitRecord(payload) {
   const mobileNormalized = normalizeIndianMobile(payload.mobile);
   const record = {
     referenceId: createClientReferenceId('AF'),
-    project: payload.project || 'ARTEFINO | THALTEJ',
+    project: payload.project || 'THE STORIES | NARANPURA',
     fullName: payload.fullName,
     mobile: `+91${mobileNormalized}`,
     email: payload.email || '',
@@ -78,8 +78,8 @@ export function saveBrochureEnquiryRecord(payload) {
   const mobileNormalized = normalizeIndianMobile(payload.mobile);
   const record = {
     referenceId: createClientReferenceId('AF-BR'),
-    projectName: payload.projectName || 'ARTEFINO | THALTEJ',
-    brochureName: payload.brochureName || 'ARTEFINO | THALTEJ Dossier',
+    projectName: payload.projectName || 'THE STORIES | NARANPURA',
+    brochureName: payload.brochureName || 'THE STORIES | NARANPURA Brochure',
     fullName: payload.fullName,
     mobile: `+91${mobileNormalized}`,
     email: payload.email,

@@ -19,7 +19,7 @@ export default function LocationSection() {
               Connected to <em className="text-accent font-medium">what matters.</em>
             </TypewriterTitle>
             <p className="text-base text-muted leading-relaxed">
-              Positioned along Artefino Road, Next to Prime Street Bungalows near Zydus Cancer Hospital — just 1 km from Palladium Mall with rapid 1 to 10 minute access across Thaltej.
+              Positioned beside Shree Natvar Pushti Sadan Haveli, near Veer Savarkar Sports Complex in Naranpura, Ahmedabad 380063 — surrounded by 5 temples &amp; Jain derasars, schools, and 132 Feet Ring Road.
             </p>
           </div>
 

@@ -5,8 +5,8 @@ import { pathToFileURL } from 'node:url';
 const ROOT_DIR = process.cwd();
 const DIST_DIR = resolve(ROOT_DIR, 'dist');
 const SSR_DIR = resolve(ROOT_DIR, '.ssr-temp');
-const SITE_URL = String(process.env.VITE_SITE_URL || 'https://artefino.xyz').trim().replace(/\/+$/, '');
-const HOME_HERO_POSTER = '/images/artefino-hero-dusk.webp';
+const SITE_URL = String(process.env.VITE_SITE_URL || 'https://thestories.in').trim().replace(/\/+$/, '');
+const HOME_HERO_POSTER = '/images/stories/elevation-dusk.webp';
 
 function canonicalFor(route) {
   if (!SITE_URL || route === '/404') return '';
@@ -28,9 +28,20 @@ function injectDocument(templateHtml, { html, title, description, route, canonic
   );
 
   if (canonicalUrl) {
+    if (/<meta property="og:url" content="[^"]*"\s*\/?>/.test(output)) {
+      output = output.replace(
+        /<meta property="og:url" content="[^"]*"\s*\/?>/,
+        `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
+      );
+    } else {
+      output = output.replace(
+        '</head>',
+        `    <meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />\n  </head>`,
+      );
+    }
     output = output.replace(
       '</head>',
-      `    <link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />\n    <meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />\n  </head>`,
+      `    <link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />\n  </head>`,
     );
   }
 

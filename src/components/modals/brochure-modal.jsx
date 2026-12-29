@@ -7,9 +7,8 @@ import {
   ExternalLink,
   FileText,
   Loader2,
-  Mail,
   MessageCircle,
-  Play,
+  Phone,
   Send,
   ShieldCheck,
   X,
@@ -25,7 +24,7 @@ const INITIAL_FORM = {
   mobile: '',
   email: '',
   interestedIn: '',
-  budget: '4 BHK Residence',
+  budget: '3 BHK Palatial Living',
   message: '',
 };
 
@@ -122,8 +121,16 @@ export default function BrochureModal({
         submittedAt: saved.submittedAt,
       });
       setFormData(INITIAL_FORM);
+      if (typeof document !== 'undefined') {
+        const dl = document.createElement('a');
+        dl.href = PROJECT_INFO.media.brochurePdfUrl;
+        dl.download = PROJECT_INFO.media.brochureFileName;
+        document.body.appendChild(dl);
+        dl.click();
+        dl.remove();
+      }
       onShowToast?.(
-        `Enquiry recorded (Ref ${saved.referenceId}). Connect via WhatsApp or Email for instant floor plans.`,
+        `Enquiry recorded (Ref ${saved.referenceId}). Downloading THE STORIES brochure PDF.`,
         'success'
       );
     } catch {
@@ -144,7 +151,7 @@ export default function BrochureModal({
   const buildWhatsAppLink = () => {
     if (!brochureAccess) return PROJECT_INFO.contact.whatsappHref;
     const text = [
-      'Hello ARTEFINO | THALTEJ Team,',
+      'Hello THE STORIES Team,',
       `Reference: ${brochureAccess.referenceId}`,
       `Name: ${brochureAccess.fullName}`,
       `Request: ${brochureAccess.interestedIn}`,
@@ -155,21 +162,6 @@ export default function BrochureModal({
       .filter(Boolean)
       .join('\n');
     return `https://wa.me/${PROJECT_INFO.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
-  };
-
-  const buildMailtoLink = () => {
-    if (!brochureAccess) return PROJECT_INFO.contact.emailHref;
-    const subject = `ARTEFINO | THALTEJ Enquiry (${brochureAccess.referenceId})`;
-    const body = [
-      `Reference: ${brochureAccess.referenceId}`,
-      `Name: ${brochureAccess.fullName}`,
-      `Interest: ${brochureAccess.interestedIn}`,
-      brochureAccess.budget ? `Residence Preference: ${brochureAccess.budget}` : null,
-      brochureAccess.message ? `Message: ${brochureAccess.message}` : null,
-    ]
-      .filter(Boolean)
-      .join('\n');
-    return `mailto:${PROJECT_INFO.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return createPortal(
@@ -193,7 +185,7 @@ export default function BrochureModal({
             </div>
             <div className="min-w-0">
               <p className="text-[15px] font-sans text-accent font-normal">
-                {isSubmitted ? 'Enquiry Confirmed' : 'Official 4 BHK Project Dossier'}
+                {isSubmitted ? 'Enquiry Confirmed' : 'Official Project Brochure'}
               </p>
               <h3 id="brochure-modal-title" className="text-base sm:text-lg font-serif text-fg truncate font-normal">
                 {PROJECT_INFO.media.brochureName}
@@ -219,10 +211,10 @@ export default function BrochureModal({
                 <FileText className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                 <div>
                   <p className="text-base font-serif text-fg font-medium">
-                    Request Floor Plans, Pricing &amp; Availability for ARTEFINO | THALTEJ
+                    Request Floor Plans, Pricing &amp; Availability for THE STORIES | Naranpura
                   </p>
                   <p className="text-[15px] text-muted mt-1 leading-relaxed">
-                    Includes details on our 165 exclusive 4 BHK residences, 21&apos;7&quot; × 5&apos; balcony option, 43,200 sq. ft. podium, and possession timeline.
+                    Includes details on our 26 exclusive 3 BHK Palatial Living &amp; 4 BHK Duplex residences, lifetime free electricity, and site visits.
                   </p>
                 </div>
               </div>
@@ -289,7 +281,7 @@ export default function BrochureModal({
                     required
                     inputMode="tel"
                     autoComplete="tel"
-                    placeholder="e.g. 6358226905"
+                    placeholder="e.g. 9898554542"
                     value={formData.mobile}
                     onChange={(e) => handleFieldChange('mobile', e.target.value)}
                     aria-invalid={Boolean(fieldErrors.mobile)}
@@ -378,9 +370,9 @@ export default function BrochureModal({
                   onChange={(e) => handleFieldChange('budget', e.target.value)}
                   className="w-full px-3.5 py-2.5 bg-fg/[0.05] border border-line focus:border-accent text-base text-fg focus:outline-none transition-colors cursor-pointer"
                 >
-                  <option value="4 BHK Residence">4 BHK Residence (2 Living Areas + 4 Master Bedrooms)</option>
-                  <option value={'4 BHK + 21\'7" × 5\' Large Balcony Option'}>
-                    4 BHK + 21&apos;7&quot; × 5&apos; Large Balcony Option
+                  <option value="3 BHK Palatial Living">3 BHK Palatial Living (Unit Plan 1 / Unit Plan 2)</option>
+                  <option value="4 BHK Duplex Penthouse">
+                    4 BHK Duplex Penthouse (Lower &amp; Upper Level)
                   </option>
                 </select>
               </div>
@@ -405,7 +397,7 @@ export default function BrochureModal({
               <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 text-[15px] text-muted">
                   <ShieldCheck className="w-4 h-4 text-accent shrink-0" />
-                  Direct contact: {PROJECT_INFO.contact.phoneShortDisplay} · {PROJECT_INFO.contact.email}
+                  Direct contact: {PROJECT_INFO.contact.phoneDisplay}
                 </span>
 
                 <button
@@ -454,7 +446,7 @@ export default function BrochureModal({
                 Your Official E-Brochure &amp; Walkthroughs Are Ready
               </h4>
               <p className="text-[15px] text-muted leading-relaxed">
-                Download the complete 28-page ARTEFINO PDF brochure immediately, or send your enquiry reference via WhatsApp or Email for current unit availability and site visit slots.
+                Download the complete THE STORIES PDF brochure immediately, or send your enquiry reference via WhatsApp or phone for current unit availability and site visit slots.
               </p>
               <a
                 href={PROJECT_INFO.media.brochurePdfUrl}
@@ -462,7 +454,7 @@ export default function BrochureModal({
                 className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-cream text-[15px] font-sans font-normal transition-all"
               >
                 <Download className="w-4 h-4" />
-                <span>Download Artefino Brochure (PDF)</span>
+                <span>Download THE STORIES Brochure (PDF)</span>
               </a>
             </div>
 
@@ -479,23 +471,23 @@ export default function BrochureModal({
               </a>
 
               <a
-                href={buildMailtoLink()}
+                href={PROJECT_INFO.contact.phoneHref}
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-accent hover:bg-accent-hover text-on-accent text-[15px] font-sans font-normal transition-all"
               >
-                <Mail className="w-4 h-4" />
-                <span>Email info@artefino.xyz</span>
+                <Phone className="w-4 h-4" />
+                <span>Call {PROJECT_INFO.contact.phoneDisplay}</span>
               </a>
             </div>
 
             <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line text-[15px] text-muted">
               <a
-                href={PROJECT_INFO.media.videos[0].url}
+                href={PROJECT_INFO.media.brochurePdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-fg hover:text-accent font-medium transition-colors underline underline-offset-4"
               >
-                <Play className="w-3.5 h-3.5 fill-current text-accent" />
-                <span>Watch Furnished Sample House</span>
+                <FileText className="w-3.5 h-3.5 text-accent" />
+                <span>Open Brochure PDF</span>
               </a>
 
               <button

@@ -1,16 +1,11 @@
-import React, { useCallback, useState } from 'react';
-import { CheckCircle2, FileText, MessageCircle, Play, ExternalLink, Maximize2 } from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, FileText, MessageCircle, ArrowUpRight } from 'lucide-react';
 import TypewriterTitle from '../ui/typewriter-title';
-import VideoLightbox from '../media/video-lightbox';
 import { MotionCard, MotionItem } from '../ui/motion-primitives';
 import { PROJECT_INFO } from '../../data/artefino.data';
 
 export default function BrochureSection({ onOpenBrochure }) {
-  const [activeVideo, setActiveVideo] = useState(null);
-  const closeActiveVideo = useCallback(() => setActiveVideo(null), []);
-  const furnishedVideo = PROJECT_INFO.media.videos[0];
-  const nakedVideo = PROJECT_INFO.media.videos[1];
-
   return (
     <section id="brochure" className="py-20 sm:py-28 relative bg-transparent text-fg border-t border-line">
       <div className="shell relative z-10">
@@ -22,20 +17,20 @@ export default function BrochureSection({ onOpenBrochure }) {
               className="text-4xl sm:text-5xl font-serif font-normal text-fg block"
             >
               Download{' '}
-              <em className="text-accent font-medium">ARTEFINO | THALTEJ</em>{' '}
+              <em className="text-accent font-medium">THE STORIES</em>{' '}
               E-Brochure
             </TypewriterTitle>
             <p className="text-base text-muted leading-relaxed">
               Access the complete architectural brochure for{' '}
-              <strong className="text-fg font-normal">ARTEFINO | THALTEJ</strong> by {PROJECT_INFO.developer} — featuring Basement, Ground, First-Floor Podium, Typical Floor, and 4 BHK Unit Plans (Type A, B &amp; C), RERA credentials, and premium specifications.
+              <strong className="text-fg font-normal">THE STORIES | NARANPURA</strong> by {PROJECT_INFO.developer} — featuring Ground Floor, Typical Floor, 3 BHK Unit Plans 1 &amp; 2, 4 BHK Duplex Penthouse plans, material specifications, and Naranpura location map.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {[
-                '11 Storeys · 165 Exclusive Residences',
-                '4 BHK Unit Plans (Type A, B & C)',
-                '43,200 Sq. Ft. Podium · 40+ Amenities',
-                'Only 1 Km from Palladium Mall',
+                '26 Exclusive Units · Only 2 Per Floor',
+                '3 BHK Palatial Living & 4 BHK Duplex',
+                'Personal Lift With Personal Foyer',
+                'Lifetime Free Electricity',
               ].map((item) => (
                 <div key={item} className="flex items-center gap-2.5 text-[15px] text-fg font-medium">
                   <CheckCircle2 className="w-4 h-4 text-accent-soft shrink-0" />
@@ -45,14 +40,14 @@ export default function BrochureSection({ onOpenBrochure }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <a
-                href={PROJECT_INFO.media.brochurePdfUrl}
-                download={PROJECT_INFO.media.brochureFileName}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-accent text-on-accent text-[15px] font-normal hover:bg-accent-hover transition-colors"
+              <button
+                type="button"
+                onClick={() => onOpenBrochure && onOpenBrochure()}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-accent text-on-accent text-[15px] font-normal hover:bg-accent-hover transition-colors cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>Download E-Brochure PDF</span>
-              </a>
+              </button>
 
               <button
                 type="button"
@@ -70,71 +65,56 @@ export default function BrochureSection({ onOpenBrochure }) {
               >
                 <MessageCircle className="w-4 h-4 text-accent-soft" />
                 <span>WhatsApp {PROJECT_INFO.contact.phoneShortDisplay}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           </MotionItem>
 
-          {/* Right: Furnished & Naked Sample House Previews */}
+          {/* Right: Floor Plans & Endorsement Previews */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
             <MotionCard delay={0.06} hoverY={-6} className="flex">
-              <button
-                type="button"
-                onClick={() => setActiveVideo(furnishedVideo)}
-                className="group relative w-full overflow-hidden border border-line bg-surface hover:border-accent transition-all text-left flex flex-col justify-between cursor-pointer"
+              <Link
+                to="/floor-plans"
+                className="group relative w-full overflow-hidden border border-line bg-surface hover:border-accent transition-all text-left flex flex-col justify-between"
               >
                 <div className="theme-ink relative h-64 sm:h-72 overflow-hidden bg-ink">
                   <img
-                    src={furnishedVideo.thumbnailUrl}
-                    alt={furnishedVideo.title}
+                    src={PROJECT_INFO.media.elevationDayUrl}
+                    alt="THE STORIES front elevation in daylight"
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-ink/20 group-hover:bg-ink/10 transition-colors flex items-center justify-center">
-                    <span className="w-12 h-12 rounded-full bg-accent text-on-accent flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Play className="w-4 h-4 fill-current ml-0.5" />
-                    </span>
-                  </div>
                 </div>
                 <div className="p-4 border-t border-line flex items-center justify-between text-[15px] w-full bg-surface">
-                  <span className="font-normal text-fg">Furnished Sample House</span>
-                  <Maximize2 className="w-4 h-4 text-accent-soft" />
+                  <span className="font-normal text-fg">3 BHK &amp; 4 BHK Duplex Plans</span>
+                  <ArrowUpRight className="w-4 h-4 text-accent-soft" />
                 </div>
-              </button>
+              </Link>
             </MotionCard>
 
             <MotionCard delay={0.14} hoverY={-6} className="flex">
-              <button
-                type="button"
-                onClick={() => setActiveVideo(nakedVideo)}
-                className="group relative w-full overflow-hidden border border-line bg-surface hover:border-accent transition-all text-left flex flex-col justify-between cursor-pointer"
+              <Link
+                to="/about"
+                className="group relative w-full overflow-hidden border border-line bg-surface hover:border-accent transition-all text-left flex flex-col justify-between"
               >
                 <div className="theme-ink relative h-64 sm:h-72 overflow-hidden bg-ink">
                   <img
-                    src={nakedVideo.thumbnailUrl}
-                    alt={nakedVideo.title}
+                    src={PROJECT_INFO.endorsement.seatedImage}
+                    alt="Endorsed by Urvashi Rautela"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-ink/20 group-hover:bg-ink/10 transition-colors flex items-center justify-center">
-                    <span className="w-12 h-12 rounded-full bg-accent text-on-accent flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Play className="w-4 h-4 fill-current ml-0.5" />
-                    </span>
-                  </div>
                 </div>
                 <div className="p-4 border-t border-line flex items-center justify-between text-[15px] w-full bg-surface">
-                  <span className="font-normal text-fg">Naked Sample House</span>
-                  <Maximize2 className="w-4 h-4 text-accent-soft" />
+                  <span className="font-normal text-fg">Endorsed by Urvashi Rautela</span>
+                  <ArrowUpRight className="w-4 h-4 text-accent-soft" />
                 </div>
-              </button>
+              </Link>
             </MotionCard>
           </div>
         </div>
       </div>
-
-      <VideoLightbox video={activeVideo} onClose={closeActiveVideo} />
     </section>
   );
 }

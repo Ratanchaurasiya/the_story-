@@ -9,12 +9,12 @@ import { assetUrl } from '../../utils/asset-url';
 import { scrollToTarget } from '../../utils/smooth-scroll';
 
 const PRIMARY = [
-  { name: 'Home', to: '/', image: 'artefino-hero-dusk.webp' },
-  { name: 'The project', to: '/project-overview', image: 'home/elevation-day.webp' },
-  { name: 'Sample homes', to: '/sample-house', image: 'home/living.webp' },
-  { name: 'Floor plans', to: '/floor-plans', image: 'home/dining.webp' },
-  { name: 'Amenities', to: '/amenities', image: 'home/courtyard-pond.webp' },
-  { name: 'Location', to: '/location', image: 'artefino-gate-dusk.webp' },
+  { name: 'Home', to: '/', image: 'stories/elevation-dusk.webp' },
+  { name: 'The project', to: '/project-overview', image: 'stories/elevation-day.webp' },
+  { name: 'Interior spaces', to: '/sample-house', image: 'stories/living-pooja.webp' },
+  { name: 'Floor plans', to: '/floor-plans', image: 'stories/kitchen-living.webp' },
+  { name: 'Amenities', to: '/amenities', image: 'stories/foyer-lobby.webp' },
+  { name: 'Location', to: '/location', image: 'stories/balcony-view.webp' },
 ];
 
 const SECONDARY = [
@@ -107,7 +107,7 @@ export default function Navbar() {
           <span className="site-burger" aria-hidden="true" />
           Menu
         </button>
-        <Link to="/" onClick={goHome} aria-label="Artefino home" className="site-header-mark">
+        <Link to="/" onClick={goHome} aria-label="The Stories home" className="site-header-mark">
           <BrandLogo decorative className="h-[26px] sm:h-[30px] w-auto" />
         </Link>
         <Link to="/book-site-visit" className="site-header-link site-header-cta">
@@ -178,7 +178,6 @@ export default function Navbar() {
         <div className="site-menu-foot">
           <a href={PROJECT_INFO.contact.phoneHref} className="link-draw">{PROJECT_INFO.contact.phoneDisplay}</a>
           <a href={PROJECT_INFO.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="link-draw">WhatsApp</a>
-          <a href={PROJECT_INFO.contact.emailHref} className="link-draw">{PROJECT_INFO.contact.email}</a>
           <Signature className="site-menu-signature" />
         </div>
       </div>

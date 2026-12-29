@@ -5,8 +5,8 @@ import BrandLogo from '../components/brand/brand-logo';
 
 const QUICK_ROUTES = [
   { icon: Home, label: 'Home', to: '/', desc: 'Main overview & highlights' },
-  { icon: Layers, label: 'Floor Plans & Specs', to: '/floor-plans', desc: '4 BHK Type A, B & C blueprints' },
-  { icon: Play, label: 'Sample House', to: '/sample-house', desc: 'Furnished & 4000 Sq. Ft. tours' },
+  { icon: Layers, label: 'Floor Plans & Specs', to: '/floor-plans', desc: '3 BHK & 4 BHK Duplex plans' },
+  { icon: Play, label: 'Interior Spaces', to: '/sample-house', desc: 'Renders & room dimensions' },
   { icon: Calendar, label: 'Book Site Visit', to: '/book-site-visit', desc: 'Schedule a private walkthrough' },
 ];
 
@@ -27,7 +27,7 @@ export default function NotFoundPage() {
             This residence wing wasn&apos;t <em className="text-accent font-medium">found</em>
           </h1>
           <p className="text-base text-muted max-w-xl mx-auto leading-relaxed">
-            The URL you requested may have moved or does not exist. Choose any section below to continue exploring ARTEFINO | THALTEJ.
+            The URL you requested may have moved or does not exist. Choose any section below to continue exploring THE STORIES | NARANPURA.
           </p>
         </div>
 

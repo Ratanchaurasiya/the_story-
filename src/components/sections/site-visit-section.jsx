@@ -35,8 +35,8 @@ export default function SiteVisitSection({ onShowToast }) {
     mobile: '',
     email: '',
     visitDate: todayIso,
-    bhk: '4 BHK Residence',
-    budget: 'Site Visit & Sample House Tour',
+    bhk: '3 BHK Palatial Living',
+    budget: 'Site Visit & Floor Plan Walkthrough',
     message: '',
   });
 
@@ -55,7 +55,7 @@ export default function SiteVisitSection({ onShowToast }) {
 
     const mobileNormalized = normalizeIndianMobile(formData.mobile);
     if (!isValidIndianMobile(mobileNormalized)) {
-      nextErrors.mobile = 'Enter a valid 10-digit Indian mobile number (e.g. 6358226905).';
+      nextErrors.mobile = 'Enter a valid 10-digit Indian mobile number (e.g. 9898554542).';
     }
 
     if (formData.email.trim() && !isValidEmail(formData.email)) {
@@ -89,7 +89,7 @@ export default function SiteVisitSection({ onShowToast }) {
   const buildWhatsAppUrl = (record = submittedRecord) => {
     const source = record || formData;
     const text = [
-      'Hello ARTEFINO | THALTEJ Team,',
+      'Hello THE STORIES Team,',
       'I would like to schedule a site visit and get more details.',
       source.fullName ? `Name: ${String(source.fullName).trim()}` : null,
       source.mobile ? `Mobile: ${String(source.mobile).trim()}` : null,
@@ -172,7 +172,6 @@ export default function SiteVisitSection({ onShowToast }) {
             <a href={PROJECT_INFO.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="link-draw">
               WhatsApp
             </a>
-            <a href={PROJECT_INFO.contact.emailHref} className="link-draw">{PROJECT_INFO.contact.email}</a>
           </div>
           <a href={PROJECT_INFO.media.googleMapsShortUrl} target="_blank" rel="noopener noreferrer" className="visit-address">
             {PROJECT_INFO.address}
@@ -230,17 +229,17 @@ export default function SiteVisitSection({ onShowToast }) {
                   <div className="visit-field">
                     <label htmlFor="sv-focus">What would you like to talk about?</label>
                     <select {...fieldProps('sv-focus', 'budget')}>
-                      <option value="Site Visit & Sample House Tour">Site visit and sample homes</option>
-                      <option value="4 BHK Floor Plans & Pricing">Floor plans and pricing</option>
-                      <option value="Possession & Availability">Possession and availability</option>
+                      <option value="Site Visit & Floor Plan Walkthrough">Site visit and floor plans</option>
+                      <option value="3 BHK & 4 BHK Duplex Pricing">3 BHK &amp; 4 BHK Duplex pricing</option>
+                      <option value="Availability & Specifications">Availability and specifications</option>
                     </select>
                     {errors.budget && <p id="sv-focus-error" role="alert">{errors.budget}</p>}
                   </div>
                   <div className="visit-field">
                     <label htmlFor="sv-bhk">Residence</label>
                     <select {...fieldProps('sv-bhk', 'bhk')}>
-                      <option value="4 BHK Residence">4 BHK residence</option>
-                      <option value={'4 BHK + 21\'7" × 5\' Large Balcony'}>4 BHK with the 21′7″ × 5′ balcony</option>
+                      <option value="3 BHK Palatial Living">3 BHK Palatial Living</option>
+                      <option value="4 BHK Duplex Penthouse">4 BHK Duplex Penthouse</option>
                     </select>
                     {errors.bhk && <p id="sv-bhk-error" role="alert">{errors.bhk}</p>}
                   </div>

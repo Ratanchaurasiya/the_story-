@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { ZoomIn, ZoomOut, Maximize2, X, ArrowUpRight, FileText, Download } from 'lucide-react';
 import { MotionCard, ScrollScaleFrame } from '../ui/motion-primitives';
-import { PROJECT_INFO, RESIDENCE_BLUEPRINTS } from '../../data/artefino.data';
+import { RESIDENCE_BLUEPRINTS } from '../../data/artefino.data';
 import { useModalBehavior } from '../../hooks/use-modal-behavior';
 
 export default function FloorPlansSection({ onOpenBrochure }) {
@@ -36,11 +36,11 @@ export default function FloorPlansSection({ onOpenBrochure }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h2 className="font-serif font-normal text-[clamp(36px,4.6vw,58px)] leading-[1.05] text-fg mt-3.5 mb-0">
-              Floor plans &amp; <em className="text-accent font-medium">4 BHK unit plans</em>
+              Floor plans &amp; <em className="text-accent font-medium">residence layouts</em>
             </h2>
           </div>
           <p className="max-w-[440px] text-muted text-base m-0 leading-relaxed">
-            Inspect verified brochure plans — Unit Plans Type A, B &amp; C alongside the 43,200 sq. ft. First Floor Podium, Typical Floor, Ground Floor, and Basement Parking.
+            Inspect verified brochure plans — 3 BHK Unit Plans 1 &amp; 2, 4 BHK Duplex Penthouse Lower &amp; Upper Levels, Ground Floor, and Typical Floor plans.
           </p>
         </div>
 
@@ -142,14 +142,14 @@ export default function FloorPlansSection({ onOpenBrochure }) {
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
 
-              <a
-                href={PROJECT_INFO.media.brochurePdfUrl}
-                download={PROJECT_INFO.media.brochureFileName}
-                className="inline-flex items-center justify-center gap-2 px-[22px] py-[15px] rounded-full border border-line bg-surface hover:border-accent-soft text-fg text-[15px] font-normal transition-colors"
+              <button
+                type="button"
+                onClick={() => onOpenBrochure && onOpenBrochure()}
+                className="inline-flex items-center justify-center gap-2 px-[22px] py-[15px] rounded-full border border-line bg-surface hover:border-accent-soft text-fg text-[15px] font-normal transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4 text-accent-soft" />
                 <span>Download PDF Plans</span>
-              </a>
+              </button>
 
               <button
                 type="button"
@@ -185,7 +185,7 @@ export default function FloorPlansSection({ onOpenBrochure }) {
               <div className="flex items-center justify-between px-5 py-3.5 bg-fg/[0.04] border-b border-line">
                 <div>
                   <span className="text-[15px] font-sans font-normal text-accent block">
-                    ARTEFINO | THALTEJ • OFFICIAL BROCHURE PLAN
+                    THE STORIES | NARANPURA • OFFICIAL BROCHURE PLAN
                   </span>
                   <h4 className="text-base font-serif font-normal text-fg">{activePlan.title}</h4>
                 </div>

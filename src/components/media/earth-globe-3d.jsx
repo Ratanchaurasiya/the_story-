@@ -4,7 +4,7 @@ import { Loader2, Globe, MapPin } from 'lucide-react';
 import { PROJECT_INFO } from '../../data/artefino.data';
 import { assetUrl } from '../../utils/asset-url';
 
-// ARTEFINO, Thaltej, Ahmedabad coordinates
+// THE STORIES, Naranpura, Ahmedabad coordinates
 const TARGET_LAT = PROJECT_INFO.coordinates.lat;
 const TARGET_LON = PROJECT_INFO.coordinates.lon;
 
@@ -423,7 +423,7 @@ export default function EarthGlobe3D() {
     return (
       <div className="w-full h-full bg-fg/[0.04] flex flex-col items-center justify-center text-center p-6 text-fg space-y-3">
         <Globe className="w-8 h-8 text-accent" />
-        <p className="text-xs font-semibold">ARTEFINO • Thaltej, Ahmedabad (23.06°N, 72.52°E)</p>
+        <p className="text-xs font-semibold">THE STORIES • Naranpura, Ahmedabad (23.06°N, 72.55°E)</p>
         <a
           href={PROJECT_INFO.media.googleMapsShortUrl}
           target="_blank"
@@ -460,8 +460,8 @@ export default function EarthGlobe3D() {
         target="_blank"
         rel="noopener noreferrer"
         onPointerDown={(e) => e.stopPropagation()}
-        aria-label="Open ARTEFINO Thaltej location directly in Google Maps"
-        title="Click to open ARTEFINO | THALTEJ in Google Maps"
+        aria-label="Open THE STORIES Naranpura location directly in Google Maps"
+        title="Click to open THE STORIES | NARANPURA in Google Maps"
         style={{ opacity: 0, pointerEvents: 'none' }}
         className="absolute top-0 left-0 z-20 group flex items-center justify-center cursor-pointer focus:outline-none"
       >

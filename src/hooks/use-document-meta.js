@@ -35,7 +35,9 @@ export function useDocumentMeta(pathname, overrides = {}) {
         document.head.appendChild(canonical);
       }
       const cleanPath = meta.path === '/' ? '/' : meta.path;
-      canonical.setAttribute('href', `${SITE_CONFIG.siteUrl}${cleanPath}`);
+      const fullUrl = `${SITE_CONFIG.siteUrl}${cleanPath}`;
+      canonical.setAttribute('href', fullUrl);
+      setMetaContent('meta[property="og:url"]', fullUrl);
     }
   }, [pathname, overrides.title, overrides.description]);
 }

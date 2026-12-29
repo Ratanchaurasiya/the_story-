@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Phone, Mail } from 'lucide-react';
+import { ArrowLeft, Phone } from 'lucide-react';
 import Breadcrumbs from '../components/ui/breadcrumbs';
 import TypewriterTitle from '../components/ui/typewriter-title';
 import { PROJECT_INFO } from '../data/artefino.data';
@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </TypewriterTitle>
           <p className="text-base text-fg-soft font-light leading-relaxed">
-            ARTEFINO | THALTEJ is committed to safeguarding your personal contact details and upholding strict confidentiality across all site visit bookings and homebuyer enquiries.
+            THE STORIES | NARANPURA is committed to safeguarding your personal contact details and upholding strict confidentiality across all site visit bookings and homebuyer enquiries.
           </p>
         </div>
       </div>
@@ -73,16 +73,12 @@ export default function PrivacyPolicyPage() {
               Project Contact Desk
             </span>
             <p className="text-[15px] text-fg-soft leading-relaxed">
-              For questions regarding your personal data or to update a site visit inquiry, contact the ARTEFINO | THALTEJ desk:
+              For questions regarding your personal data or to update a site visit inquiry, contact the THE STORIES | NARANPURA desk:
             </p>
             <div className="space-y-2 pt-1 text-[15px]">
               <a href={PROJECT_INFO.contact.phoneHref} className="flex items-center gap-2 text-fg hover:text-accent transition-colors">
                 <Phone className="w-3.5 h-3.5 text-accent-soft shrink-0" />
                 <span>{PROJECT_INFO.contact.phoneDisplay}</span>
-              </a>
-              <a href={PROJECT_INFO.contact.emailHref} className="flex items-center gap-2 text-fg hover:text-accent transition-colors">
-                <Mail className="w-3.5 h-3.5 text-accent-soft shrink-0" />
-                <span>{PROJECT_INFO.contact.email}</span>
               </a>
             </div>
           </div>
@@ -90,7 +86,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="lg:col-span-8 border-t border-line py-8 sm:py-12 space-y-10 text-[15px] text-fg-soft leading-relaxed font-light">
           <div className="py-4 border-t border-line text-[15px] text-fg-soft font-sans">
-            <strong className="text-fg font-normal">Scope:</strong> This Privacy Policy governs information submitted on the official ARTEFINO | THALTEJ website for Thaltej, Ahmedabad.
+            <strong className="text-fg font-normal">Scope:</strong> This Privacy Policy governs information submitted on the official THE STORIES | NARANPURA website for Naranpura, Ahmedabad.
           </div>
 
           <section id="non-disclosure" className="space-y-3 pt-2">
@@ -98,7 +94,7 @@ export default function PrivacyPolicyPage() {
               1. Third Party Non-Disclosure
             </h2>
             <p>
-              Information submitted by prospective homebuyers to ARTEFINO (such as full name, mobile number, email address, and preferred visit date) is used solely to coordinate your site visit and share requested 4 BHK residence details. It is never sold, rented, or distributed to unrelated third parties.
+              Information submitted by prospective homebuyers to THE STORIES (such as full name, mobile number, email address, and preferred visit date) is used solely to coordinate your site visit and share requested 3 BHK &amp; 4 BHK Duplex residence details. It is never sold, rented, or distributed to unrelated third parties.
             </p>
           </section>
 
@@ -107,7 +103,7 @@ export default function PrivacyPolicyPage() {
               2. Data Protection &amp; Consent
             </h2>
             <p>
-              Appropriate technical and administrative safeguards protect site visit enquiry records. ARTEFINO never requests sensitive banking passwords, PINs, or CVV numbers via telephone, email, or WhatsApp.
+              Appropriate technical and administrative safeguards protect site visit enquiry records. THE STORIES never requests sensitive banking passwords, PINs, or CVV numbers via telephone, email, or WhatsApp.
             </p>
           </section>
 
@@ -116,7 +112,7 @@ export default function PrivacyPolicyPage() {
               3. Optional Information Choice
             </h2>
             <p>
-              Visitors may freely browse project highlights, 4 BHK architectural details, sample house videos, and location details. Optional fields in the site visit form may be left blank if preferred.
+              Visitors may freely browse project highlights, 3 BHK &amp; 4 BHK Duplex architectural details, floor plans, and location details. Optional fields in the site visit form may be left blank if preferred.
             </p>
           </section>
 
@@ -125,7 +121,7 @@ export default function PrivacyPolicyPage() {
               4. Site Visit Communications
             </h2>
             <p>
-              By submitting a site visit reservation, you authorize the ARTEFINO | THALTEJ team to contact you via phone call, WhatsApp, SMS, or email to confirm your visit slot and share directions to Thaltej, Ahmedabad.
+              By submitting a site visit reservation, you authorize the THE STORIES | NARANPURA team to contact you via phone call, WhatsApp, SMS, or email to confirm your visit slot and share directions to Naranpura, Ahmedabad.
             </p>
           </section>
 
@@ -134,7 +130,7 @@ export default function PrivacyPolicyPage() {
               5. Contact &amp; Updates
             </h2>
             <p>
-              For any privacy-related requests, reach us at {PROJECT_INFO.contact.phoneDisplay} or {PROJECT_INFO.contact.email}.
+              For any privacy-related requests, reach us at {PROJECT_INFO.contact.phoneDisplay}.
             </p>
           </section>
         </div>
