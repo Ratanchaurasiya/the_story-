@@ -72,7 +72,7 @@ export default function Makers() {
             height="1129"
             loading="lazy"
             decoding="async"
-            style={{ y, scale: 1.16 }}
+            style={{ y, scale: 1.08, objectPosition: '82% 50%' }}
           />
         </div>
         <div className="place-copy">

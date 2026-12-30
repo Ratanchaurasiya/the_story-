@@ -55,6 +55,7 @@ export default function Rooms() {
             key={room.id}
             src={assetUrl(`/images/stories/${room.id}.webp`)}
             alt={room.alt}
+            style={room.id === 'foyer-lobby' ? { objectPosition: '82% 50%' } : undefined}
             width="1920"
             height="1201"
             loading="lazy"

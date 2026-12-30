@@ -123,7 +123,13 @@ export default function PodiumSlider() {
                 loading="lazy"
                 decoding="async"
                 draggable="false"
-                style={slide.ratio < 1 ? { objectPosition: '50% 18%' } : undefined}
+                style={
+                  slide.ratio < 1
+                    ? { objectPosition: '50% 18%' }
+                    : slide.src.includes('foyer-lobby')
+                      ? { objectPosition: '82% 50%' }
+                      : undefined
+                }
               />
             </div>
             <figcaption>

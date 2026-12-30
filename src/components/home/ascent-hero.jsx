@@ -16,7 +16,7 @@ const SCENES = [
     at: 0.25,
     image: '/images/stories/foyer-lobby.webp',
     alt: 'Grand entrance foyer at THE STORIES with travertine walls and dual lifts',
-    focus: '50% 50%',
+    focus: '82% 50%',
     title: 'A quieter world begins here.',
     text: 'Grand entrance foyers in Blocks A & B, Indoor Game (32′-0″ × 24′-8″), and Gym on the ground floor.',
   },

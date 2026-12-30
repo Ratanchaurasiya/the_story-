@@ -14,11 +14,11 @@ const HEADER_IMAGES = {
   '/highlights': ['stories/facade-balcony.webp', '50% 50%'],
   '/sample-house': ['stories/living-pooja.webp', '50% 50%'],
   '/floor-plans': ['stories/kitchen-living.webp', '50% 50%'],
-  '/amenities': ['stories/foyer-lobby.webp', '50% 50%'],
+  '/amenities': ['stories/foyer-lobby.webp', '82% 50%'],
   '/location': ['stories/elevation-dusk.webp', '50% 50%'],
   '/gallery': ['stories/balcony-view.webp', '50% 50%'],
   '/videos': ['stories/master-bedroom.webp', '50% 50%'],
-  '/contact': ['stories/foyer-lobby.webp', '50% 50%'],
+  '/contact': ['stories/foyer-lobby.webp', '82% 50%'],
 };
 
 function Action({ action }) {

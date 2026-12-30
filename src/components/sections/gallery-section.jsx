@@ -126,7 +126,9 @@ export default function GallerySection() {
                   alt={item.title}
                   loading={idx < 3 ? 'eager' : 'lazy'}
                   decoding="async"
-                  className="w-full h-full object-cover object-center group-hover:scale-[1.07] transition-transform duration-700"
+                  className={`w-full h-full object-cover ${
+                    item.id === 'foyer-lobby' ? 'object-[82%_50%]' : 'object-center'
+                  } group-hover:scale-[1.07] transition-transform duration-700`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300" />
                 {isVideo ? (
