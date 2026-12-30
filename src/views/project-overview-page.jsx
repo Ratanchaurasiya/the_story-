@@ -62,7 +62,7 @@ export default function ProjectOverviewPage() {
       <section className="py-20 sm:py-24 bg-transparent border-b border-line">
         <div className="shell space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="theme-ink lg:col-span-6 overflow-hidden border border-line bg-ink">
+            <div className="theme-ink lg:col-span-6 aspect-[16/10] lg:aspect-auto overflow-hidden border border-line bg-ink">
               <img
                 src={PROJECT_INFO.media.elevationDayUrl}
                 alt="THE STORIES Naranpura architectural elevation"

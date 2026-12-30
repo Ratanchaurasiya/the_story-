@@ -30,7 +30,7 @@ const HighlightsStats = () => {
             as="article"
             delay={0.04}
             hoverY={-6}
-            className="theme-ink group relative sm:col-span-2 lg:row-span-2 overflow-hidden min-h-[380px] sm:min-h-[440px] flex flex-col justify-end text-cream bg-ink"
+            className="theme-ink group relative sm:col-span-2 lg:row-span-2 overflow-hidden min-h-[260px] sm:min-h-[380px] lg:min-h-[440px] flex flex-col justify-end text-cream bg-ink"
           >
             <img
               src={PROJECT_INFO.media.elevationDayUrl}

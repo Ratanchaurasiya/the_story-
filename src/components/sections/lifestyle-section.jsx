@@ -74,13 +74,13 @@ export default function LifestyleSection() {
                   className={`theme-ink lg:col-span-6 relative overflow-hidden border border-line bg-ink group ${isReversed ? 'lg:order-2' : ''
                     }`}
                 >
-                  <ParallaxFrame offset={24} className="aspect-[5/5] sm:aspect-[5/6] w-full">
+                  <ParallaxFrame offset={18} className="aspect-[16/10] sm:aspect-[5/6] max-h-[260px] sm:max-h-none w-full">
                     <img
                       src={pillar.image}
                       alt={pillar.title}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-[116%] -mt-[8%] object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                      className="w-full h-[108%] -mt-[4%] sm:h-[116%] sm:-mt-[8%] object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     />
                   </ParallaxFrame>
                   <div className="absolute right-5 bottom-5 bg-surface border border-line px-5 py-4 pointer-events-none">

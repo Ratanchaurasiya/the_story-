@@ -117,7 +117,14 @@ export default function PodiumSlider() {
         {SLIDES.map((slide) => (
           <figure key={slide.name} className="podium-slide" style={{ '--ratio': slide.ratio }}>
             <div className="podium-photo">
-              <img src={assetUrl(`/images/${slide.src}`)} alt="" loading="lazy" decoding="async" draggable="false" />
+              <img
+                src={assetUrl(`/images/${slide.src}`)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+                style={slide.ratio < 1 ? { objectPosition: '50% 18%' } : undefined}
+              />
             </div>
             <figcaption>
               <span>{slide.name}</span>

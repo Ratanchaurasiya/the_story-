@@ -469,7 +469,9 @@
   }
 
   .paint-frame {
-    height: 125vw;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -616,8 +618,8 @@
   .rooms-photo {
     grid-row: auto;
     min-height: 0;
-    aspect-ratio: 4 / 3;
-    margin-inline: calc(var(--gutter) * -1);
+    aspect-ratio: 16 / 10;
+    margin-inline: 0;
   }
 
   .rooms-list button {
@@ -703,8 +705,10 @@
   }
 
   .scale-image img {
-    height: 64vw;
-    min-height: 240px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    object-position: 50% 55%;
   }
 }
 
@@ -829,7 +833,7 @@
   }
 
   .podium-slide {
-    --h: clamp(240px, 46svh, 380px);
+    --h: clamp(200px, 52vw, 240px);
     width: min(calc(var(--h) * var(--ratio) + 16px), 82vw);
   }
 
@@ -1220,6 +1224,10 @@
 @media (max-width: 767px) {
   .place {
     grid-template-columns: 1fr;
+  }
+
+  .place-photo {
+    aspect-ratio: 4 / 3;
   }
 
   .ledger-row {

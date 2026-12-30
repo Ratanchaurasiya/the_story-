@@ -10,7 +10,10 @@ export default function GallerySection() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeIndex, setActiveIndex] = useState(null);
 
-  const categories = ['All', 'Architecture', 'Podium & Pool', 'Clubhouse', 'Video Tours'];
+  const categories = useMemo(
+    () => ['All', ...new Set(GALLERY_ITEMS.map((item) => item.category))],
+    [],
+  );
 
   const filteredItems = useMemo(() => {
     return GALLERY_ITEMS.filter(
@@ -72,7 +75,7 @@ export default function GallerySection() {
           <div
             role="group"
             aria-label="Gallery category filters"
-            className="inline-flex flex-nowrap items-center gap-1 bg-canvas border border-line rounded-full p-[5px] max-w-full overflow-x-auto shrink-0 self-start lg:self-auto"
+            className="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 bg-canvas border border-line rounded-2xl sm:rounded-full p-[5px] max-w-full shrink-0 self-start lg:self-auto"
           >
             {categories.map((cat) => (
               <button
@@ -80,7 +83,7 @@ export default function GallerySection() {
                 type="button"
                 aria-pressed={activeCategory === cat}
                 onClick={() => handleCategoryChange(cat)}
-                className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[15px] font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[15px] font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   activeCategory === cat
                     ? 'bg-accent-soft text-on-accent'
                     : 'text-muted hover:text-fg'
@@ -93,7 +96,7 @@ export default function GallerySection() {
         </div>
 
         {/* Asymmetric Editorial Masonry Bento Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[220px] sm:auto-rows-[240px] gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[190px] sm:auto-rows-[240px] gap-3.5">
           {filteredItems.map((item, idx) => {
             const isVideo = item.type === 'video';
             const isHeroTile = idx === 0 && filteredItems.length >= 4;
@@ -119,7 +122,7 @@ export default function GallerySection() {
                 } ${spanClasses}`}
               >
                 <img
-                  src={item.src}
+                  src={item.image || item.src}
                   alt={item.title}
                   loading={idx < 3 ? 'eager' : 'lazy'}
                   decoding="async"
@@ -234,7 +237,7 @@ export default function GallerySection() {
                 </div>
               ) : (
                 <img
-                  src={activeItem.src}
+                  src={activeItem.image || activeItem.src}
                   alt={activeItem.title}
                   decoding="async"
                   className="max-w-full max-h-[74dvh] object-contain"

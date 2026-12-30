@@ -59,7 +59,7 @@ export default function SampleHousePage({ onOpenBrochure }) {
                   alt={item.subtitle}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-auto object-cover"
+                  className="w-full aspect-[16/10] sm:aspect-auto sm:h-auto object-cover"
                 />
               </div>
 

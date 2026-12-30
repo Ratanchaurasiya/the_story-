@@ -49,7 +49,7 @@ export default function BrochureStory({ onOpenBrochure }) {
           <MotionCard
             delay={0.05}
             hoverY={-4}
-            className="theme-ink lg:col-span-5 overflow-hidden border border-line bg-ink"
+            className="theme-ink lg:col-span-5 max-w-[300px] sm:max-w-[360px] lg:max-w-none mx-auto w-full overflow-hidden border border-line bg-ink"
           >
             <img
               src={PROJECT_INFO.endorsement.seatedImage}
