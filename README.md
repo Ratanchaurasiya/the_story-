@@ -1,59 +1,55 @@
-# ARTEFINO | THALTEJ — Ahmedabad
+# THE STORIES | NARANPURA — Ahmedabad
 
-> **Premium 4 BHK Pure Residential Community** by SHELADIA | PUSHP
-> 43,200 Sq. Ft. podium · 40+ club-class amenities · only 165 residences · just 2 homes per floor
+> **3 BHK Palatial Living & 4 BHK Duplex Penthouses** · Project by **Urban Edge Buildcon**
+> Development Partners: **Nirvanaa Corp**, **Monarch · Creating Aspirations**, **Advaitya Group** · Endorsed by **Urvashi Rautela**
+> 26 exclusive units · only 2 units each floor · personal lift with personal foyer · lifetime free electricity · Gujarat RERA: `RAA17503`
 
-- **Call / WhatsApp:** `+91 63582 26905`
-- **Email:** `info@artefino.xyz`
-- **Google Map:** <https://maps.app.goo.gl/FMYxy6SSgab3Qa979>
-- **Location Video:** <https://youtu.be/WS9Aj7ZNOD8>
+- **Call / WhatsApp:** `9898 5 5454 2`
+- **Site Address:** Beside Shree Natvar Pushti Sadan Haveli, Nr. Veer Savarkar Sports Complex, Naranpura, Ahmedabad, Gujarat 380063
+- **Google Map:** <https://maps.app.goo.gl/4PN6wxghWXnwdVi28>
 
 ## Tech stack
 
-React 19 · React Router 7 · Vite 8 (Rolldown) · Tailwind CSS 4 · Framer Motion · Lenis · Smooothy · hls.js (lazy) · three.js (lazy).
-Every route is pre-rendered to static HTML at build time and hydrated in the browser.
+Next.js 16 (App Router, static export to `out/`) · React 19 · Tailwind CSS 4 · Framer Motion · Lenis · Smooothy · three.js (lazy) · oxlint.
+Every route is pre-rendered to static HTML at build time (`output: 'export'`).
 
 ## Quick start
 
 ```bash
 npm ci --include=dev
-npm run dev       # http://localhost:5173
+npm run dev       # http://localhost:3000
 npm run lint
-npm run build     # outputs dist/
-npm run preview
+npm run build     # outputs static export to out/
+npm run start
 ```
 
-Optional build settings live in [`.env.example`](.env.example) (site URL, enquiry forwarding endpoint).
-Deployment for Nginx, Apache/Hostinger and Vercel: [`docs/deployment.md`](docs/deployment.md).
+Optional build settings live in [`.env.example`](.env.example) (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_LEAD_ENDPOINT`, `NEXT_PUBLIC_LEAD_ACCESS_KEY`).
+Deployment reference: [`docs/deployment.md`](docs/deployment.md).
 
 ## Project structure
 
-```
+```text
 src/
-  app.jsx                 App shell (layout, router, global modals, toasts)
-  main.jsx                Browser entry (hydrates pre-rendered HTML)
-  entry-prerender.jsx     SSR entry used by scripts/prerender.mjs
-  config/                 Route titles/descriptions, site config
-  data/artefino.data.js   All project content (copy, specs, plans, media paths)
-  pages/                  One component per route
+  app/                    Next.js App Router pages, layout.jsx, not-found.jsx
+  views/                  Route view components (home, about, floor plans, amenities, ...)
+  config/                 Route metadata, icons, SEO builders, site config
+  data/stories.data.js    All brochure content (specs, floor plans, highlights, media)
   components/
-    brand/                Wordmark, brush stroke and signature (SVG)
-    home/                 Home page story (tower ascent, paint-the-room, rooms, sliders)
-    layout/               Navbar, footer, floating WhatsApp, mobile action bar
-    sections/             Page sections (floor plans, gallery, site visit form, ...)
-    media/                Video player (HLS), video lightbox, map card, 3D globe
-    modals/               Brochure enquiry dialog
+    brand/                THE STORIES wordmark, three-bar motif, signature
+    home/                 7-stage scroll hero, manifesto, paint-the-room, rooms, sliders, credits
+    layout/               Navbar, footer (with RERA QR), floating WhatsApp, mobile action bar
+    modals/               Brochure enquiry modal (gates PDF download until form submission)
+    providers/            ClientShell (navbar, footer, modals, toasts, smooth scroll)
+    sections/             Page sections (floor plans, gallery, site visit form, location, FAQs)
+    media/                Google Map / Brochure Map card, 3D Earth Globe
     ui/                   Reusable UI primitives (page header, motion, counters, toast)
-  hooks/                  Document meta, in-view video, shared modal behaviour
   services/               Local enquiry storage + optional lead forwarding
+  styles/                 Global design tokens, shell, and home styles
   utils/                  Asset URLs, validation, media protection
-public/                   Images, films (MP4 + HLS), brochure, .htaccess
-scripts/prerender.mjs     Pre-renders every route, writes sitemap.xml + robots.txt
+public/                   Brochure PDF, WebP renders & plans, favicons, robots.txt, sitemap.xml
 deploy/nginx/             Production Nginx config
 ```
 
 ## Enquiries
 
-Site-visit and brochure forms validate input, store a copy in the visitor's browser (viewable at
-`/logs` on that device) and offer one-tap WhatsApp confirmation to the sales desk. To also receive
-every enquiry by email/CRM, set `VITE_LEAD_ENDPOINT` before building (see `.env.example`).
+Brochure downloads and site-visit forms validate input, store a copy in the visitor's browser (viewable at `/logs` on that device), trigger the official brochure PDF download upon submission, and offer one-tap WhatsApp confirmation (`9898 5 5454 2`). To also forward enquiries to an inbox or CRM, set `NEXT_PUBLIC_LEAD_ENDPOINT` in `.env` before building.
