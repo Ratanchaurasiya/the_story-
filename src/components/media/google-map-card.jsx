@@ -29,7 +29,7 @@ const GoogleMapCard = () => {
         <div
           role="group"
           aria-label="Map view options"
-          className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center bg-canvas border border-line rounded-full p-1 gap-0.5 self-start xl:self-auto shrink-0"
+          className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center bg-canvas border border-line rounded-full p-1 gap-1 self-start xl:self-auto shrink-0"
         >
           {[
             { id: 'google', label: 'Google Map' },
@@ -41,8 +41,8 @@ const GoogleMapCard = () => {
               type="button"
               aria-pressed={mapView === tab.id}
               onClick={() => setMapView(tab.id)}
-              className={`px-3 py-1.5 rounded-full text-[15px] font-semibold cursor-pointer transition-colors whitespace-nowrap text-center shrink-0 ${
-                mapView === tab.id ? 'bg-accent-soft text-on-accent' : 'text-muted hover:text-fg'
+              className={`px-2 sm:px-3 py-1.5 rounded-full text-xs sm:text-[14px] font-semibold cursor-pointer transition-colors whitespace-nowrap text-center shrink-0 ${
+                mapView === tab.id ? 'bg-accent-soft text-on-accent' : 'text-fg-soft hover:text-fg'
               }`}
             >
               {tab.label}
@@ -52,12 +52,12 @@ const GoogleMapCard = () => {
       </div>
 
       {/* Map Viewing Area */}
-      <div className="relative overflow-hidden flex-1 min-h-[380px] sm:min-h-[440px] lg:min-h-[460px] border border-line bg-fg/[0.05]">
+      <div className="relative overflow-hidden flex-1 min-h-[340px] sm:min-h-[440px] lg:min-h-[460px] border border-line bg-surface">
         {mapView === 'google' ? (
           <iframe
             title="THE STORIES Naranpura Google Map"
             src={PROJECT_INFO.media.googleMapsEmbedUrl}
-            className="w-full h-full min-h-[380px] sm:min-h-[440px] lg:min-h-[460px] border-0 touch-pan-x touch-pan-y"
+            className="w-full h-full min-h-[340px] sm:min-h-[440px] lg:min-h-[460px] border-0 touch-pan-x touch-pan-y bg-surface"
             loading="lazy"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"

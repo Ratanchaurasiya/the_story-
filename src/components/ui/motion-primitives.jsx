@@ -45,10 +45,6 @@ export function ScrollScaleFrame({ children, className = '' }) {
     <motion.div
       ref={ref}
       style={{ scale, y }}
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.6, ease: LUXURY_EASE }}
       className={`will-change-transform ${className}`}
     >
       {children}
@@ -61,10 +57,10 @@ export function MotionCard({ children, className = '', delay = 0, as = 'div' }) 
   const Component = motion[as] || motion.div;
   return (
     <Component
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.8, delay, ease: LUXURY_EASE }}
+      viewport={{ once: true, amount: 'some', margin: '0px 0px 120px 0px' }}
+      transition={{ duration: 0.55, delay, ease: LUXURY_EASE }}
       className={`relative ${className}`}
     >
       {children}
@@ -73,13 +69,13 @@ export function MotionCard({ children, className = '', delay = 0, as = 'div' }) 
 }
 
 /** Staggered entrance for rows and text blocks. */
-export function MotionItem({ children, className = '', delay = 0, y = 18 }) {
+export function MotionItem({ children, className = '', delay = 0, y = 14 }) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.8, delay, ease: LUXURY_EASE }}
+      viewport={{ once: true, amount: 'some', margin: '0px 0px 120px 0px' }}
+      transition={{ duration: 0.55, delay, ease: LUXURY_EASE }}
       className={className}
     >
       {children}

@@ -10,7 +10,7 @@ const LINES = [
 
 function Figure({ value }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.7 });
+  const inView = useInView(ref, { once: true, amount: 'some' });
   const [armed, setArmed] = useState(false);
 
   useEffect(() => {

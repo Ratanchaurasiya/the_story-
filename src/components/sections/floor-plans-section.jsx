@@ -47,10 +47,10 @@ export default function FloorPlansSection({ onOpenBrochure }) {
         {/* 2-Col Floor Grid with Scroll Scale */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-12 items-start">
           {/* Left Real Brochure Blueprint Card */}
-          <ScrollScaleFrame className="bg-surface border border-line p-4 sm:p-[18px]">
+          <ScrollScaleFrame className="bg-surface border border-line p-3 sm:p-[18px]">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div
-                className="inline-flex flex-wrap gap-1 bg-canvas border border-line rounded-full p-1"
+                className="inline-flex flex-wrap gap-1.5 bg-canvas border border-line rounded-2xl md:rounded-full p-1.5 w-full sm:w-auto"
                 role="group"
                 aria-label="Floor and unit plan selector"
               >
@@ -60,9 +60,9 @@ export default function FloorPlansSection({ onOpenBrochure }) {
                     type="button"
                     aria-pressed={activePlanId === plan.id}
                     onClick={() => handlePlanChange(plan.id)}
-                    className={`px-3 sm:px-4 py-1.5 rounded-full text-[15px] sm:text-xs font-semibold transition-colors cursor-pointer ${activePlanId === plan.id
+                    className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-xs font-semibold transition-colors cursor-pointer ${activePlanId === plan.id
                       ? 'bg-accent-soft text-on-accent'
-                      : 'text-muted hover:text-fg'
+                      : 'text-fg-soft hover:text-fg'
                       }`}
                   >
                     {plan.tabLabel}
@@ -73,7 +73,7 @@ export default function FloorPlansSection({ onOpenBrochure }) {
               <button
                 type="button"
                 onClick={() => setIsFullscreen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line bg-canvas hover:border-accent text-[15px] font-normal text-fg transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line bg-canvas hover:border-accent text-sm font-normal text-fg transition-colors cursor-pointer shrink-0"
                 aria-label="Zoom fullscreen plan"
               >
                 <Maximize2 className="w-3.5 h-3.5 text-accent-soft" />
@@ -85,7 +85,7 @@ export default function FloorPlansSection({ onOpenBrochure }) {
               type="button"
               onClick={() => setIsFullscreen(true)}
               aria-label={`Open ${activePlan.title} in fullscreen zoom`}
-              className="relative w-full aspect-[16/9] sm:aspect-[4/3] overflow-hidden bg-white block cursor-zoom-in focus:outline-none border border-line"
+              className="relative w-full aspect-[4/3] overflow-hidden bg-white block cursor-zoom-in focus:outline-none border border-line"
             >
               <img
                 src={activePlan.image}

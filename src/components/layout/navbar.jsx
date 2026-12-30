@@ -109,7 +109,7 @@ export default function Navbar() {
           Menu
         </button>
         <Link href="/" onClick={goHome} aria-label="The Stories home" className="site-header-mark">
-          <BrandLogo decorative className="h-[26px] sm:h-[30px] w-auto" />
+          <BrandLogo decorative className="h-[18px] min-[375px]:h-[21px] sm:h-[28px] md:h-[30px] w-auto" />
         </Link>
         <Link href="/book-site-visit" className="site-header-link site-header-cta">
           <span className="hidden sm:inline">Private visit</span>

@@ -39,7 +39,7 @@ function PageHeaderImage({ visual }) {
         alt=""
         decoding="async"
         fetchPriority="high"
-        style={{ y, scale: 1.17, objectPosition: visual[1] }}
+        style={{ y, scale: 1.08, objectPosition: visual[1] }}
       />
     </div>
   );
@@ -55,10 +55,10 @@ export default function PageHeader({ title, accent, subtitle, breadcrumbs = [], 
       <div className="shell">
         {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
         <div className="page-head-grid">
-          <motion.h1 className="type-display" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE }}>
+          <motion.h1 className="type-display" initial={{ y: 18 }} animate={{ y: 0 }} transition={{ duration: 0.65, ease: EASE }}>
             {title} {accent && <em>{accent}</em>}
           </motion.h1>
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.12, ease: EASE }}>
+          <motion.div initial={{ y: 14 }} animate={{ y: 0 }} transition={{ duration: 0.6, delay: 0.06, ease: EASE }}>
             {subtitle && <p className="type-lead text-muted">{subtitle}</p>}
             {actions.length > 0 && (
               <div className="page-head-actions">

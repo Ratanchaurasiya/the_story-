@@ -218,6 +218,12 @@ h3 em {
   padding-block: clamp(96px, 13vw, 220px);
 }
 
+@media (max-width: 767px) {
+  .chapter {
+    padding-block: clamp(56px, 11vw, 88px);
+  }
+}
+
 /* ───────────────────────── Controls ───────────────────────── */
 
 .btn {
