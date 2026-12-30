@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+﻿import React, { useState } from 'react';
+import Link from 'next/link';
 import { ArrowLeft, Phone } from 'lucide-react';
 import Breadcrumbs from '../components/ui/breadcrumbs';
 import TypewriterTitle from '../components/ui/typewriter-title';
@@ -21,8 +21,7 @@ export default function PrivacyPolicyPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
         <Breadcrumbs items={[{ label: 'Privacy Policy' }]} />
 
-        <Link
-          to="/"
+        <Link href="/"
           className="inline-flex items-center gap-2 text-[15px] font-sans font-normal text-accent-soft hover:text-fg transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />

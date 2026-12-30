@@ -1,5 +1,5 @@
-import React, { useCallback, useState } from 'react';
-import { Link } from 'react-router-dom';
+﻿import React, { useCallback, useState } from 'react';
+import Link from 'next/link';
 import { assetUrl } from '../../utils/asset-url';
 
 const ROOMS = [
@@ -84,7 +84,7 @@ export default function Rooms() {
             <img src={assetUrl('/images/stories/plan-unit-1.webp')} alt="3 BHK Unit Plan 1 at THE STORIES" width="1600" height="1600" loading="lazy" decoding="async" />
           </div>
           <p className="type-small">
-            3 BHK Unit Plan 1 · Blocks A &amp; B. <Link to="/floor-plans" className="link-draw">See every floor plan</Link>
+            3 BHK Unit Plan 1 · Blocks A &amp; B. <Link href="/floor-plans" className="link-draw">See every floor plan</Link>
           </p>
         </div>
       </div>

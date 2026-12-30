@@ -1,6 +1,6 @@
-import React, { useCallback, useRef, useState } from 'react';
+﻿import React, { useCallback, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ZoomIn, ZoomOut, Maximize2, X, ArrowUpRight, FileText, Download } from 'lucide-react';
 import { MotionCard, ScrollScaleFrame } from '../ui/motion-primitives';
 import { RESIDENCE_BLUEPRINTS } from '../../data/artefino.data';
@@ -127,8 +127,7 @@ export default function FloorPlansSection({ onOpenBrochure }) {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <Link
-                to="/book-site-visit"
+              <Link href="/book-site-visit"
                 onClick={(e) => {
                   const el = document.getElementById('site-visit');
                   if (el) {

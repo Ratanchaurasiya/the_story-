@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+﻿import React from 'react';
+import Link from 'next/link';
 import BrandLogo from '../brand/brand-logo';
 import Signature from '../brand/signature';
 import { PROJECT_INFO } from '../../data/artefino.data';
@@ -47,7 +47,7 @@ export default function Footer({ onOpenBrochure }) {
             <ul key={links[0][0]}>
               {links.map(([label, to]) => (
                 <li key={to}>
-                  <Link to={to} className="link-draw">{label}</Link>
+                  <Link href={to} className="link-draw">{label}</Link>
                 </li>
               ))}
             </ul>
@@ -91,9 +91,9 @@ export default function Footer({ onOpenBrochure }) {
         <div>
           <span>© {COPYRIGHT_YEAR} Urban Edge Buildcon · THE STORIES. {PROJECT_INFO.jurisdiction}.</span>
           <span className="site-footer-policies">
-            <Link to="/privacy-policy" className="link-draw">Privacy</Link>
-            <Link to="/terms-and-conditions" className="link-draw">Terms</Link>
-            <Link to="/logs" className="link-draw">Enquiry logs</Link>
+            <Link href="/privacy-policy" className="link-draw">Privacy</Link>
+            <Link href="/terms-and-conditions" className="link-draw">Terms</Link>
+            <Link href="/logs" className="link-draw">Enquiry logs</Link>
           </span>
         </div>
       </div>

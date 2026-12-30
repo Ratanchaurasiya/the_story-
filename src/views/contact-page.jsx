@@ -1,6 +1,6 @@
-import React from 'react';
+﻿import React from 'react';
 import { Phone, MessageCircle, MapPin, ShieldCheck, ArrowUpRight, FileText } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import PageHeader from '../components/ui/page-header';
 import GoogleMapCard from '../components/media/google-map-card';
 import SiteVisitSection from '../components/sections/site-visit-section';
@@ -113,8 +113,7 @@ export default function ContactPage({ onOpenBrochure, onShowToast }) {
                   <span>Open Google Maps</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
-                <Link
-                  to="/location"
+                <Link href="/location"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-line bg-canvas hover:border-accent text-fg text-[15px] font-normal transition-colors"
                 >
                   <span>Connectivity Guide</span>

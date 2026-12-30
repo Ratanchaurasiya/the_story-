@@ -1,6 +1,6 @@
 const rawSiteUrl =
-  typeof import.meta !== 'undefined' && import.meta.env?.VITE_SITE_URL
-    ? String(import.meta.env.VITE_SITE_URL).trim().replace(/\/+$/, '')
+  typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_SITE_URL
+    ? String(process.env.NEXT_PUBLIC_SITE_URL).trim().replace(/\/+$/, '')
     : 'https://thestories.in';
 
 export const SITE_CONFIG = {

@@ -1,4 +1,5 @@
 import { stripAppBase } from '../utils/asset-url';
+import { SITE_CONFIG } from './site.config';
 
 export const APP_ROUTES = [
   '/',
@@ -19,7 +20,7 @@ export const APP_ROUTES = [
 ];
 
 export const ROUTE_TITLES = {
-  '/': 'THE STORIES | Naranpura — 3 BHK Palatial Living & 4 BHK Duplex · 26 Exclusive Units',
+  '/': 'THE STORIES | Premium Residential Living',
   '/about': 'About Us — Urban Edge Buildcon, Nirvanaa Corp, Monarch & Advaitya | THE STORIES',
   '/project-overview': 'Project Overview — 26 Exclusive Units, Only 2 Per Floor | THE STORIES',
   '/highlights': 'Project Highlights & Signature Features | THE STORIES',
@@ -38,7 +39,7 @@ export const ROUTE_TITLES = {
 };
 
 export const ROUTE_DESCRIPTIONS = {
-  '/': 'THE STORIES by Urban Edge Buildcon in Naranpura, Ahmedabad — 26 exclusive residences offering 3 BHK Palatial Living and 4 BHK Duplex Penthouses, only 2 units per floor, personal lift with personal foyer, and lifetime free electricity.',
+  '/': 'Discover THE STORIES, an exclusive residential experience designed around comfort, elegance and contemporary living.',
   '/about': 'Developed by Urban Edge Buildcon in association with Nirvanaa Corp, Monarch, and Advaitya Group, and endorsed by Urvashi Rautela. Explore THE STORIES philosophy and homebuyer FAQs.',
   '/project-overview': 'Explore THE STORIES master vision: 26 exclusive units across Blocks A & B, only 2 units per floor, 12.0 mt. wide T.R.P Road frontage, personal lift with personal foyer, and lifetime free electricity.',
   '/highlights': 'Discover THE STORIES core highlights: 26 exclusive units, lifetime free electricity, personal lift with personal foyer, full-height glass windows, wide balconies, and 5 temples & Jain derasars nearby.',
@@ -103,5 +104,41 @@ export function getRouteMeta(rawPath = '/') {
     description: ROUTE_DESCRIPTIONS[path] || ROUTE_DESCRIPTIONS['/404'],
     breadcrumb: ROUTE_BREADCRUMBS[path] || 'Not Found',
     isKnown: Boolean(ROUTE_TITLES[path]),
+  };
+}
+
+export function buildPageMetadata(rawPath = '/') {
+  const meta = getRouteMeta(rawPath);
+  const canonicalPath = meta.path === '/' ? '/' : `${meta.path}/`;
+  const absoluteUrl = `${SITE_CONFIG.siteUrl}${canonicalPath}`;
+  const absoluteImage = `${SITE_CONFIG.siteUrl}/images/stories/elevation-dusk.webp`;
+  const noIndex = meta.path === '/logs' || meta.path === '/404';
+  return {
+    title: meta.title,
+    description: meta.description,
+    alternates: noIndex ? undefined : { canonical: absoluteUrl },
+    robots: noIndex ? { index: false, follow: true } : { index: true, follow: true },
+    openGraph: {
+      type: 'website',
+      title: meta.title,
+      description: meta.description,
+      url: absoluteUrl,
+      siteName: 'THE STORIES',
+      locale: 'en_IN',
+      images: [
+        {
+          url: absoluteImage,
+          width: 1920,
+          height: 1202,
+          alt: 'THE STORIES Naranpura architectural elevation at dusk',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: meta.title,
+      description: meta.description,
+      images: [absoluteImage],
+    },
   };
 }

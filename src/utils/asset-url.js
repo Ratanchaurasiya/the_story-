@@ -1,26 +1,17 @@
 /**
- * Resolves the application's base mount path automatically across root domains
- * (Nginx, Hostinger, Vercel Static, Vite Dev/Preview) and subpath mounts (e.g. GitHub Pages).
+ * Resolves the application's base mount path.
  */
 export function getAppBasePath() {
-  const configuredBase = import.meta.env?.BASE_URL;
-  // Standalone preview builds (hash routing, relative base) resolve assets relative to index.html
-  if (configuredBase === './' && import.meta.env?.VITE_HASH_ROUTER) {
-    return './';
-  }
+  const configuredBase =
+    typeof process !== 'undefined' ? process.env?.NEXT_PUBLIC_BASE_PATH : '';
   if (configuredBase && configuredBase !== './') {
     return configuredBase.endsWith('/') ? configuredBase : `${configuredBase}/`;
   }
-
-  if (import.meta.env.SSR || import.meta.env.DEV || typeof window === 'undefined') {
-    return '/';
-  }
-
   return '/';
 }
 
 /**
- * Resolves a public asset path (e.g. '/images/hero.webp') against the active mount base.
+ * Resolves a public asset path (e.g. '/images/stories/elevation-dusk.webp').
  * Leaves external http(s), data, blob, tel, and mailto URLs untouched.
  */
 export function assetUrl(path) {
@@ -56,7 +47,7 @@ export function stripAppBase(rawPathname = '/') {
 }
 
 /**
- * Prepends the deployment base prefix to an internal route (e.g. '/about' -> '/Artifino/about').
+ * Prepends the deployment base prefix to an internal route.
  */
 export function withAppBase(appPath = '/') {
   const base = getAppBasePath();

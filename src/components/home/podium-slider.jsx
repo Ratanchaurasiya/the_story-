@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+﻿import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { assetUrl } from '../../utils/asset-url';
 
@@ -129,7 +129,7 @@ export default function PodiumSlider() {
 
       <p className="sr-only" aria-live="polite">{SLIDES[current].name}</p>
       <div className="shell podium-foot">
-        <Link to="/amenities" className="link-draw type-lead">See all amenities &amp; highlights</Link>
+        <Link href="/amenities" className="link-draw type-lead">See all amenities &amp; highlights</Link>
       </div>
     </section>
   );

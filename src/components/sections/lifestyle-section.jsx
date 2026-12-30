@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+﻿import React from 'react';
+import Link from 'next/link';
 import {
   Check,
   ArrowRight,
@@ -111,15 +111,13 @@ export default function LifestyleSection() {
                   </ul>
 
                   <div className="pt-2 flex flex-wrap gap-3">
-                    <Link
-                      to="/book-site-visit"
+                    <Link href="/book-site-visit"
                       className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-full bg-accent hover:bg-accent-hover text-on-accent text-[15px] font-normal transition-all"
                     >
                       <span>Experience THE STORIES</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
-                    <Link
-                      to="/floor-plans"
+                    <Link href="/floor-plans"
                       className="inline-flex items-center gap-2 px-5 py-[15px] rounded-full border border-line bg-canvas hover:border-accent-soft text-fg text-[15px] font-normal transition-colors"
                     >
                       <span>View Floor Plans</span>

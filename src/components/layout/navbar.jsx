@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import BrandLogo from '../brand/brand-logo';
 import Signature from '../brand/signature';
 import { PROJECT_INFO } from '../../data/artefino.data';
@@ -30,7 +31,7 @@ const SECONDARY = [
  * behind it (`theme-ink`, or `data-tone="ink"` for photographs), leaves on the way down and returns on the way up.
  */
 export default function Navbar() {
-  const { pathname } = useLocation();
+  const pathname = usePathname() || '/';
   const currentPath = normalizePath(pathname);
   const [open, setOpen] = useState(false);
   const [ink, setInk] = useState(currentPath === '/');
@@ -107,10 +108,10 @@ export default function Navbar() {
           <span className="site-burger" aria-hidden="true" />
           Menu
         </button>
-        <Link to="/" onClick={goHome} aria-label="The Stories home" className="site-header-mark">
+        <Link href="/" onClick={goHome} aria-label="The Stories home" className="site-header-mark">
           <BrandLogo decorative className="h-[26px] sm:h-[30px] w-auto" />
         </Link>
-        <Link to="/book-site-visit" className="site-header-link site-header-cta">
+        <Link href="/book-site-visit" className="site-header-link site-header-cta">
           <span className="hidden sm:inline">Private visit</span>
           <span className="sm:hidden">Visit</span>
         </Link>
@@ -131,7 +132,7 @@ export default function Navbar() {
             Close
           </button>
           <BrandLogo decorative className="h-[26px] sm:h-[30px] w-auto" />
-          <Link to="/book-site-visit" className="site-header-link site-header-cta" onClick={follow('/book-site-visit')}>
+          <Link href="/book-site-visit" className="site-header-link site-header-cta" onClick={follow('/book-site-visit')}>
             <span className="hidden sm:inline">Private visit</span>
             <span className="sm:hidden">Visit</span>
           </Link>
@@ -142,15 +143,15 @@ export default function Navbar() {
             <ul className="site-menu-primary">
               {PRIMARY.map((item, index) => (
                 <li key={item.to} style={{ '--i': index }}>
-                  <NavLink
-                    to={item.to}
-                    end
+                  <Link
+                    href={item.to}
+                    aria-current={currentPath === item.to ? 'page' : undefined}
                     onClick={follow(item.to)}
                     onPointerEnter={() => setPreview(index)}
                     onFocus={() => setPreview(index)}
                   >
                     {item.name}
-                  </NavLink>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -166,9 +167,14 @@ export default function Navbar() {
             <ul className="site-menu-secondary">
               {SECONDARY.map((item) => (
                 <li key={item.to}>
-                  <NavLink to={item.to} onClick={follow(item.to)} className="link-draw">
+                  <Link
+                    href={item.to}
+                    aria-current={currentPath === item.to ? 'page' : undefined}
+                    onClick={follow(item.to)}
+                    className="link-draw"
+                  >
                     {item.name}
-                  </NavLink>
+                  </Link>
                 </li>
               ))}
             </ul>

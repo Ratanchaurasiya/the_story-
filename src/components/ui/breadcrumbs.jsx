@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+﻿import React from 'react';
+import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
 
 export default function Breadcrumbs({ items = [], dark = false }) {
@@ -7,8 +7,7 @@ export default function Breadcrumbs({ items = [], dark = false }) {
 
   return (
     <nav aria-label="Breadcrumb" className="inline-flex flex-wrap items-center gap-1.5 text-[15px] font-sans">
-      <Link
-        to="/"
+      <Link href="/"
         className={`inline-flex items-center gap-1.5 transition-colors ${
           dark ? 'text-muted hover:text-accent-soft' : 'text-muted hover:text-accent'
         }`}
@@ -30,8 +29,7 @@ export default function Breadcrumbs({ items = [], dark = false }) {
                 {item.label}
               </span>
             ) : (
-              <Link
-                to={item.to}
+              <Link href={item.to}
                 className={`transition-colors ${
                   dark ? 'text-muted hover:text-accent-soft' : 'text-muted hover:text-accent'
                 }`}

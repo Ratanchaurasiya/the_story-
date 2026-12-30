@@ -3,11 +3,14 @@ import { CheckCircle, AlertCircle, X } from 'lucide-react';
 
 const ToastNotification = ({ message, type = 'success', onClose }) => {
   useEffect(() => {
+    if (!message || !onClose) return undefined;
     const timer = setTimeout(() => {
       onClose();
     }, 4500);
     return () => clearTimeout(timer);
-  }, [onClose]);
+  }, [message, onClose]);
+
+  if (!message) return null;
 
   return (
     <div

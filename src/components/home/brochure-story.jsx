@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+﻿import React from 'react';
+import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, FileText } from 'lucide-react';
 import { MotionCard, MotionItem } from '../ui/motion-primitives';
 import {
@@ -98,7 +98,7 @@ export default function BrochureStory({ onOpenBrochure }) {
             <h2 className="font-serif text-3xl sm:text-4xl font-normal text-fg">
               Every chapter of <em className="text-accent font-medium">THE STORIES</em>
             </h2>
-            <Link to="/highlights" className="link-draw text-[15px] text-fg">
+            <Link href="/highlights" className="link-draw text-[15px] text-fg">
               Explore all project highlights
             </Link>
           </div>
@@ -137,7 +137,7 @@ export default function BrochureStory({ onOpenBrochure }) {
             <h2 className="font-serif text-3xl sm:text-4xl font-normal text-fg">
               Material <em className="text-accent font-medium">Specifications</em>
             </h2>
-            <Link to="/floor-plans" className="link-draw text-[15px] text-fg">
+            <Link href="/floor-plans" className="link-draw text-[15px] text-fg">
               View floor plans &amp; dimensions
             </Link>
           </div>

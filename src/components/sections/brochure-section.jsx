@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+﻿import React from 'react';
+import Link from 'next/link';
 import { CheckCircle2, FileText, MessageCircle, ArrowUpRight } from 'lucide-react';
 import TypewriterTitle from '../ui/typewriter-title';
 import { MotionCard, MotionItem } from '../ui/motion-primitives';
@@ -72,8 +72,7 @@ export default function BrochureSection({ onOpenBrochure }) {
           {/* Right: Floor Plans & Endorsement Previews */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
             <MotionCard delay={0.06} hoverY={-6} className="flex">
-              <Link
-                to="/floor-plans"
+              <Link href="/floor-plans"
                 className="group relative w-full overflow-hidden border border-line bg-surface hover:border-accent transition-all text-left flex flex-col justify-between"
               >
                 <div className="theme-ink relative h-64 sm:h-72 overflow-hidden bg-ink">
@@ -93,8 +92,7 @@ export default function BrochureSection({ onOpenBrochure }) {
             </MotionCard>
 
             <MotionCard delay={0.14} hoverY={-6} className="flex">
-              <Link
-                to="/about"
+              <Link href="/about"
                 className="group relative w-full overflow-hidden border border-line bg-surface hover:border-accent transition-all text-left flex flex-col justify-between"
               >
                 <div className="theme-ink relative h-64 sm:h-72 overflow-hidden bg-ink">

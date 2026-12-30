@@ -1,5 +1,7 @@
+﻿'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowUpRight, Compass, Home, Layers, Play, Calendar } from 'lucide-react';
 import BrandLogo from '../components/brand/brand-logo';
 
@@ -37,7 +39,7 @@ export default function NotFoundPage() {
             return (
               <Link
                 key={item.to}
-                to={item.to}
+                href={item.to}
                 className="group p-5 bg-surface border border-line hover:border-accent transition-all flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
@@ -59,8 +61,7 @@ export default function NotFoundPage() {
         </div>
 
         <div>
-          <Link
-            to="/"
+          <Link href="/"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent-soft hover:bg-accent-hover text-on-accent text-[15px] font-normal transition-colors"
           >
             <span>Return to Homepage</span>

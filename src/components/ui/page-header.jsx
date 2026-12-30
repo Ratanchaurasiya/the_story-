@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { assetUrl } from '../../utils/asset-url';
 import { normalizePath } from '../../config/routes.config';
@@ -22,13 +23,13 @@ const HEADER_IMAGES = {
 
 function Action({ action }) {
   const className = `btn ${action.variant === 'secondary' ? 'btn-line' : 'btn-solid'}`;
-  if (action.to) return <Link to={action.to} className={className}>{action.label}</Link>;
+  if (action.to) return <Link href={action.to} className={className}>{action.label}</Link>;
   return <button type="button" onClick={action.onClick} className={className}>{action.label}</button>;
 }
 
 /** Opening of every inner page: a large title, one paragraph, then a full-width photograph. */
 export default function PageHeader({ title, accent, subtitle, breadcrumbs = [], actions = [], stats = [] }) {
-  const { pathname } = useLocation();
+  const pathname = usePathname() || '/';
   const visual = HEADER_IMAGES[normalizePath(pathname)];
   const imageRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: imageRef, offset: ['start end', 'end start'] });

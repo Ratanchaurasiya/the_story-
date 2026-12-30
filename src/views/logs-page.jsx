@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+﻿import { useCallback, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   ArrowLeft,
   Calendar,
@@ -196,8 +196,7 @@ export default function LogsPage({ onShowToast }) {
           <div className="space-y-3">
             <Breadcrumbs items={[{ label: 'Enquiry & Visit Logs' }]} />
             <div>
-              <Link
-                to="/"
+              <Link href="/"
                 className="inline-flex items-center gap-2 text-[15px] text-accent-soft hover:text-fg font-normal mb-2 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />

@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+﻿import React from 'react';
+import Link from 'next/link';
 import { CheckCircle2, ShieldCheck, MapPin, Building2, ArrowRight, Compass } from 'lucide-react';
 import TypewriterTitle from '../ui/typewriter-title';
 import { MotionCard, MotionItem } from '../ui/motion-primitives';
@@ -53,8 +53,7 @@ const AboutSection = ({
                   className="w-full h-full object-cover opacity-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-                <Link
-                  to="/floor-plans"
+                <Link href="/floor-plans"
                   className="absolute inset-0 flex items-center justify-center group"
                   aria-label="Explore Floor Plans"
                 >
@@ -257,8 +256,7 @@ const AboutSection = ({
                 Every detail of THE STORIES | NARANPURA is conceived around pure residential privacy, personal lift foyers, and lasting craftsmanship.
               </p>
               <div className="pt-2">
-                <Link
-                  to="/book-site-visit"
+                <Link href="/book-site-visit"
                   className="inline-flex items-center gap-2.5 px-[26px] py-[15px] rounded-full bg-accent hover:bg-accent-hover text-on-accent text-[15px] font-normal transition-all"
                 >
                   <span>Request Full Specification</span>

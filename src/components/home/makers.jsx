@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+﻿import React, { useRef, useState } from 'react';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { PROJECT_INFO } from '../../data/artefino.data';
@@ -17,33 +17,6 @@ const CREDITS = [
   },
   {
     num: '02',
-    role: 'IN ASSOCIATION WITH',
-    name: 'Nirvanaa Corp',
-    detail: 'Co-authoring a pure residential community designed for those who recognise that the finest things are authored.',
-    meta: 'Association Partner',
-    to: '/about',
-    actionLabel: 'View association story',
-  },
-  {
-    num: '03',
-    role: 'DEVELOPMENT PARTNER',
-    name: 'Monarch · Creating Aspirations',
-    detail: 'Crafted with only 2 units each floor across Blocks A & B — 3 BHK Palatial Living & 4 BHK Duplex Penthouses.',
-    meta: 'Development Partner',
-    to: '/project-overview',
-    actionLabel: 'See project overview',
-  },
-  {
-    num: '04',
-    role: 'DEVELOPMENT PARTNER',
-    name: 'Advaitya Group',
-    detail: 'Equipped with personal lift and personal foyer (11′-0″ × 10′-0″), full-height glass windows, and lifetime free electricity.',
-    meta: 'Development Partner',
-    to: '/project-overview',
-    actionLabel: 'See project specifications',
-  },
-  {
-    num: '05',
     role: 'ENDORSED BY',
     name: 'Urvashi Rautela',
     detail: '“I’ve Heard Many Stories But The One Behind This Is Most Incredible I Came Across.”',
@@ -52,7 +25,17 @@ const CREDITS = [
     actionLabel: 'Read endorsement',
   },
   {
-    num: '06',
+    num: '03',
+    role: 'DEVELOPMENT PARTNER',
+    name: 'Nirvanaa Corp · Monarch · Advaitya Group',
+    partners: ['Nirvanaa Corp', 'Monarch · Creating Aspirations', 'Advaitya Group'],
+    detail: 'Co-authoring 3 BHK Palatial Living & 4 BHK Duplex Penthouses with only 2 units each floor, personal lift foyers, and lifetime free electricity.',
+    meta: 'Development Partners',
+    to: '/project-overview',
+    actionLabel: 'See project overview',
+  },
+  {
+    num: '04',
     role: 'GUJARAT RERA',
     name: 'RAA17503',
     detail: 'Registered under Gujarat RERA (WWW.GUJRERA.GUJARAT.GOV.IN) · Ahmedabad Jurisdiction.',
@@ -104,7 +87,7 @@ export default function Makers() {
             ))}
           </dl>
           <div className="place-links">
-            <Link to="/location" className="btn btn-line">Explore the area</Link>
+            <Link href="/location" className="btn btn-line">Explore the area</Link>
             <a href={PROJECT_INFO.media.googleMapsShortUrl} target="_blank" rel="noopener noreferrer" className="link-draw">
               Open in Google Maps
             </a>
@@ -142,20 +125,28 @@ export default function Makers() {
                   <div className="credits-stage-top">
                     <div className="credits-stage-num-group">
                       <span className="credits-stage-num">{current.num}</span>
-                      <span className="credits-stage-total">/ 06</span>
+                      <span className="credits-stage-total">/ {String(CREDITS.length).padStart(2, '0')}</span>
                     </div>
                     <span className="credits-stage-role">{current.role}</span>
                   </div>
 
                   <div className="credits-stage-body">
-                    <h3 className="credits-stage-name">{current.name}</h3>
+                    {current.partners ? (
+                      <ul className="credits-stage-partners">
+                        {current.partners.map((partner) => (
+                          <li key={partner}>{partner}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <h3 className="credits-stage-name">{current.name}</h3>
+                    )}
                     <p className="credits-stage-detail">{current.detail}</p>
                   </div>
 
                   <div className="credits-stage-foot">
                     <span className="credits-stage-meta">{current.meta}</span>
                     {current.to && (
-                      <Link to={current.to} className="credits-stage-cta">
+                      <Link href={current.to} className="credits-stage-cta">
                         <span>{current.actionLabel}</span>
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
@@ -189,7 +180,15 @@ export default function Makers() {
                   <span className="ledger-num">{item.num}</span>
                   <div className="ledger-text">
                     <span className="ledger-role">{item.role}</span>
-                    <span className="ledger-name">{item.name}</span>
+                    {item.partners ? (
+                      <div className="ledger-partners">
+                        {item.partners.map((partner) => (
+                          <span key={partner} className="ledger-name">{partner}</span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="ledger-name">{item.name}</span>
+                    )}
                   </div>
                   <span className="ledger-indicator" aria-hidden="true">
                     {isClickable ? <ArrowUpRight className="w-4 h-4" /> : 'RERA'}

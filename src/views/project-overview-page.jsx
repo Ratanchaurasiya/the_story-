@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+﻿import React from 'react';
+import Link from 'next/link';
 import { ArrowUpRight, BedDouble, Zap, Compass, Maximize, ShieldCheck } from 'lucide-react';
 import PageHeader from '../components/ui/page-header';
 import AboutSection from '../components/sections/about-section';
@@ -87,15 +87,13 @@ export default function ProjectOverviewPage() {
               </div>
 
               <div className="flex flex-wrap gap-3 pt-1">
-                <Link
-                  to="/amenities"
+                <Link href="/amenities"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-hover text-on-accent text-[15px] font-normal transition-colors"
                 >
                   <span>Explore Amenities</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  to="/location"
+                <Link href="/location"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-line bg-surface hover:border-accent-soft text-fg text-[15px] font-normal transition-colors"
                 >
                   <span>Naranpura Connectivity</span>

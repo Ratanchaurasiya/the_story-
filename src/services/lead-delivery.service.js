@@ -10,8 +10,12 @@
  *
  * When no endpoint is configured this is a no-op, so the site keeps working exactly as before.
  */
-const LEAD_ENDPOINT = String(import.meta.env?.VITE_LEAD_ENDPOINT || '').trim();
-const LEAD_ACCESS_KEY = String(import.meta.env?.VITE_LEAD_ACCESS_KEY || '').trim();
+const LEAD_ENDPOINT = String(
+  (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_LEAD_ENDPOINT) || '',
+).trim();
+const LEAD_ACCESS_KEY = String(
+  (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_LEAD_ACCESS_KEY) || '',
+).trim();
 
 export const isLeadDeliveryConfigured = Boolean(LEAD_ENDPOINT);
 

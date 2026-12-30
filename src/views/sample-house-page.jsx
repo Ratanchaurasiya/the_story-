@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+﻿import React from 'react';
+import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import PageHeader from '../components/ui/page-header';
 import BrochureSection from '../components/sections/brochure-section';
@@ -80,8 +80,7 @@ export default function SampleHousePage({ onOpenBrochure }) {
                   ))}
                 </ul>
                 <div className="pt-2">
-                  <Link
-                    to="/floor-plans"
+                  <Link href="/floor-plans"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent hover:bg-accent-hover text-on-accent text-[15px] font-normal transition-colors"
                   >
                     <span>View Dimensions in Floor Plans</span>
@@ -106,8 +105,7 @@ export default function SampleHousePage({ onOpenBrochure }) {
               <h3 className="font-serif text-2xl text-fg">Experience {PROJECT_INFO.displayTitle} in person</h3>
               <p className="text-[15px] text-muted mt-1">{PROJECT_INFO.address}</p>
             </div>
-            <Link
-              to="/book-site-visit"
+            <Link href="/book-site-visit"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-on-accent text-[15px] hover:bg-accent-hover transition-colors shrink-0"
             >
               <span>Schedule Site Visit</span>
