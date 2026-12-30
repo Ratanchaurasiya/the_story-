@@ -107,6 +107,16 @@ export function getRouteMeta(rawPath = '/') {
   };
 }
 
+export const SITE_ICONS = {
+  icon: [
+    { url: '/favicon.ico?v=2', sizes: 'any' },
+    { url: '/favicon.svg?v=2', type: 'image/svg+xml' },
+    { url: '/favicon-32x32.png?v=2', sizes: '32x32', type: 'image/png' },
+  ],
+  shortcut: [{ url: '/favicon.ico?v=2' }],
+  apple: [{ url: '/apple-touch-icon.png?v=2', sizes: '180x180', type: 'image/png' }],
+};
+
 export function buildPageMetadata(rawPath = '/') {
   const meta = getRouteMeta(rawPath);
   const canonicalPath = meta.path === '/' ? '/' : `${meta.path}/`;
@@ -116,6 +126,7 @@ export function buildPageMetadata(rawPath = '/') {
   return {
     title: meta.title,
     description: meta.description,
+    icons: SITE_ICONS,
     alternates: noIndex ? undefined : { canonical: absoluteUrl },
     robots: noIndex ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {

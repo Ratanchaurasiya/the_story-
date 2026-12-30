@@ -423,7 +423,7 @@ export default function EarthGlobe3D() {
     return (
       <div className="w-full h-full bg-fg/[0.04] flex flex-col items-center justify-center text-center p-6 text-fg space-y-3">
         <Globe className="w-8 h-8 text-accent" />
-        <p className="text-xs font-semibold">THE STORIES • Naranpura, Ahmedabad (23.06°N, 72.55°E)</p>
+        <p className="text-xs font-semibold">THE STORIES • Naranpura, Ahmedabad (23.07°N, 72.55°E)</p>
         <a
           href={PROJECT_INFO.media.googleMapsShortUrl}
           target="_blank"

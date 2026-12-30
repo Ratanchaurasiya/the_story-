@@ -27,13 +27,28 @@ function Action({ action }) {
   return <button type="button" onClick={action.onClick} className={className}>{action.label}</button>;
 }
 
+function PageHeaderImage({ visual }) {
+  const imageRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: imageRef, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
+
+  return (
+    <div ref={imageRef} className="page-head-image">
+      <motion.img
+        src={assetUrl(`/images/${visual[0]}`)}
+        alt=""
+        decoding="async"
+        fetchPriority="high"
+        style={{ y, scale: 1.17, objectPosition: visual[1] }}
+      />
+    </div>
+  );
+}
+
 /** Opening of every inner page: a large title, one paragraph, then a full-width photograph. */
 export default function PageHeader({ title, accent, subtitle, breadcrumbs = [], actions = [], stats = [] }) {
   const pathname = usePathname() || '/';
   const visual = HEADER_IMAGES[normalizePath(pathname)];
-  const imageRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: imageRef, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
 
   return (
     <section className="page-head">
@@ -54,17 +69,7 @@ export default function PageHeader({ title, accent, subtitle, breadcrumbs = [], 
         </div>
       </div>
 
-      {visual && (
-        <div ref={imageRef} className="page-head-image">
-          <motion.img
-            src={assetUrl(`/images/${visual[0]}`)}
-            alt=""
-            decoding="async"
-            fetchPriority="high"
-            style={{ y, scale: 1.17, objectPosition: visual[1] }}
-          />
-        </div>
-      )}
+      {visual && <PageHeaderImage visual={visual} />}
 
       {stats.length > 0 && (
         <dl className="shell page-head-stats">

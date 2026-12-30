@@ -1,7 +1,7 @@
 import '../styles/global.css';
 import ClientShell from '../components/providers/client-shell';
 import { SITE_CONFIG } from '../config/site.config';
-import { buildPageMetadata } from '../config/routes.config';
+import { buildPageMetadata, SITE_ICONS } from '../config/routes.config';
 
 const baseMeta = buildPageMetadata('/');
 
@@ -20,14 +20,7 @@ export const metadata = {
     'RAA17503',
   ],
   authors: [{ name: 'Urban Edge Buildcon' }],
-  icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-    ],
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
-  },
+  icons: SITE_ICONS,
 };
 
 export const viewport = {

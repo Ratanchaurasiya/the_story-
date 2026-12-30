@@ -65,8 +65,8 @@ export const PROJECT_INFO = {
   address:
     'The Stories, Beside Shree Natvar Pushti Sadan Haveli, Nr. Veer Savarkar Sports Complex, Naranpura, Ahmedabad, Gujarat 380063',
   coordinates: {
-    lat: 23.0596,
-    lon: 72.5515,
+    lat: 23.067223,
+    lon: 72.5518633,
   },
   contact: {
     phoneDisplay: '9898 5 5454 2',
@@ -78,10 +78,9 @@ export const PROJECT_INFO = {
     hours: 'By Appointment · Daily Site Visits',
   },
   media: {
-    googleMapsShortUrl:
-      'https://www.google.com/maps/search/?api=1&query=Veer+Savarkar+Sports+Complex+Naranpura+Ahmedabad+380063',
+    googleMapsShortUrl: 'https://maps.app.goo.gl/4PN6wxghWXnwdVi28',
     googleMapsEmbedUrl:
-      'https://maps.google.com/maps?q=Veer+Savarkar+Sports+Complex+Naranpura+Ahmedabad&t=&z=15&ie=UTF8&iwloc=&output=embed',
+      'https://maps.google.com/maps?q=23.067223,72.5518633&t=&z=16&ie=UTF8&iwloc=&output=embed',
     heroDuskUrl: assetUrl('/images/stories/elevation-dusk.webp'),
     heroBgPosterUrl: assetUrl('/images/stories/elevation-dusk.webp'),
     elevationDayUrl: assetUrl('/images/stories/elevation-day.webp'),
